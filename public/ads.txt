@@ -1,0 +1,3 @@
+# ملف ads.txt — بعد قبول Google AdSense، امسح السطر اللي تحت ده وحط السطر اللي AdSense هيديهولك، شكله كده:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# (استبدل X برقم الناشر بتاعك من حساب AdSense)
