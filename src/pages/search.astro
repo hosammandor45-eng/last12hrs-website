@@ -1,44 +1,78 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getPublishedNews, CATEGORIES } from '../lib/news';
+import { getPublishedNews, CATEGORIES, displayImage, newsUrl, formatShort } from '../lib/news';
 const news = await getPublishedNews();
 const index = news.map(n => ({
   title: n.data.title, summary: n.data.summary, location: n.data.location,
-  category: CATEGORIES[n.data.category].label, url: `/news/${n.id}/`, image: n.data.image,
-  demo: n.data.demo,
+  category: CATEGORIES[n.data.category].label, url: newsUrl(n), image: displayImage(n.data.image),
+  demo: n.data.demo, date: formatShort(n.data.publishedAt), iso: n.data.publishedAt.toISOString(),
+  tags: (n.data.tags || []).join(' '),
 }));
 ---
-<Layout title="البحث | آخر ١٢ ساعة" description="ابحث في كل أخبار آخر ١٢ ساعة.">
+<Layout title="البحث | آخر ١٢ ساعة" description="ابحث في كل أخبار آخر ١٢ ساعة: سياسة واقتصاد ورياضة وتكنولوجيا ومنوعات، كل خبر بمصدره.">
   <main class="wrap">
-    <div class="section-head"><h2>ابحث في الأخبار</h2></div>
-    <form class="search-box" role="search" onsubmit="return false">
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> <span aria-hidden="true">›</span> <span>البحث</span>
+    </nav>
+    <div class="page-head">
+      <h1>ابحث في الأخبار</h1>
+      <p class="lead">اكتب كلمة وهتلاقي الخبر على طول — البحث بيشتغل وانت بتكتب.</p>
+    </div>
+    <form class="search-box big" role="search" onsubmit="return false">
       <input id="q" type="search" placeholder="اكتب كلمة… مثال: مصر، مباراة، اقتصاد" aria-label="كلمة البحث" autocomplete="off" />
+      <button class="btn search-clear" type="button" id="clear" hidden>مسح</button>
     </form>
-    <p class="muted small" id="count"></p>
+    <p class="muted small" id="count" aria-live="polite"></p>
     <section class="grid" id="results" aria-live="polite"></section>
+    <div class="empty-state" id="noResults" hidden>
+      <div class="empty-pin" aria-hidden="true">🔎</div>
+      <h2>مفيش نتائج للكلمة دي</h2>
+      <p class="muted">جرّب كلمة أقصر أو اسم مكان، أو شوف <a href="/bulletin/">نشرة اليوم</a>.</p>
+    </div>
   </main>
   <script define:vars={{ index }}>
     const q = document.getElementById('q');
+    const clearBtn = document.getElementById('clear');
     const results = document.getElementById('results');
     const count = document.getElementById('count');
+    const noResults = document.getElementById('noResults');
+    const esc = s => (s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // تطبيع عربي: تجاهل التشكيل وتوحيد إ/أ/آ وة/ه وى/ي
     const norm = s => (s || '').toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/إ|أ|آ/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
-    function render(list) {
-      count.textContent = list.length ? `لقينا ${list.length.toLocaleString('ar-EG')} خبر` : 'مفيش نتائج — جرّب كلمة تانية';
+    function render(list, term) {
+      noResults.hidden = list.length > 0;
+      count.textContent = !term
+        ? `آخر الأخبار — ${list.length.toLocaleString('ar-EG')} خبر`
+        : list.length ? `لقينا ${list.length.toLocaleString('ar-EG')} خبر عن «${term}»` : '';
       results.innerHTML = list.map(n => `
         <article class="card">
-          <a href="${n.url}"><img src="${n.image}" alt="" loading="lazy" width="640" height="360"></a>
+          <a href="${esc(n.url)}"><img src="${esc(n.image)}" alt="" loading="lazy" width="640" height="360"></a>
           <div class="card-body">
-            <div><span class="badge">${n.category}</span>${n.demo ? ' <span class="badge demo">خبر تجريبي</span>' : ''}</div>
-            <h3><a href="${n.url}">${n.title}</a></h3>
-            <p class="summary">${n.summary}</p>
-            <div class="card-meta"><span class="pin">📍 ${n.location}</span></div>
+            <div><span class="badge">${esc(n.category)}</span>${n.demo ? ' <span class="badge demo">خبر تجريبي</span>' : ''}</div>
+            <h3><a href="${esc(n.url)}">${esc(n.title)}</a></h3>
+            <p class="summary">${esc(n.summary)}</p>
+            <div class="card-meta">
+              <span class="pin">📍 ${esc(n.location)}</span>
+              <time datetime="${esc(n.iso)}">${esc(n.date)}</time>
+            </div>
           </div>
         </article>`).join('');
     }
-    render(index);
-    q.addEventListener('input', () => {
-      const term = norm(q.value.trim());
-      render(term ? index.filter(n => norm(n.title + ' ' + n.summary + ' ' + n.location + ' ' + n.category).includes(term)) : index);
-    });
+    function apply() {
+      const raw = q.value.trim();
+      const term = norm(raw);
+      clearBtn.hidden = !raw;
+      render(term
+        ? index.filter(n => norm([n.title, n.summary, n.location, n.category, n.tags].join(' ')).includes(term))
+        : index, raw);
+      const url = new URL(location.href);
+      if (raw) url.searchParams.set('q', raw); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+    const initial = new URLSearchParams(location.search).get('q') || '';
+    if (initial) q.value = initial;
+    apply();
+    q.addEventListener('input', apply);
+    clearBtn.addEventListener('click', () => { q.value = ''; apply(); q.focus(); });
   </script>
 </Layout>

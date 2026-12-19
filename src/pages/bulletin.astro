@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getPublishedNews, sortForBulletin, CATEGORIES, formatDateTime, formatShort } from '../lib/news';
+import {
+  getPublishedNews, sortForBulletin, CATEGORIES, SPORTS_SCOPES,
+  formatDateTime, formatShort, displayImage, newsUrl,
+} from '../lib/news';
 
 const all = await getPublishedNews();
 const now = new Date();
@@ -12,34 +15,98 @@ const items = sortForBulletin(isFallback ? all.slice(0, 8) : inWindow);
 const windowEnd = isFallback ? all[0].data.publishedAt : now;
 const windowStart = new Date(windowEnd.getTime() - 12 * 60 * 60 * 1000);
 const arabicNum = (n: number) => n.toLocaleString('ar-EG');
+
+// عناوين مجموعات النشرة بنفس ترتيب الفيديو: مصر ← العالم العربي ← العالم ← بقية الأقسام
+const GROUP_LABEL: Record<string, string> = {
+  egypt: 'مصر',
+  politics: 'سياسة',
+  'middle-east': 'العالم العربي',
+  world: 'العالم',
+  economy: 'اقتصاد',
+  sports: 'رياضة',
+  tech: 'تكنولوجيا',
+  entertainment: 'منوعات',
+};
+type Row = { n: (typeof items)[number]; i: number; group: string | null };
+const rows: Row[] = items.map((n, i) => ({
+  n, i,
+  group: i === 0 || items[i - 1].data.category !== n.data.category
+    ? GROUP_LABEL[n.data.category] ?? CATEGORIES[n.data.category].label
+    : null,
+}));
 ---
 <Layout title="نشرة اليوم | آخر ١٢ ساعة"
-  description="كل أخبار آخر ١٢ ساعة في صفحة واحدة بنفس ترتيب فيديو التيك توك: مصر، ثم العالم العربي، ثم العالم. كل خبر بمصدره.">
+  description="كل أخبار آخر ١٢ ساعة في صفحة واحدة بنفس ترتيب فيديو التيك توك: مصر، ثم العالم العربي شاملًا الإمارات، ثم العالم. كل خبر بمصدره.">
   <main class="wrap">
-    <div class="section-head"><h2>نشرة اليوم — آخر ١٢ ساعة</h2></div>
-    <p class="lead">أهم الأخبار بنفس ترتيب فيديو التيك توك: مصر الأول، بعدها العالم العربي (شامل الإمارات)، بعدها العالم، وبعده الاقتصاد والرياضة بترتيبها.</p>
-    <p class="muted">نافذة التغطية: من {formatDateTime(windowStart)} — لحد {formatDateTime(windowEnd)}.</p>
-    {isFallback && <p><span class="badge red">تنبيه</span> مفيش أخبار جديدة في آخر ١٢ ساعة، فدي آخر نشرة متاحة على الموقع.</p>}
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> <span aria-hidden="true">›</span> <span>نشرة اليوم</span>
+    </nav>
 
-    {items.map((n, i) => (
-      <article class="bulletin-item">
-        <span class="bulletin-num">{arabicNum(i + 1)}</span>
-        <img src={n.data.image} alt={n.data.imageAlt || n.data.title} loading="lazy" width="240" height="168" />
-        <div>
-          <span class="badge">{CATEGORIES[n.data.category].label}</span>
-          {n.data.breaking && <span class="badge red">عاجل</span>}
-          {n.data.demo && <span class="badge demo">خبر تجريبي</span>}
-          <h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3>
-          <p class="muted">{n.data.summary}</p>
-          {n.data.score && <div class="score">{n.data.score}</div>}
-          <p class="small muted">
-            <span class="pin">📍 {n.data.location}</span> · {formatShort(n.data.publishedAt)} ·
-            المصدر: <a href={n.data.sourceUrl} target="_blank" rel="noopener nofollow" style="color:var(--yellow)">{n.data.sourceName}</a> ·
-            <a href={`/news/${n.id}/`} style="color:var(--yellow);font-weight:900">اقرأ الخبر كامل</a>
-          </p>
-        </div>
-      </article>
+    <section class="bulletin-hero">
+      <span class="bulletin-kicker">النشرة الكاملة</span>
+      <h1>نشرة اليوم — آخر ١٢ ساعة</h1>
+      <p>أهم الأخبار بنفس ترتيب فيديو التيك توك: مصر الأول، بعدها العالم العربي (شامل الإمارات)، بعدها العالم، وبعده الاقتصاد والرياضة بترتيبها. كل خبر بمصدره.</p>
+      <p class="bulletin-window">
+        نافذة التغطية: من {formatDateTime(windowStart)} — لحد {formatDateTime(windowEnd)}
+        {items.length > 0 && <> · {arabicNum(items.length)} {items.length === 1 ? 'خبر' : 'أخبار'}</>}
+      </p>
+      <div class="bulletin-actions">
+        <button class="btn red" type="button" id="copyBulletin">انسخ رابط النشرة</button>
+        <a class="btn ghost on-dark" href="/video/">شوفها بالفيديو</a>
+      </div>
+      {isFallback && (
+        <p class="bulletin-fallback"><span class="badge red">تنبيه</span> مفيش أخبار جديدة في آخر ١٢ ساعة، فدي آخر نشرة متاحة على الموقع.</p>
+      )}
+    </section>
+
+    {rows.map(({ n, i, group }) => (
+      <>
+        {group && <div class="section-head bulletin-group"><h2>{group}</h2></div>}
+        <article class="bulletin-item">
+          <span class="bulletin-num" aria-hidden="true">{arabicNum(i + 1)}</span>
+          <a href={newsUrl(n)} class="bulletin-thumb">
+            <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="320" height="200" />
+          </a>
+          <div class="bulletin-body">
+            <div>
+              <span class="badge">{CATEGORIES[n.data.category].label}</span>
+              {n.data.category === 'sports' && n.data.sportsScope && (
+                <span class="badge scope">{SPORTS_SCOPES[n.data.sportsScope]}</span>
+              )}
+              {n.data.breaking && <span class="badge red">عاجل</span>}
+              {n.data.demo && <span class="badge demo">خبر تجريبي</span>}
+            </div>
+            <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+            <p class="muted">{n.data.summary}</p>
+            {n.data.score && <div class="score">{n.data.score}</div>}
+            <p class="small muted bulletin-meta">
+              <span class="pin">📍 {n.data.location}</span>
+              <span>{formatShort(n.data.publishedAt)}</span>
+              <span>المصدر: <a href={n.data.sourceUrl} target="_blank" rel="noopener nofollow">{n.data.sourceName}</a></span>
+              <a class="bulletin-read" href={newsUrl(n)}>اقرأ الخبر كامل ←</a>
+            </p>
+          </div>
+        </article>
+      </>
     ))}
-    {items.length === 0 && <p class="muted">لسه مفيش أخبار منشورة.</p>}
+    {items.length === 0 && (
+      <div class="empty-state">
+        <div class="empty-pin" aria-hidden="true">📍</div>
+        <h2>لسه مفيش أخبار منشورة</h2>
+        <p class="muted">أول نشرة هتظهر هنا قريبًا.</p>
+      </div>
+    )}
   </main>
+  <script>
+    const btn = document.getElementById('copyBulletin');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(new URL('/bulletin/', location.origin).href);
+        btn.textContent = 'اتنسخ ✓';
+      } catch {
+        btn.textContent = 'انسخه من شريط العنوان';
+      }
+      setTimeout(() => { btn.textContent = 'انسخ رابط النشرة'; }, 2500);
+    });
+  </script>
 </Layout>

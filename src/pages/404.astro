@@ -1,10 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { getPublishedNews } from '../lib/news';
+const latest = (await getPublishedNews()).slice(0, 3);
 ---
-<Layout title="الصفحة مش موجودة | آخر ١٢ ساعة" description="الصفحة اللي بتدور عليها مش موجودة.">
-  <main class="wrap prose" style="text-align:center">
-    <h1>📍 الصفحة دي مش على الخريطة</h1>
-    <p class="muted">الرابط ممكن يكون اتغيّر أو الخبر اتحذف.</p>
-    <p><a class="btn yellow" href="/">ارجع للرئيسية</a> <a class="btn ghost" href="/bulletin/">نشرة اليوم</a></p>
+<Layout title="الصفحة مش موجودة | آخر ١٢ ساعة" description="الصفحة اللي بتدور عليها مش موجودة على موقع آخر ١٢ ساعة.">
+  <main class="wrap">
+    <section class="not-found">
+      <div class="not-found-code" aria-hidden="true">٤٠٤</div>
+      <h1>📍 الصفحة دي مش على الخريطة</h1>
+      <p class="muted">الرابط ممكن يكون اتغيّر أو الخبر اتحذف. جرّب البحث أو ارجع للنشرة.</p>
+      <form class="search-box big not-found-search" role="search" action="/search/" method="get">
+        <input type="search" name="q" placeholder="ابحث في الأخبار…" aria-label="كلمة البحث" />
+        <button class="btn" type="submit">ابحث</button>
+      </form>
+      <p class="not-found-actions">
+        <a class="btn" href="/">الصفحة الرئيسية</a>
+        <a class="btn ghost" href="/bulletin/">نشرة اليوم</a>
+      </p>
+    </section>
+    {latest.length > 0 && (
+      <>
+        <div class="section-head"><h2>آخر الأخبار</h2></div>
+        <section class="grid">{latest.map(n => <NewsCard entry={n} />)}</section>
+      </>
+    )}
   </main>
 </Layout>

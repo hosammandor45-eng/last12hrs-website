@@ -1,69 +1,152 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import NewsCard from '../components/NewsCard.astro';
-import AdSlot from '../components/AdSlot.astro';
 import settings from '../data/settings.json';
-import { getPublishedNews, CATEGORIES, formatDateTime, tiktokVideoId } from '../lib/news';
+import VideoCards from '../components/VideoCards.astro';
+import { getSettingsVideos } from '../lib/videos';
+import {
+  getPublishedNews, CATEGORIES, SECTION_GROUPS, relativeTime, formatTime,
+  displayImage, newsUrl, type NewsEntry,
+} from '../lib/news';
 
 const news = await getPublishedNews();
 const featured = news.find(n => n.data.featured) ?? news[0];
-const rest = news.filter(n => n.id !== featured?.id);
-const tickerItems = (news.filter(n => n.data.breaking).length ? news.filter(n => n.data.breaking) : news).slice(0, 8);
-const videos = (settings.tiktokVideos || []).map(tiktokVideoId).filter(Boolean) as string[];
+const topStories = news.filter(n => n.id !== featured?.id).slice(0, 4);
+const latest = news.slice(0, 8);
+// الأكثر قراءة: لا بيانات قراءة حقيقية بعد — ترتيب بالأهمية (رئيسي/عاجل) ثم الأحدث
+const mostRead = [...news]
+  .sort((a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    Number(b.data.breaking) - Number(a.data.breaking) ||
+    b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 5);
+
+const blocks = SECTION_GROUPS
+  .map(g => ({ ...g, items: news.filter(n => g.cats.includes(n.data.category)).slice(0, 4) }))
+  .filter(g => g.items.length > 0);
+
+const settingsVideos = getSettingsVideos(6);
+
+const arNum = (n: number) => n.toLocaleString('ar-EG');
+const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
 ---
 <Layout title="آخر ١٢ ساعة | أهم أخبار آخر ١٢ ساعة على الخريطة"
-  description="أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. مصر والشرق الأوسط والعالم والاقتصاد والرياضة.">
-  {tickerItems.length > 0 && (
-    <div class="ticker" aria-label="شريط العاجل">
-      <span class="ticker-label">عاجل</span>
-      <div class="ticker-track">
-        {[...tickerItems, ...tickerItems].map(n => <a href={`/news/${n.id}/`}>{n.data.title}</a>)}
-      </div>
-    </div>
-  )}
-
+  description="أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. سياسة واقتصاد ورياضة وتكنولوجيا ومنوعات وفيديو.">
   <main class="wrap">
     {featured && (
-      <section class="hero" aria-label="الخبر الرئيسي">
+      <section class="home-top" aria-label="أهم الأخبار">
         <article class="hero-card">
-          <a href={`/news/${featured.id}/`}>
-            <img src={featured.data.image} alt={featured.data.imageAlt || featured.data.title} width="1200" height="675" fetchpriority="high" />
+          <a href={newsUrl(featured)}>
+            <img src={displayImage(featured.data.image)} alt={featured.data.imageAlt || featured.data.title}
+              width="1200" height="675" fetchpriority="high" />
           </a>
-          <div class="hero-body">
-            <span class="badge">{CATEGORIES[featured.data.category].label}</span>
+          <div style="margin-top:14px">
+            <span class="badge">{badge(featured)}</span>
             {featured.data.breaking && <span class="badge red">عاجل</span>}
             {featured.data.demo && <span class="badge demo">خبر تجريبي</span>}
-            <h1><a href={`/news/${featured.id}/`}>{featured.data.title}</a></h1>
-            <p class="lead">{featured.data.summary}</p>
-            <p class="small muted"><span class="pin">📍 {featured.data.location}</span> · {formatDateTime(featured.data.publishedAt)} · المصدر: {featured.data.sourceName}</p>
           </div>
+          <h1><a href={newsUrl(featured)}>{featured.data.title}</a></h1>
+          <p class="lead">{featured.data.summary}</p>
+          <p class="meta">
+            <span class="pin">📍 {featured.data.location}</span>
+            <time datetime={featured.data.publishedAt.toISOString()} data-relative>{relativeTime(featured.data.publishedAt)}</time>
+            <span>المصدر: {featured.data.sourceName}</span>
+          </p>
         </article>
+
+        <aside class="top-stories" aria-label="أخبار مهمة">
+          <h2>أهم الأخبار</h2>
+          {topStories.map(n => (
+            <article class="mini">
+              <a href={newsUrl(n)}>
+                <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="236" height="148" />
+              </a>
+              <div>
+                <span class="badge">{badge(n)}</span>
+                {n.data.breaking && <span class="badge red">عاجل</span>}
+                {n.data.demo && <span class="badge demo">تجريبي</span>}
+                <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+                <p class="meta"><time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time></p>
+              </div>
+            </article>
+          ))}
+        </aside>
       </section>
     )}
 
-    <div class="section-head"><h2>أحدث الأخبار</h2></div>
-    <section class="grid" aria-label="أحدث الأخبار">
-      {rest.map(n => <NewsCard entry={n} />)}
+    {news.length === 0 && <p class="muted" style="padding:30px 0">لسه مفيش أخبار منشورة. ضيف أول خبر من لوحة التحكم.</p>}
+
+    <section class="home-mid" aria-label="آخر الأخبار والأكثر قراءة">
+      <div>
+        <div class="section-head"><h2>آخر الأخبار</h2><a class="more" href="/bulletin/">نشرة اليوم ←</a></div>
+        <ul class="latest-list">
+          {latest.map(n => (
+            <li>
+              <time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time>
+              <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="section-head"><h2>الأكثر قراءة</h2></div>
+        <ol class="most-read">
+          {mostRead.map((n, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{arNum(i + 1)}</span>
+              <div>
+                <span class="badge">{badge(n)}</span>
+                <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
-    {news.length === 0 && <p class="muted">لسه مفيش أخبار منشورة. ضيف أول خبر من لوحة التحكم.</p>}
 
-    <AdSlot slot="top" label="مكان إعلان Google AdSense — الرئيسية" />
-
-    <div class="section-head"><h2>آخر فيديوهات تيك توك</h2></div>
-    {videos.length > 0 ? (
-      <section class="tiktok-grid" aria-label="آخر فيديوهات تيك توك">
-        {videos.slice(0, 3).map(id => (
-          <iframe class="tiktok-embed" src={`https://www.tiktok.com/embed/v2/${id}`}
-            title="فيديو من حساب آخر ١٢ ساعة على تيك توك" loading="lazy" allowfullscreen
-            allow="encrypted-media; fullscreen"></iframe>
-        ))}
+    {blocks.map(block => (
+      <section class="section-block" id={`section-${block.slug}`} aria-label={`قسم ${block.label}`}>
+        <div class="section-head">
+          <h2>{block.label}</h2>
+          <a class="more" href={`/category/${block.slug}/`}>المزيد ←</a>
+        </div>
+        <div class="block-grid">
+          <article class="block-lead">
+            <a href={newsUrl(block.items[0])}>
+              <img src={displayImage(block.items[0].data.image)} alt={block.items[0].data.imageAlt || block.items[0].data.title}
+                loading="lazy" width="960" height="540" />
+            </a>
+            <div style="margin-top:12px">
+              <span class="badge">{badge(block.items[0])}</span>
+              {block.items[0].data.demo && <span class="badge demo">خبر تجريبي</span>}
+            </div>
+            <h3><a href={newsUrl(block.items[0])}>{block.items[0].data.title}</a></h3>
+            <p>{block.items[0].data.summary}</p>
+            <p class="meta"><time datetime={block.items[0].data.publishedAt.toISOString()} data-relative>{relativeTime(block.items[0].data.publishedAt)}</time></p>
+          </article>
+          <div class="block-list">
+            {block.items.slice(1, 4).map(n => (
+              <article class="mini">
+                <a href={newsUrl(n)}>
+                  <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="236" height="148" />
+                </a>
+                <div>
+                  <span class="badge">{badge(n)}</span>
+                  {n.data.demo && <span class="badge demo">تجريبي</span>}
+                  <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+                  <p class="meta"><time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time></p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
-    ) : (
-      <section class="cta-card">
-        <h3>شوف النشرة على تيك توك</h3>
-        <p class="muted">كل ١٢ ساعة نشرة سريعة على الخريطة، والخبر الكامل هنا على الموقع.</p>
-        <a class="btn" href={settings.tiktokUrl} target="_blank" rel="noopener">تابعنا على تيك توك @last12hrs</a>
-      </section>
-    )}
+    ))}
   </main>
+
+  <section class="video-section" id="video" aria-label="قسم الفيديو">
+    <div class="wrap">
+      <div class="section-head"><h2>فيديو</h2></div>
+      <VideoCards videos={settingsVideos} />
+    </div>
+  </section>
 </Layout>

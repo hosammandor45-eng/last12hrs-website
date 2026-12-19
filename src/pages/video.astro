@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import VideoCards from '../components/VideoCards.astro';
+import settings from '../data/settings.json';
+import { getSettingsVideos } from '../lib/videos';
+
+const videos = getSettingsVideos(24);
+---
+<Layout title="فيديو | آخر ١٢ ساعة"
+  description="فيديوهات آخر ١٢ ساعة: نشرات سريعة على الخريطة كل ١٢ ساعة من حسابنا على تيك توك وقناتنا على يوتيوب، والخبر الكامل بمصدره على الموقع.">
+  <main>
+    <section class="video-section video-page" aria-label="قسم الفيديو">
+      <div class="wrap">
+        <nav class="breadcrumb on-dark" aria-label="مسار الصفحة">
+          <a href="/">الرئيسية</a> <span aria-hidden="true">›</span> <span>فيديو</span>
+        </nav>
+        <div class="section-head"><h1>فيديو</h1></div>
+        <p class="video-lead">نشرة آخر ١٢ ساعة بالفيديو على الخريطة — مين قال إيه؟ وكل خبر كامل بمصدره هنا على الموقع.</p>
+        <VideoCards videos={videos} />
+        {videos.length > 0 && (
+          <p class="video-more">
+            <a class="btn red" href={settings.tiktokUrl} target="_blank" rel="noopener">كل الفيديوهات على تيك توك @last12hrs</a>
+          </p>
+        )}
+      </div>
+    </section>
+  </main>
+</Layout>

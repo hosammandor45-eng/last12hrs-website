@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getPublishedNews, CATEGORIES } from '../lib/news';
+import { getPublishedNews, CATEGORIES, newsUrl } from '../lib/news';
 
 export async function GET(context: APIContext) {
   const news = await getPublishedNews();
@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
       title: n.data.title,
       description: n.data.summary,
       pubDate: n.data.publishedAt,
-      link: `/news/${n.id}/`,
+      link: newsUrl(n),
       categories: [CATEGORIES[n.data.category].label],
     })),
     customData: '<language>ar-eg</language>',
