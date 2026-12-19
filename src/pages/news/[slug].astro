@@ -3,11 +3,14 @@ import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { getPublishedNews, CATEGORIES, formatDateTime } from '../../lib/news';
+import {
+  getPublishedNews, CATEGORIES, formatDateTime, relativeTime, readingMinutes,
+  displayImage, newsSlug, newsUrl,
+} from '../../lib/news';
 
 export async function getStaticPaths() {
   const news = await getPublishedNews();
-  return news.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+  return news.map(entry => ({ params: { slug: newsSlug(entry) }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const d = entry.data;
@@ -16,11 +19,21 @@ const all = await getPublishedNews();
 const related = [
   ...all.filter(n => n.id !== entry.id && n.data.category === d.category),
   ...all.filter(n => n.id !== entry.id && n.data.category !== d.category),
-].slice(0, 3);
+].slice(0, 4);
+const mostRead = [...all]
+  .sort((a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    Number(b.data.breaking) - Number(a.data.breaking) ||
+    b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 5);
+const author = (d.author || '').trim() || 'آخر ١٢ ساعة';
+const minutes = readingMinutes(entry.body || '');
 const site = Astro.site ?? new URL('https://last12hrs.pages.dev');
-const pageUrl = new URL(`/news/${entry.id}/`, site).href;
+const pageUrl = new URL(newsUrl(entry), site).href;
 const shareText = encodeURIComponent(`${d.title} — آخر ١٢ ساعة`);
 const shareUrl = encodeURIComponent(pageUrl);
+const caption = (d.imageCaption || '').trim() || d.imageAlt || '';
+const arNum = (n: number) => n.toLocaleString('ar-EG');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
@@ -30,7 +43,11 @@ const jsonLd = {
   datePublished: d.publishedAt.toISOString(),
   dateModified: d.publishedAt.toISOString(),
   inLanguage: 'ar',
-  author: { '@type': 'Organization', name: 'آخر ١٢ ساعة' },
+  articleSection: CATEGORIES[d.category].label,
+  keywords: (d.tags || []).join(', '),
+  author: d.author?.trim()
+    ? { '@type': 'Person', name: author }
+    : { '@type': 'Organization', name: 'آخر ١٢ ساعة' },
   publisher: { '@type': 'Organization', name: 'آخر ١٢ ساعة', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', site).href } },
   mainEntityOfPage: pageUrl,
 };
@@ -38,55 +55,104 @@ const jsonLd = {
 <Layout title={`${d.title} | آخر ١٢ ساعة`} description={d.summary} image={d.image}
   type="article" publishedAt={d.publishedAt} jsonLd={jsonLd}>
   <main class="wrap">
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a>
+      <span aria-hidden="true">›</span>
+      <a href={`/category/${d.category}/`}>{CATEGORIES[d.category].label}</a>
+    </nav>
+
     <div class="article-layout">
       <article class="article">
         <div>
-          <a class="badge" href={`/category/${d.category}/`}>{CATEGORIES[d.category].label}</a>
+          <span class="badge">{CATEGORIES[d.category].label}</span>
           {d.breaking && <span class="badge red">عاجل</span>}
           {d.demo && <span class="badge demo">خبر تجريبي — مش خبر حقيقي</span>}
         </div>
         <h1>{d.title}</h1>
-        <p class="lead">{d.summary}</p>
-        <p class="small muted">
-          <span class="pin">📍 {d.location}</span> · {formatDateTime(d.publishedAt)}
-          {d.league && <> · {d.league}</>}
-        </p>
+        <p class="subtitle">{d.summary}</p>
 
-        <AdSlot slot="top" label="مكان إعلان Google AdSense — فوق المقال" />
-
-        <img class="article-img" src={d.image} alt={d.imageAlt || d.title} width="1200" height="675" />
-        {d.score && <div class="score" aria-label="نتيجة المباراة">النتيجة: {d.score}</div>}
-
-        <div class="article-body"><Content /></div>
-
-        <AdSlot slot="inArticle" label="مكان إعلان Google AdSense — داخل المقال" />
-
-        <aside class="source-box" aria-label="مصدر الخبر">
-          <h3>مين قال إيه؟ — مصدر الخبر</h3>
-          <p>المصدر: <strong>{d.sourceName}</strong></p>
-          <p>رابط الخبر الأصلي: <a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceUrl}</a></p>
-        </aside>
+        <div class="byline">
+          <span class="author">{author}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={d.publishedAt.toISOString()}>{formatDateTime(d.publishedAt)}</time>
+          <span aria-hidden="true">·</span>
+          <span>مدة القراءة: {arNum(minutes)} {minutes === 1 ? 'دقيقة' : minutes === 2 ? 'دقيقتان' : 'دقائق'}</span>
+          <span aria-hidden="true">·</span>
+          <span class="pin">📍 {d.location}</span>
+          {d.league && <><span aria-hidden="true">·</span><span>{d.league}</span></>}
+        </div>
 
         <div class="share" aria-label="مشاركة الخبر">
           <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">واتساب</a>
           <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener">فيسبوك</a>
           <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">X</a>
+          <a href={`https://t.me/share/url?url=${shareUrl}&text=${shareText}`} target="_blank" rel="noopener">تليجرام</a>
           <button type="button" id="copyBtn" data-url={pageUrl}>نسخ الرابط</button>
         </div>
+
+        <figure>
+          <img class="article-img" src={displayImage(d.image)} alt={d.imageAlt || d.title}
+            width="1200" height="675" fetchpriority="high" />
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+
+        {d.score && <div class="score" aria-label="نتيجة المباراة" style="margin-bottom:20px">النتيجة: {d.score}</div>}
+
+        <div class="article-body" id="articleBody"><Content /></div>
+
+        <template id="inArticleAd"><AdSlot slot="inArticle" label="مكان إعلان" /></template>
+
+        <aside class="source-box" aria-label="مصدر الخبر">
+          <h3>مين قال إيه؟ — مصدر الخبر</h3>
+          <p>المصدر: <strong>{d.sourceName}</strong></p>
+          <p style="margin:0">رابط الخبر الأصلي: <a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceUrl}</a></p>
+        </aside>
+
+        {d.tags && d.tags.length > 0 && (
+          <div class="tags" aria-label="وسوم الخبر">
+            {d.tags.map(t => <a href={`/search/?q=${encodeURIComponent(t)}`}>{t}</a>)}
+          </div>
+        )}
 
         {related.length > 0 && (
           <section aria-label="أخبار ذات صلة">
             <div class="section-head"><h2>أخبار ذات صلة</h2></div>
-            <div class="grid">{related.map(n => <NewsCard entry={n} />)}</div>
+            <div class="related-grid">{related.map(n => <NewsCard entry={n} />)}</div>
           </section>
         )}
       </article>
-      <aside class="sidebar">
-        <AdSlot slot="sidebar" label="مكان إعلان Google AdSense — الجانب" />
+
+      <aside class="sidebar" aria-label="الأكثر قراءة وإعلان">
+        <div class="sticky">
+          <section>
+            <h2>الأكثر قراءة</h2>
+            <ol class="most-read">
+              {mostRead.map((n, i) => (
+                <li>
+                  <span class="num" aria-hidden="true">{arNum(i + 1)}</span>
+                  <div>
+                    <span class="badge">{CATEGORIES[n.data.category].label}</span>
+                    <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <AdSlot slot="sidebar" label="مكان إعلان" />
+        </div>
       </aside>
     </div>
   </main>
   <script>
+    // إعلان داخل المقال بعد الفقرة الثالثة فعليًا
+    const body = document.getElementById('articleBody');
+    const tpl = document.getElementById('inArticleAd') as HTMLTemplateElement | null;
+    if (body && tpl) {
+      const paras = body.querySelectorAll(':scope > p');
+      const ad = tpl.content.cloneNode(true);
+      if (paras.length >= 3) paras[2].after(ad);
+      else body.appendChild(ad);
+    }
     const btn = document.getElementById('copyBtn');
     btn?.addEventListener('click', async () => {
       try {
