@@ -86,12 +86,12 @@ const isActive = (href: string) => path === href;
 <script>
   // التاريخ الميلادي والهجري
   const now = new Date();
-  const greg = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-  const hijri = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  const greg = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  const hijri = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
   const dEl = document.getElementById('topDate');
   const hEl = document.getElementById('topDateHijri');
   if (dEl) dEl.textContent = greg;
-  if (hEl) hEl.textContent = '· ' + hijri;
+  if (hEl) hEl.textContent = hijri;
 
   // طقس أبوظبي من Open-Meteo (مجاني بلا مفتاح) — يختفي بهدوء لو فشل
   (async () => {
@@ -107,7 +107,7 @@ const isActive = (href: string) => path === href;
         code >= 80 && code <= 82 ? 'زخات مطر' : code >= 95 ? 'عواصف رعدية' : '';
       const el = document.getElementById('abuDhabiWeather');
       if (el) {
-        el.textContent = `أبوظبي ${t.toLocaleString('ar-EG')}°${desc ? ' ' + desc : ''}`;
+        el.textContent = `أبوظبي ${t.toLocaleString('ar-EG-u-nu-latn')}°${desc ? ' ' + desc : ''}`;
         el.hidden = false;
       }
     } catch { /* يبقى مخفيًا */ }
