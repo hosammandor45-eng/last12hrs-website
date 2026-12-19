@@ -1,36 +1,113 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NewsCard from '../../components/NewsCard.astro';
-import { getPublishedNews, CATEGORIES, SPORTS_SCOPES } from '../../lib/news';
+import {
+  getPublishedNews, CATEGORIES, SECTION_GROUPS, SPORTS_SCOPES,
+  displayImage, newsUrl, relativeTime,
+} from '../../lib/news';
 
 export function getStaticPaths() {
   return Object.keys(CATEGORIES).map(slug => ({ params: { slug } }));
 }
 const { slug } = Astro.params;
 const cat = CATEGORIES[slug!];
-const news = (await getPublishedNews()).filter(n => n.data.category === slug);
-const sportsGroups = slug === 'sports'
-  ? ['egypt', 'global', 'europe'].map(scope => ({
-      scope, label: SPORTS_SCOPES[scope],
-      items: news.filter(n => (n.data.sportsScope || 'egypt') === scope),
-    }))
-  : [];
+const groupCats = SECTION_GROUPS.find(g => g.slug === slug)?.cats ?? [slug];
+let news = (await getPublishedNews()).filter(n => groupCats.includes(n.data.category));
+// الرياضة بترتيبها: مصر أولًا، ثم البطولات العالمية، ثم الدوريات الأوروبية الخمسة
+if (slug === 'sports') {
+  const rank = (s: string) => (s === 'egypt' ? 0 : s === 'global' ? 1 : 2);
+  news = [...news].sort((a, b) =>
+    rank(a.data.sportsScope || 'egypt') - rank(b.data.sportsScope || 'egypt') ||
+    b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+}
+const [lead, ...rest] = news;
+const PAGE = 6; // عدد الكروت في كل دفعة «تحميل المزيد»
+const arNum = (n: number) => n.toLocaleString('ar-EG');
+const latest = (await getPublishedNews()).slice(0, 3);
 ---
 <Layout title={`${cat.label} | آخر ١٢ ساعة`} description={cat.description}>
   <main class="wrap">
-    <div class="section-head"><h2>{slug === 'sports' ? 'رياضة — مصر أولًا' : cat.label}</h2></div>
-    <p class="lead">{cat.description}</p>
-    {slug === 'sports' ? sportsGroups.map(g => (
-      <section aria-label={g.label}>
-        <div class="section-head"><h2>{g.label}</h2></div>
-        {g.items.length
-          ? <div class="grid">{g.items.map(n => <NewsCard entry={n} />)}</div>
-          : <p class="muted">لسه مفيش أخبار في القسم ده.</p>}
-      </section>
-    )) : (
-      news.length
-        ? <section class="grid">{news.map(n => <NewsCard entry={n} />)}</section>
-        : <p class="muted">لسه مفيش أخبار في القسم ده.</p>
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> <span aria-hidden="true">›</span> <span>{cat.label}</span>
+    </nav>
+    <div class="page-head">
+      <h1>{slug === 'sports' ? 'رياضة — مصر أولًا' : cat.label}</h1>
+      <p class="lead">{cat.description}</p>
+      {news.length > 0 && <p class="meta">{arNum(news.length)} {news.length === 1 ? 'خبر' : 'أخبار'} في القسم ده</p>}
+    </div>
+
+    {lead ? (
+      <>
+        <article class="category-lead">
+          <a href={newsUrl(lead)}>
+            <img src={displayImage(lead.data.image)} alt={lead.data.imageAlt || lead.data.title}
+              width="1200" height="675" fetchpriority="high" />
+          </a>
+          <div class="category-lead-body">
+            <div>
+              <span class="badge">{CATEGORIES[lead.data.category].label}</span>
+              {lead.data.category === 'sports' && lead.data.sportsScope && (
+                <span class="badge scope">{SPORTS_SCOPES[lead.data.sportsScope]}</span>
+              )}
+              {lead.data.breaking && <span class="badge red">عاجل</span>}
+              {lead.data.demo && <span class="badge demo">خبر تجريبي</span>}
+            </div>
+            <h2><a href={newsUrl(lead)}>{lead.data.title}</a></h2>
+            <p class="lead">{lead.data.summary}</p>
+            {lead.data.score && <div class="score">{lead.data.score}</div>}
+            <p class="meta">
+              <span class="pin">📍 {lead.data.location}</span>
+              <time datetime={lead.data.publishedAt.toISOString()} data-relative>{relativeTime(lead.data.publishedAt)}</time>
+              <span>المصدر: {lead.data.sourceName}</span>
+            </p>
+          </div>
+        </article>
+
+        {rest.length > 0 && (
+          <section class="grid category-grid" aria-label={`أخبار ${cat.label}`}>
+            {rest.map((n, i) => (
+              <div class="grid-item" hidden={i >= PAGE}><NewsCard entry={n} /></div>
+            ))}
+          </section>
+        )}
+
+        {rest.length > PAGE && (
+          <div class="load-more-wrap">
+            <button class="btn ghost load-more" type="button" data-page={PAGE}>تحميل المزيد</button>
+            <p class="muted small load-more-count" aria-live="polite"></p>
+          </div>
+        )}
+      </>
+    ) : (
+      <>
+        <div class="empty-state">
+          <div class="empty-pin" aria-hidden="true">📍</div>
+          <h2>لسه مفيش أخبار في {cat.label}</h2>
+          <p class="muted">القسم ده هيتملى مع النشرات الجاية. في الوقت ده، شوف آخر الأخبار من كل الأقسام.</p>
+          <p><a class="btn" href="/bulletin/">نشرة اليوم</a></p>
+        </div>
+        <div class="section-head"><h2>آخر الأخبار</h2></div>
+        <section class="grid">{latest.map(n => <NewsCard entry={n} />)}</section>
+      </>
     )}
   </main>
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.load-more');
+    if (btn) {
+      const page = Number(btn.dataset.page || 6);
+      const items = [...document.querySelectorAll<HTMLElement>('.category-grid .grid-item')];
+      const count = document.querySelector<HTMLElement>('.load-more-count');
+      const arNum = (n: number) => n.toLocaleString('ar-EG');
+      const update = () => {
+        const shown = items.filter(i => !i.hidden).length;
+        if (count) count.textContent = `ظاهر ${arNum(shown + 1)} من ${arNum(items.length + 1)} خبر`;
+        if (shown >= items.length) btn.remove();
+      };
+      btn.addEventListener('click', () => {
+        items.filter(i => i.hidden).slice(0, page).forEach(i => { i.hidden = false; });
+        update();
+      });
+      update();
+    }
+  </script>
 </Layout>
