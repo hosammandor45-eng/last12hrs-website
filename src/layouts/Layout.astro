@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import AdSlot from '../components/AdSlot.astro';
 import settings from '../data/settings.json';
 import '../styles/global.css';
 
@@ -41,10 +42,17 @@ const adsense = (settings.adsenseClient || '').trim();
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
-  <meta name="theme-color" content="#0B0B0C" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <script is:inline>
+    // الوضع الليلي: اختيار محفوظ، وإلا تفضيل الجهاز
+    try {
+      var saved = localStorage.getItem('last12hrs-theme');
+      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   {gaId.startsWith('G-') && (
     <>
@@ -62,7 +70,33 @@ const adsense = (settings.adsenseClient || '').trim();
 </head>
 <body>
   <Header />
+  <div class="wrap"><AdSlot slot="top" label="مكان إعلان" /></div>
   <slot />
+  <div class="wrap pre-footer-ad"><AdSlot slot="bottom" label="مكان إعلان" /></div>
   <Footer />
+  <script>
+    // تحديث الأوقات النسبية في متصفح القارئ (الصفحة ثابتة البناء)
+    const arNum = (n: number) => n.toLocaleString('ar-EG');
+    function rel(iso: string): string {
+      const mins = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      if (mins < 1) return 'الآن';
+      if (mins === 1) return 'منذ دقيقة';
+      if (mins === 2) return 'منذ دقيقتين';
+      if (mins < 60) return `منذ ${arNum(mins)} ${mins <= 10 ? 'دقائق' : 'دقيقة'}`;
+      const h = Math.floor(mins / 60);
+      if (h === 1) return 'منذ ساعة';
+      if (h === 2) return 'منذ ساعتين';
+      if (h < 24) return `منذ ${arNum(h)} ${h <= 10 ? 'ساعات' : 'ساعة'}`;
+      const d = Math.floor(h / 24);
+      if (d === 1) return 'منذ يوم';
+      if (d === 2) return 'منذ يومين';
+      if (d < 30) return `منذ ${arNum(d)} ${d <= 10 ? 'أيام' : 'يومًا'}`;
+      return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long' }).format(new Date(iso));
+    }
+    document.querySelectorAll<HTMLElement>('[data-relative]').forEach(el => {
+      const iso = el.getAttribute('datetime');
+      if (iso) el.textContent = rel(iso);
+    });
+  </script>
 </body>
 </html>
