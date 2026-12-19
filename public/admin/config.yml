@@ -38,14 +38,26 @@ collections:
         name: category
         widget: select
         options:
+          - { label: "سياسة", value: politics }
           - { label: "مصر", value: egypt }
           - { label: "الشرق الأوسط", value: middle-east }
           - { label: "العالم", value: world }
           - { label: "اقتصاد", value: economy }
           - { label: "رياضة", value: sports }
+          - { label: "تكنولوجيا", value: tech }
+          - { label: "منوعات", value: entertainment }
       - { label: "المكان (الدولة أو المدينة)", name: location, widget: string, hint: "مثال: القاهرة، مصر — أو أبوظبي، الإمارات" }
       - { label: "صورة الخبر", name: image, widget: image, hint: "ارفع صورة من جهازك، ويفضّل تكون أفقية" }
       - { label: "وصف الصورة (اختياري)", name: imageAlt, widget: string, required: false }
+      - { label: "تعليق الصورة (اختياري)", name: imageCaption, widget: string, required: false, hint: "سطر يظهر تحت صورة الخبر" }
+      - { label: "اسم الكاتب (اختياري)", name: author, widget: string, required: false, hint: "سيبه فاضي وهيظهر اسم الموقع" }
+      - label: "وسوم (اختياري)"
+        name: tags
+        widget: list
+        required: false
+        hint: "كلمات مفتاحية للخبر، كل وسم لوحده"
+        field: { label: "وسم", name: tag, widget: string }
+      - { label: "رابط الخبر المختصر (اختياري)", name: slug, widget: string, required: false, hint: "رابط عربي واضح للخبر الجديد، مثال: نتيجة-مباراة-الأهلي. سيبه فاضي وهيتولد تلقائيًا" }
       - { label: "نص المقال كامل", name: body, widget: markdown, hint: "اكتب التفاصيل: إيه حصل، امتى، فين، ومين قال إيه" }
       - { label: "اسم المصدر", name: sourceName, widget: string, hint: "مثال: وكالة الأنباء، صحيفة كذا، بيان رسمي" }
       - { label: "رابط المصدر (الخبر الأصلي)", name: sourceUrl, widget: string, pattern: ['^https?://.+', "لازم يبدأ بـ https://"] }
@@ -81,6 +93,15 @@ collections:
             widget: list
             hint: "الصق رابط كل فيديو كامل (اللي فيه /video/). سيبها فاضية لو لسه مفيش"
             field: { label: "رابط فيديو", name: video, widget: string, required: false }
+          - label: "فيديوهات قسم الفيديو (يوتيوب أو تيك توك)"
+            name: videos
+            widget: list
+            required: false
+            hint: "حط رابط الفيديو وعنوانه ومدته، وهيظهر كارت في قسم الفيديو بالرئيسية"
+            fields:
+              - { label: "رابط الفيديو", name: url, widget: string }
+              - { label: "عنوان الفيديو", name: title, widget: string, required: false }
+              - { label: "المدة (مثال ١:٣٠)", name: duration, widget: string, required: false }
           - { label: "معرّف Google Analytics (يبدأ بـ G-)", name: gaId, widget: string, required: false, hint: "سيبه فاضي لحد ما تعمل حساب Analytics" }
           - { label: "معرّف AdSense (يبدأ بـ ca-pub-)", name: adsenseClient, widget: string, required: false, hint: "سيبه فاضي لحد قبول AdSense" }
           - label: "وحدات إعلانات AdSense"
@@ -90,3 +111,4 @@ collections:
               - { label: "وحدة فوق المقال", name: top, widget: string, required: false }
               - { label: "وحدة داخل المقال", name: inArticle, widget: string, required: false }
               - { label: "وحدة الجانب", name: sidebar, widget: string, required: false }
+              - { label: "وحدة قبل الفوتر", name: bottom, widget: string, required: false }
