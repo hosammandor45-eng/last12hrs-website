@@ -209,7 +209,7 @@ nav.main a.active{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);border-r
 .source-box{overflow-wrap:anywhere}
 .source-box a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
 .source-box .source-domain{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
-.source-box .source-open{margin-top:6px}
+.source-box .source-open{margin-top:6px;color:#fff}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
 .tags a,.tags span{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:600}
 .related-grid{display:grid;grid-template-columns:1fr;gap:20px}
