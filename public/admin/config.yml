@@ -10,7 +10,7 @@ backend:
   branch: main
   # ⚠️ استبدل ده بعنوان خدمة تسجيل الدخول (sveltia-cms-auth) بعد ما تنشرها على Cloudflare Workers
   # مثال: https://sveltia-cms-auth.اسمك.workers.dev
-  base_url: https://YOUR-AUTH-WORKER.workers.dev
+  base_url: https://sveltia-cms-auth.hosammandor45.workers.dev
   auth_endpoint: auth
 
 # عنوان الموقع (بيتستخدم في معاينة الروابط داخل اللوحة)
