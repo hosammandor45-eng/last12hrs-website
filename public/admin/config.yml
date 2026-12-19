@@ -1,0 +1,92 @@
+# ============================================================
+# إعدادات لوحة التحكم — عدّل السطرين اللي عليهم علامة ⚠️ بس
+# الشرح الكامل خطوة بخطوة موجود في README.md
+# ============================================================
+backend:
+  name: github
+  # ⚠️ استبدل hosammandor45-eng باسم حسابك على GitHub
+  # مثال: hosam123/last12hrs-website
+  repo: hosammandor45-eng/last12hrs-website
+  branch: main
+  # ⚠️ استبدل ده بعنوان خدمة تسجيل الدخول (sveltia-cms-auth) بعد ما تنشرها على Cloudflare Workers
+  # مثال: https://sveltia-cms-auth.اسمك.workers.dev
+  base_url: https://YOUR-AUTH-WORKER.workers.dev
+  auth_endpoint: auth
+
+# عنوان الموقع (بيتستخدم في معاينة الروابط داخل اللوحة)
+site_url: https://last12hrs.pages.dev
+display_url: https://last12hrs.pages.dev
+
+locale: ar
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: news
+    label: الأخبار
+    label_singular: خبر
+    folder: src/content/news
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{category}}"
+    sortable_fields: [publishedAt, title]
+    fields:
+      - { label: "العنوان", name: title, widget: string, hint: "عنوان واضح ومباشر، زي ما هيظهر في جوجل وعند المشاركة" }
+      - { label: "الملخص", name: summary, widget: text, hint: "سطر أو سطرين يلخصوا الخبر" }
+      - label: "القسم"
+        name: category
+        widget: select
+        options:
+          - { label: "مصر", value: egypt }
+          - { label: "الشرق الأوسط", value: middle-east }
+          - { label: "العالم", value: world }
+          - { label: "اقتصاد", value: economy }
+          - { label: "رياضة", value: sports }
+      - { label: "المكان (الدولة أو المدينة)", name: location, widget: string, hint: "مثال: القاهرة، مصر — أو أبوظبي، الإمارات" }
+      - { label: "صورة الخبر", name: image, widget: image, hint: "ارفع صورة من جهازك، ويفضّل تكون أفقية" }
+      - { label: "وصف الصورة (اختياري)", name: imageAlt, widget: string, required: false }
+      - { label: "نص المقال كامل", name: body, widget: markdown, hint: "اكتب التفاصيل: إيه حصل، امتى، فين، ومين قال إيه" }
+      - { label: "اسم المصدر", name: sourceName, widget: string, hint: "مثال: وكالة الأنباء، صحيفة كذا، بيان رسمي" }
+      - { label: "رابط المصدر (الخبر الأصلي)", name: sourceUrl, widget: string, pattern: ['^https?://.+', "لازم يبدأ بـ https://"] }
+      - { label: "النتيجة (لو خبر ماتش بس)", name: score, widget: string, required: false, hint: "مثال: الأهلي ٢ — ١ الزمالك. سيبها فاضية لو مش ماتش" }
+      - label: "النطاق الرياضي (لو القسم رياضة)"
+        name: sportsScope
+        widget: select
+        required: false
+        default: ""
+        options:
+          - { label: "مش خبر رياضي", value: "" }
+          - { label: "رياضة مصر", value: egypt }
+          - { label: "بطولات عالمية", value: global }
+          - { label: "الدوريات الأوروبية الخمسة الكبرى", value: europe }
+      - { label: "الدوري أو البطولة (اختياري)", name: league, widget: string, required: false, hint: "مثال: الدوري الإنجليزي، دوري أبطال أوروبا" }
+      - { label: "خبر رئيسي (يظهر كبير في الرئيسية)", name: featured, widget: boolean, default: false }
+      - { label: "عاجل (يظهر في الشريط الأحمر)", name: breaking, widget: boolean, default: false }
+      - { label: "مسودة (مش هيظهر على الموقع)", name: draft, widget: boolean, default: false }
+      - { label: "خبر تجريبي", name: demo, widget: boolean, default: false, hint: "فعّلها بس للأخبار التجريبية" }
+      - { label: "تاريخ وساعة النشر", name: publishedAt, widget: datetime }
+
+  - name: settings
+    label: إعدادات الموقع
+    files:
+      - name: site
+        label: إعدادات عامة
+        file: src/data/settings.json
+        fields:
+          - { label: "بريد التواصل", name: contactEmail, widget: string, hint: "هيظهر في صفحة اتصل بنا" }
+          - { label: "رابط حساب تيك توك", name: tiktokUrl, widget: string, default: "https://www.tiktok.com/@last12hrs" }
+          - label: "روابط آخر ٣ فيديوهات تيك توك"
+            name: tiktokVideos
+            widget: list
+            hint: "الصق رابط كل فيديو كامل (اللي فيه /video/). سيبها فاضية لو لسه مفيش"
+            field: { label: "رابط فيديو", name: video, widget: string, required: false }
+          - { label: "معرّف Google Analytics (يبدأ بـ G-)", name: gaId, widget: string, required: false, hint: "سيبه فاضي لحد ما تعمل حساب Analytics" }
+          - { label: "معرّف AdSense (يبدأ بـ ca-pub-)", name: adsenseClient, widget: string, required: false, hint: "سيبه فاضي لحد قبول AdSense" }
+          - label: "وحدات إعلانات AdSense"
+            name: adsenseSlots
+            widget: object
+            fields:
+              - { label: "وحدة فوق المقال", name: top, widget: string, required: false }
+              - { label: "وحدة داخل المقال", name: inArticle, widget: string, required: false }
+              - { label: "وحدة الجانب", name: sidebar, widget: string, required: false }
