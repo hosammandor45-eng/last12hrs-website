@@ -1,0 +1,99 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getPublishedNews, CATEGORIES, formatDateTime } from '../../lib/news';
+
+export async function getStaticPaths() {
+  const news = await getPublishedNews();
+  return news.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const all = await getPublishedNews();
+const related = [
+  ...all.filter(n => n.id !== entry.id && n.data.category === d.category),
+  ...all.filter(n => n.id !== entry.id && n.data.category !== d.category),
+].slice(0, 3);
+const site = Astro.site ?? new URL('https://last12hrs.pages.dev');
+const pageUrl = new URL(`/news/${entry.id}/`, site).href;
+const shareText = encodeURIComponent(`${d.title} — آخر ١٢ ساعة`);
+const shareUrl = encodeURIComponent(pageUrl);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: d.title,
+  description: d.summary,
+  image: [new URL(d.image, site).href],
+  datePublished: d.publishedAt.toISOString(),
+  dateModified: d.publishedAt.toISOString(),
+  inLanguage: 'ar',
+  author: { '@type': 'Organization', name: 'آخر ١٢ ساعة' },
+  publisher: { '@type': 'Organization', name: 'آخر ١٢ ساعة', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', site).href } },
+  mainEntityOfPage: pageUrl,
+};
+---
+<Layout title={`${d.title} | آخر ١٢ ساعة`} description={d.summary} image={d.image}
+  type="article" publishedAt={d.publishedAt} jsonLd={jsonLd}>
+  <main class="wrap">
+    <div class="article-layout">
+      <article class="article">
+        <div>
+          <a class="badge" href={`/category/${d.category}/`}>{CATEGORIES[d.category].label}</a>
+          {d.breaking && <span class="badge red">عاجل</span>}
+          {d.demo && <span class="badge demo">خبر تجريبي — مش خبر حقيقي</span>}
+        </div>
+        <h1>{d.title}</h1>
+        <p class="lead">{d.summary}</p>
+        <p class="small muted">
+          <span class="pin">📍 {d.location}</span> · {formatDateTime(d.publishedAt)}
+          {d.league && <> · {d.league}</>}
+        </p>
+
+        <AdSlot slot="top" label="مكان إعلان Google AdSense — فوق المقال" />
+
+        <img class="article-img" src={d.image} alt={d.imageAlt || d.title} width="1200" height="675" />
+        {d.score && <div class="score" aria-label="نتيجة المباراة">النتيجة: {d.score}</div>}
+
+        <div class="article-body"><Content /></div>
+
+        <AdSlot slot="inArticle" label="مكان إعلان Google AdSense — داخل المقال" />
+
+        <aside class="source-box" aria-label="مصدر الخبر">
+          <h3>مين قال إيه؟ — مصدر الخبر</h3>
+          <p>المصدر: <strong>{d.sourceName}</strong></p>
+          <p>رابط الخبر الأصلي: <a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceUrl}</a></p>
+        </aside>
+
+        <div class="share" aria-label="مشاركة الخبر">
+          <a href={`https://wa.me/?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">واتساب</a>
+          <a href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`} target="_blank" rel="noopener">فيسبوك</a>
+          <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">X</a>
+          <button type="button" id="copyBtn" data-url={pageUrl}>نسخ الرابط</button>
+        </div>
+
+        {related.length > 0 && (
+          <section aria-label="أخبار ذات صلة">
+            <div class="section-head"><h2>أخبار ذات صلة</h2></div>
+            <div class="grid">{related.map(n => <NewsCard entry={n} />)}</div>
+          </section>
+        )}
+      </article>
+      <aside class="sidebar">
+        <AdSlot slot="sidebar" label="مكان إعلان Google AdSense — الجانب" />
+      </aside>
+    </div>
+  </main>
+  <script>
+    const btn = document.getElementById('copyBtn');
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.url || location.href);
+        btn.textContent = 'اتنسخ ✓';
+        setTimeout(() => (btn.textContent = 'نسخ الرابط'), 2000);
+      } catch { btn.textContent = 'انسخه من شريط العنوان'; }
+    });
+  </script>
+</Layout>
