@@ -1,1 +1,18 @@
-{"adsenseClient": "", "adsenseSlots": {"inArticle": "", "sidebar": "", "top": "", "bottom": ""}, "contactEmail": "ضع-بريدك-هنا@example.com", "gaId": "", "tiktokUrl": "https://www.tiktok.com/@last12hrs", "tiktokVideos": ["", "", ""], "videos": []}
+{
+  "contactEmail": "last12hrs.news@gmail.com",
+  "tiktokUrl": "https://www.tiktok.com/@last12hrs",
+  "tiktokVideos": [
+    "",
+    "",
+    ""
+  ],
+  "videos": [],
+  "gaId": "",
+  "adsenseClient": "",
+  "adsenseSlots": {
+    "top": "",
+    "inArticle": "",
+    "sidebar": "",
+    "bottom": ""
+  }
+}
