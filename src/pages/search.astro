@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPublishedNews, CATEGORIES } from '../lib/news';
+const news = await getPublishedNews();
+const index = news.map(n => ({
+  title: n.data.title, summary: n.data.summary, location: n.data.location,
+  category: CATEGORIES[n.data.category].label, url: `/news/${n.id}/`, image: n.data.image,
+  demo: n.data.demo,
+}));
+---
+<Layout title="البحث | آخر ١٢ ساعة" description="ابحث في كل أخبار آخر ١٢ ساعة.">
+  <main class="wrap">
+    <div class="section-head"><h2>ابحث في الأخبار</h2></div>
+    <form class="search-box" role="search" onsubmit="return false">
+      <input id="q" type="search" placeholder="اكتب كلمة… مثال: مصر، مباراة، اقتصاد" aria-label="كلمة البحث" autocomplete="off" />
+    </form>
+    <p class="muted small" id="count"></p>
+    <section class="grid" id="results" aria-live="polite"></section>
+  </main>
+  <script define:vars={{ index }}>
+    const q = document.getElementById('q');
+    const results = document.getElementById('results');
+    const count = document.getElementById('count');
+    const norm = s => (s || '').toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/إ|أ|آ/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+    function render(list) {
+      count.textContent = list.length ? `لقينا ${list.length.toLocaleString('ar-EG')} خبر` : 'مفيش نتائج — جرّب كلمة تانية';
+      results.innerHTML = list.map(n => `
+        <article class="card">
+          <a href="${n.url}"><img src="${n.image}" alt="" loading="lazy" width="640" height="360"></a>
+          <div class="card-body">
+            <div><span class="badge">${n.category}</span>${n.demo ? ' <span class="badge demo">خبر تجريبي</span>' : ''}</div>
+            <h3><a href="${n.url}">${n.title}</a></h3>
+            <p class="summary">${n.summary}</p>
+            <div class="card-meta"><span class="pin">📍 ${n.location}</span></div>
+          </div>
+        </article>`).join('');
+    }
+    render(index);
+    q.addEventListener('input', () => {
+      const term = norm(q.value.trim());
+      render(term ? index.filter(n => norm(n.title + ' ' + n.summary + ' ' + n.location + ' ' + n.category).includes(term)) : index);
+    });
+  </script>
+</Layout>

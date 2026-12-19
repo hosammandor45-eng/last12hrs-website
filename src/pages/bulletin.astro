@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPublishedNews, sortForBulletin, CATEGORIES, formatDateTime, formatShort } from '../lib/news';
+
+const all = await getPublishedNews();
+const now = new Date();
+const cutoff = new Date(now.getTime() - 12 * 60 * 60 * 1000);
+const inWindow = all.filter(n => n.data.publishedAt >= cutoff);
+// لو مفيش أخبار في آخر ١٢ ساعة وقت بناء الموقع، نعرض آخر نشرة متاحة بدل صفحة فاضية
+const isFallback = inWindow.length === 0 && all.length > 0;
+const items = sortForBulletin(isFallback ? all.slice(0, 8) : inWindow);
+const windowEnd = isFallback ? all[0].data.publishedAt : now;
+const windowStart = new Date(windowEnd.getTime() - 12 * 60 * 60 * 1000);
+const arabicNum = (n: number) => n.toLocaleString('ar-EG');
+---
+<Layout title="نشرة اليوم | آخر ١٢ ساعة"
+  description="كل أخبار آخر ١٢ ساعة في صفحة واحدة بنفس ترتيب فيديو التيك توك: مصر، ثم العالم العربي، ثم العالم. كل خبر بمصدره.">
+  <main class="wrap">
+    <div class="section-head"><h2>نشرة اليوم — آخر ١٢ ساعة</h2></div>
+    <p class="lead">أهم الأخبار بنفس ترتيب فيديو التيك توك: مصر الأول، بعدها العالم العربي (شامل الإمارات)، بعدها العالم، وبعده الاقتصاد والرياضة بترتيبها.</p>
+    <p class="muted">نافذة التغطية: من {formatDateTime(windowStart)} — لحد {formatDateTime(windowEnd)}.</p>
+    {isFallback && <p><span class="badge red">تنبيه</span> مفيش أخبار جديدة في آخر ١٢ ساعة، فدي آخر نشرة متاحة على الموقع.</p>}
+
+    {items.map((n, i) => (
+      <article class="bulletin-item">
+        <span class="bulletin-num">{arabicNum(i + 1)}</span>
+        <img src={n.data.image} alt={n.data.imageAlt || n.data.title} loading="lazy" width="240" height="168" />
+        <div>
+          <span class="badge">{CATEGORIES[n.data.category].label}</span>
+          {n.data.breaking && <span class="badge red">عاجل</span>}
+          {n.data.demo && <span class="badge demo">خبر تجريبي</span>}
+          <h3><a href={`/news/${n.id}/`}>{n.data.title}</a></h3>
+          <p class="muted">{n.data.summary}</p>
+          {n.data.score && <div class="score">{n.data.score}</div>}
+          <p class="small muted">
+            <span class="pin">📍 {n.data.location}</span> · {formatShort(n.data.publishedAt)} ·
+            المصدر: <a href={n.data.sourceUrl} target="_blank" rel="noopener nofollow" style="color:var(--yellow)">{n.data.sourceName}</a> ·
+            <a href={`/news/${n.id}/`} style="color:var(--yellow);font-weight:900">اقرأ الخبر كامل</a>
+          </p>
+        </div>
+      </article>
+    ))}
+    {items.length === 0 && <p class="muted">لسه مفيش أخبار منشورة.</p>}
+  </main>
+</Layout>

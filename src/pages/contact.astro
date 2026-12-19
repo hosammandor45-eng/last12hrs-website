@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import settings from '../data/settings.json';
+const email = settings.contactEmail;
+const isPlaceholder = !email || email.includes('example.com');
+---
+<Layout title="اتصل بنا | آخر ١٢ ساعة" description="تواصل مع فريق آخر ١٢ ساعة للملحوظات والتصحيحات والإعلانات.">
+  <main class="wrap prose">
+    <h1>اتصل بنا</h1>
+    <p>عندك ملحوظة، تصحيح لخبر، أو استفسار عن الإعلانات؟ ابعتلنا على البريد الإلكتروني:</p>
+    {isPlaceholder ? (
+      <p class="source-box">⚠️ بريد التواصل لسه ما اتحطش — صاحب الموقع هيضيفه من لوحة التحكم (إعدادات الموقع ← بريد التواصل).</p>
+    ) : (
+      <p><a class="btn yellow" href={`mailto:${email}`}>{email}</a></p>
+    )}
+    <p>أو تابعنا وراسلنا على تيك توك: <a href={settings.tiktokUrl} target="_blank" rel="noopener" dir="ltr">@last12hrs</a></p>
+    <p class="muted">بنرد على رسائل التصحيح بأسرع ما يمكن، ولو فيه خطأ في خبر بنصحّحه ونوضّح التصحيح.</p>
+  </main>
+</Layout>

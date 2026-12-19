@@ -1,0 +1,69 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NewsCard from '../components/NewsCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import settings from '../data/settings.json';
+import { getPublishedNews, CATEGORIES, formatDateTime, tiktokVideoId } from '../lib/news';
+
+const news = await getPublishedNews();
+const featured = news.find(n => n.data.featured) ?? news[0];
+const rest = news.filter(n => n.id !== featured?.id);
+const tickerItems = (news.filter(n => n.data.breaking).length ? news.filter(n => n.data.breaking) : news).slice(0, 8);
+const videos = (settings.tiktokVideos || []).map(tiktokVideoId).filter(Boolean) as string[];
+---
+<Layout title="آخر ١٢ ساعة | أهم أخبار آخر ١٢ ساعة على الخريطة"
+  description="أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. مصر والشرق الأوسط والعالم والاقتصاد والرياضة.">
+  {tickerItems.length > 0 && (
+    <div class="ticker" aria-label="شريط العاجل">
+      <span class="ticker-label">عاجل</span>
+      <div class="ticker-track">
+        {[...tickerItems, ...tickerItems].map(n => <a href={`/news/${n.id}/`}>{n.data.title}</a>)}
+      </div>
+    </div>
+  )}
+
+  <main class="wrap">
+    {featured && (
+      <section class="hero" aria-label="الخبر الرئيسي">
+        <article class="hero-card">
+          <a href={`/news/${featured.id}/`}>
+            <img src={featured.data.image} alt={featured.data.imageAlt || featured.data.title} width="1200" height="675" fetchpriority="high" />
+          </a>
+          <div class="hero-body">
+            <span class="badge">{CATEGORIES[featured.data.category].label}</span>
+            {featured.data.breaking && <span class="badge red">عاجل</span>}
+            {featured.data.demo && <span class="badge demo">خبر تجريبي</span>}
+            <h1><a href={`/news/${featured.id}/`}>{featured.data.title}</a></h1>
+            <p class="lead">{featured.data.summary}</p>
+            <p class="small muted"><span class="pin">📍 {featured.data.location}</span> · {formatDateTime(featured.data.publishedAt)} · المصدر: {featured.data.sourceName}</p>
+          </div>
+        </article>
+      </section>
+    )}
+
+    <div class="section-head"><h2>أحدث الأخبار</h2></div>
+    <section class="grid" aria-label="أحدث الأخبار">
+      {rest.map(n => <NewsCard entry={n} />)}
+    </section>
+    {news.length === 0 && <p class="muted">لسه مفيش أخبار منشورة. ضيف أول خبر من لوحة التحكم.</p>}
+
+    <AdSlot slot="top" label="مكان إعلان Google AdSense — الرئيسية" />
+
+    <div class="section-head"><h2>آخر فيديوهات تيك توك</h2></div>
+    {videos.length > 0 ? (
+      <section class="tiktok-grid" aria-label="آخر فيديوهات تيك توك">
+        {videos.slice(0, 3).map(id => (
+          <iframe class="tiktok-embed" src={`https://www.tiktok.com/embed/v2/${id}`}
+            title="فيديو من حساب آخر ١٢ ساعة على تيك توك" loading="lazy" allowfullscreen
+            allow="encrypted-media; fullscreen"></iframe>
+        ))}
+      </section>
+    ) : (
+      <section class="cta-card">
+        <h3>شوف النشرة على تيك توك</h3>
+        <p class="muted">كل ١٢ ساعة نشرة سريعة على الخريطة، والخبر الكامل هنا على الموقع.</p>
+        <a class="btn" href={settings.tiktokUrl} target="_blank" rel="noopener">تابعنا على تيك توك @last12hrs</a>
+      </section>
+    )}
+  </main>
+</Layout>
