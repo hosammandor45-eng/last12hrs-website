@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import {
-  getPublishedNews, CATEGORIES, formatDateTime, relativeTime, readingMinutes,
+  getPublishedNews, CATEGORIES, formatDateTime, relativeTime, readingMinutes, readingTimeLabel,
   displayImage, newsSlug, newsUrl,
 } from '../../lib/news';
 
@@ -20,7 +20,8 @@ const related = [
   ...all.filter(n => n.id !== entry.id && n.data.category === d.category),
   ...all.filter(n => n.id !== entry.id && n.data.category !== d.category),
 ].slice(0, 4);
-const mostRead = [...all]
+// الأكثر قراءة من غير المقال الحالي، وتتكمل لـ5 من اللي بعدها
+const mostRead = all.filter(n => n.id !== entry.id)
   .sort((a, b) =>
     Number(b.data.featured) - Number(a.data.featured) ||
     Number(b.data.breaking) - Number(a.data.breaking) ||
@@ -33,7 +34,10 @@ const pageUrl = new URL(newsUrl(entry), site).href;
 const shareText = encodeURIComponent(`${d.title} — آخر ١٢ ساعة`);
 const shareUrl = encodeURIComponent(pageUrl);
 const caption = (d.imageCaption || '').trim() || d.imageAlt || '';
-const arNum = (n: number) => n.toLocaleString('ar-EG');
+// صندوق المصدر بيعرض الدومين بس، مش الرابط كامل
+let sourceDomain = d.sourceUrl;
+try { sourceDomain = new URL(d.sourceUrl).hostname.replace(/^www\./, ''); } catch {}
+const arNum = (n: number) => n.toLocaleString('ar-EG-u-nu-latn');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
@@ -73,13 +77,10 @@ const jsonLd = {
 
         <div class="byline">
           <span class="author">{author}</span>
-          <span aria-hidden="true">·</span>
           <time datetime={d.publishedAt.toISOString()}>{formatDateTime(d.publishedAt)}</time>
-          <span aria-hidden="true">·</span>
-          <span>مدة القراءة: {arNum(minutes)} {minutes === 1 ? 'دقيقة' : minutes === 2 ? 'دقيقتان' : 'دقائق'}</span>
-          <span aria-hidden="true">·</span>
+          <span>مدة القراءة: {readingTimeLabel(minutes)}</span>
           <span class="pin">📍 {d.location}</span>
-          {d.league && <><span aria-hidden="true">·</span><span>{d.league}</span></>}
+          {d.league && <span>{d.league}</span>}
         </div>
 
         <div class="share" aria-label="مشاركة الخبر">
@@ -100,12 +101,12 @@ const jsonLd = {
 
         <div class="article-body" id="articleBody"><Content /></div>
 
-        <template id="inArticleAd"><AdSlot slot="inArticle" label="مكان إعلان" /></template>
+        <template id="inArticleAd"><AdSlot slot="inArticle" /></template>
 
         <aside class="source-box" aria-label="مصدر الخبر">
           <h3>مين قال إيه؟ — مصدر الخبر</h3>
-          <p>المصدر: <strong>{d.sourceName}</strong></p>
-          <p style="margin:0">رابط الخبر الأصلي: <a href={d.sourceUrl} target="_blank" rel="noopener nofollow">{d.sourceUrl}</a></p>
+          <p>المصدر: <strong>{d.sourceName}</strong> <span class="source-domain" dir="ltr">{sourceDomain}</span></p>
+          <p style="margin:0"><a class="btn source-open" href={d.sourceUrl} target="_blank" rel="noopener nofollow">افتح الخبر الأصلي ←</a></p>
         </aside>
 
         {d.tags && d.tags.length > 0 && (
@@ -138,7 +139,7 @@ const jsonLd = {
               ))}
             </ol>
           </section>
-          <AdSlot slot="sidebar" label="مكان إعلان" />
+          <AdSlot slot="sidebar" />
         </div>
       </aside>
     </div>
