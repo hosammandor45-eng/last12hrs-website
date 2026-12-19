@@ -22,7 +22,7 @@ if (slug === 'sports') {
 }
 const [lead, ...rest] = news;
 const PAGE = 6; // عدد الكروت في كل دفعة «تحميل المزيد»
-const arNum = (n: number) => n.toLocaleString('ar-EG');
+const arNum = (n: number) => n.toLocaleString('ar-EG-u-nu-latn');
 const latest = (await getPublishedNews()).slice(0, 3);
 ---
 <Layout title={`${cat.label} | آخر ١٢ ساعة`} description={cat.description}>
@@ -97,7 +97,7 @@ const latest = (await getPublishedNews()).slice(0, 3);
       const page = Number(btn.dataset.page || 6);
       const items = [...document.querySelectorAll<HTMLElement>('.category-grid .grid-item')];
       const count = document.querySelector<HTMLElement>('.load-more-count');
-      const arNum = (n: number) => n.toLocaleString('ar-EG');
+      const arNum = (n: number) => n.toLocaleString('ar-EG-u-nu-latn');
       const update = () => {
         const shown = items.filter(i => !i.hidden).length;
         if (count) count.textContent = `ظاهر ${arNum(shown + 1)} من ${arNum(items.length + 1)} خبر`;
