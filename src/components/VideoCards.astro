@@ -1,0 +1,28 @@
+---
+import settings from '../data/settings.json';
+import type { VideoItem } from '../lib/videos';
+interface Props { videos: VideoItem[] }
+const { videos } = Astro.props;
+---
+{videos.length > 0 ? (
+  <div class="video-grid">
+    {videos.map(v => (
+      <a class="video-card" href={v.url} target="_blank" rel="noopener" aria-label={`${v.title} — ${v.platform}`}>
+        {v.thumb
+          ? <img class="thumb" src={v.thumb} alt={v.title} loading="lazy" width="640" height="360" />
+          : <span class="thumb-fallback">آخر ١٢ ساعة</span>}
+        <span class="play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+        </span>
+        {v.duration && <span class="duration">{v.duration}</span>}
+        <span class="v-title">{v.title} <span class="small" style="color:#A9BCD4">· {v.platform}</span></span>
+      </a>
+    ))}
+  </div>
+) : (
+  <div class="video-cta">
+    <h3>نشرة آخر ١٢ ساعة بالفيديو</h3>
+    <p>كل ١٢ ساعة نشرة سريعة على الخريطة على تيك توك، والخبر الكامل هنا على الموقع. الفيديوهات هتظهر هنا أول ما تتحط روابطها من لوحة التحكم.</p>
+    <a class="btn red" href={settings.tiktokUrl} target="_blank" rel="noopener">تابعنا على تيك توك @last12hrs</a>
+  </div>
+)}

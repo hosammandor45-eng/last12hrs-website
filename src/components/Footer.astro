@@ -6,18 +6,27 @@ import settings from '../data/settings.json';
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <Logo />
-        <p class="muted" style="margin-top:14px">أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. الموقع الرسمي لحسابنا على تيك توك <a href={settings.tiktokUrl} target="_blank" rel="noopener" dir="ltr">@last12hrs</a>.</p>
+        <Logo withTag={false} />
+        <p style="margin-top:14px">أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. الموقع الرسمي لحسابنا على تيك توك <a href={settings.tiktokUrl} target="_blank" rel="noopener" dir="ltr">@last12hrs</a>.</p>
+        <div class="footer-social">
+          <a href={settings.tiktokUrl} target="_blank" rel="noopener" aria-label="حسابنا على تيك توك">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.5-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.4V6.6c-.4 0-.8 0-1.1.1Z"/></svg>
+          </a>
+          <a href="/rss.xml" aria-label="خلاصة RSS">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.4v2.9c7 0 12.7 5.7 12.7 12.7h2.9C19.6 11.4 12.6 4.4 4 4.4Zm0 5.8v2.9c3.8 0 6.9 3.1 6.9 6.9h2.9c0-5.4-4.4-9.8-9.8-9.8ZM6.2 15a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Z"/></svg>
+          </a>
+        </div>
       </div>
       <div>
         <h3>الأقسام</h3>
         <ul class="footer-links">
-          <li><a href="/bulletin/">نشرة اليوم</a></li>
-          <li><a href="/category/egypt/">مصر</a></li>
-          <li><a href="/category/middle-east/">الشرق الأوسط</a></li>
-          <li><a href="/category/world/">العالم</a></li>
+          <li><a href="/category/politics/">سياسة</a></li>
           <li><a href="/category/economy/">اقتصاد</a></li>
           <li><a href="/category/sports/">رياضة</a></li>
+          <li><a href="/category/tech/">تكنولوجيا</a></li>
+          <li><a href="/category/entertainment/">منوعات</a></li>
+          <li><a href="/video/">فيديو</a></li>
+          <li><a href="/bulletin/">نشرة اليوم</a></li>
         </ul>
       </div>
       <div>
@@ -26,12 +35,12 @@ import settings from '../data/settings.json';
           <li><a href="/about/">من نحن</a></li>
           <li><a href="/contact/">اتصل بنا</a></li>
           <li><a href="/privacy/">سياسة الخصوصية</a></li>
+          <li><a href="/terms/">شروط الاستخدام</a></li>
           <li><a href="/search/">البحث</a></li>
           <li><a href="/rss.xml">RSS</a></li>
-          <li><a href={settings.tiktokUrl} target="_blank" rel="noopener">تيك توك @last12hrs</a></li>
         </ul>
       </div>
     </div>
-    <div class="copy">© {new Date().getFullYear()} آخر ١٢ ساعة — Last 12 Hours. كل خبر منشور بمصدره، والحقوق لأصحابها.</div>
+    <div class="copy">© 2026 آخر ١٢ ساعة — Last 12 Hours. كل خبر منشور بمصدره، والحقوق لأصحابها.</div>
   </div>
 </footer>

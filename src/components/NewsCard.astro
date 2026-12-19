@@ -1,12 +1,12 @@
 ---
-import { CATEGORIES, formatShort, type NewsEntry } from '../lib/news';
+import { CATEGORIES, relativeTime, displayImage, newsUrl, type NewsEntry } from '../lib/news';
 interface Props { entry: NewsEntry }
 const { entry } = Astro.props;
 const d = entry.data;
 ---
 <article class="card">
-  <a href={`/news/${entry.id}/`}>
-    <img src={d.image} alt={d.imageAlt || d.title} loading="lazy" width="640" height="360" />
+  <a href={newsUrl(entry)}>
+    <img src={displayImage(d.image)} alt={d.imageAlt || d.title} loading="lazy" width="640" height="360" />
   </a>
   <div class="card-body">
     <div>
@@ -14,12 +14,12 @@ const d = entry.data;
       {d.breaking && <span class="badge red">عاجل</span>}
       {d.demo && <span class="badge demo">خبر تجريبي</span>}
     </div>
-    <h3><a href={`/news/${entry.id}/`}>{d.title}</a></h3>
+    <h3><a href={newsUrl(entry)}>{d.title}</a></h3>
     <p class="summary">{d.summary}</p>
     {d.score && <div class="score">{d.score}</div>}
     <div class="card-meta">
       <span class="pin">📍 {d.location}</span>
-      <span>{formatShort(d.publishedAt)}</span>
+      <time datetime={d.publishedAt.toISOString()} data-relative>{relativeTime(d.publishedAt)}</time>
     </div>
   </div>
 </article>

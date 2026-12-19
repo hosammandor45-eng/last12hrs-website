@@ -1,18 +1,19 @@
 ---
 import settings from '../data/settings.json';
-interface Props { slot: 'top' | 'inArticle' | 'sidebar'; label?: string }
-const { slot, label = 'مكان إعلان Google AdSense' } = Astro.props;
+interface Props { slot: 'top' | 'inArticle' | 'sidebar' | 'bottom'; label?: string }
+const { slot, label = 'مكان إعلان' } = Astro.props;
 const client = (settings.adsenseClient || '').trim();
-const slotId = (settings.adsenseSlots?.[slot] || '').trim();
+const slotId = ((settings.adsenseSlots as Record<string, string>)?.[slot] || '').trim();
 const active = client.startsWith('ca-pub-') && slotId.length > 0;
+const cls = slot === 'top' ? 'ad-top' : slot === 'bottom' ? 'ad-bottom' : slot === 'sidebar' ? 'ad-sidebar' : 'ad-inarticle';
 ---
-<div class="ad-slot" aria-label="إعلان">
+<div class={`ad-slot ${cls}`} aria-label="إعلان">
   {active ? (
-    <ins class="adsbygoogle" style="display:block;width:100%"
+    <ins class="adsbygoogle" style="display:block"
       data-ad-client={client} data-ad-slot={slotId}
       data-ad-format="auto" data-full-width-responsive="true"></ins>
   ) : (
-    <div class="ad-placeholder">{label}<br /><span class="small">هيظهر هنا إعلان حقيقي بعد قبول AdSense ووضع المعرّفات في إعدادات الموقع</span></div>
+    <div class="ad-placeholder"><span>{label}</span><span class="small">Google AdSense</span></div>
   )}
 </div>
 {active && <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>}
