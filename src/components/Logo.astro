@@ -1,0 +1,17 @@
+---
+interface Props { withText?: boolean }
+const { withText = true } = Astro.props;
+---
+<a class="logo" href="/" aria-label="آخر ١٢ ساعة — الرئيسية">
+  <span class="logo-badge" aria-hidden="true">
+    <span class="l1">آخر</span>
+    <span class="l2">١٢</span>
+    <span class="l3">ساعة</span>
+  </span>
+  {withText && (
+    <span class="logo-text">
+      <strong>آخر ١٢ ساعة</strong>
+      <span>أهم أخبار آخر ١٢ ساعة على الخريطة<br />مين قال إيه؟ كل خبر بمصدره</span>
+    </span>
+  )}
+</a>

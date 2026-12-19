@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import settings from '../data/settings.json';
+---
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <Logo />
+        <p class="muted" style="margin-top:14px">أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. الموقع الرسمي لحسابنا على تيك توك <a href={settings.tiktokUrl} target="_blank" rel="noopener" dir="ltr">@last12hrs</a>.</p>
+      </div>
+      <div>
+        <h3>الأقسام</h3>
+        <ul class="footer-links">
+          <li><a href="/bulletin/">نشرة اليوم</a></li>
+          <li><a href="/category/egypt/">مصر</a></li>
+          <li><a href="/category/middle-east/">الشرق الأوسط</a></li>
+          <li><a href="/category/world/">العالم</a></li>
+          <li><a href="/category/economy/">اقتصاد</a></li>
+          <li><a href="/category/sports/">رياضة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>الموقع</h3>
+        <ul class="footer-links">
+          <li><a href="/about/">من نحن</a></li>
+          <li><a href="/contact/">اتصل بنا</a></li>
+          <li><a href="/privacy/">سياسة الخصوصية</a></li>
+          <li><a href="/search/">البحث</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href={settings.tiktokUrl} target="_blank" rel="noopener">تيك توك @last12hrs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© {new Date().getFullYear()} آخر ١٢ ساعة — Last 12 Hours. كل خبر منشور بمصدره، والحقوق لأصحابها.</div>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import settings from '../data/settings.json';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'الرئيسية' },
+  { href: '/bulletin/', label: 'نشرة اليوم' },
+  { href: '/category/egypt/', label: 'مصر' },
+  { href: '/category/middle-east/', label: 'الشرق الأوسط' },
+  { href: '/category/world/', label: 'العالم' },
+  { href: '/category/economy/', label: 'اقتصاد' },
+  { href: '/category/sports/', label: 'رياضة' },
+  { href: '/search/', label: '🔎 بحث' },
+];
+---
+<header class="site">
+  <div class="wrap header-in">
+    <Logo />
+    <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰ القائمة</button>
+    <nav class="main" id="mainNav" aria-label="القائمة الرئيسية">
+      {links.map(l => <a href={l.href} class={path === l.href ? 'active' : ''}>{l.label}</a>)}
+    </nav>
+    <a class="btn" href={settings.tiktokUrl} target="_blank" rel="noopener">تابعنا على تيك توك</a>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('mainNav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+</script>
