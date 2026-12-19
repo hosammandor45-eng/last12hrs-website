@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import { getPublishedNews, CATEGORIES, SPORTS_SCOPES } from '../../lib/news';
+
+export function getStaticPaths() {
+  return Object.keys(CATEGORIES).map(slug => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const cat = CATEGORIES[slug!];
+const news = (await getPublishedNews()).filter(n => n.data.category === slug);
+const sportsGroups = slug === 'sports'
+  ? ['egypt', 'global', 'europe'].map(scope => ({
+      scope, label: SPORTS_SCOPES[scope],
+      items: news.filter(n => (n.data.sportsScope || 'egypt') === scope),
+    }))
+  : [];
+---
+<Layout title={`${cat.label} | آخر ١٢ ساعة`} description={cat.description}>
+  <main class="wrap">
+    <div class="section-head"><h2>{slug === 'sports' ? 'رياضة — مصر أولًا' : cat.label}</h2></div>
+    <p class="lead">{cat.description}</p>
+    {slug === 'sports' ? sportsGroups.map(g => (
+      <section aria-label={g.label}>
+        <div class="section-head"><h2>{g.label}</h2></div>
+        {g.items.length
+          ? <div class="grid">{g.items.map(n => <NewsCard entry={n} />)}</div>
+          : <p class="muted">لسه مفيش أخبار في القسم ده.</p>}
+      </section>
+    )) : (
+      news.length
+        ? <section class="grid">{news.map(n => <NewsCard entry={n} />)}</section>
+        : <p class="muted">لسه مفيش أخبار في القسم ده.</p>
+    )}
+  </main>
+</Layout>
