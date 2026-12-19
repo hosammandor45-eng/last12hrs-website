@@ -4,9 +4,9 @@ export type NewsEntry = CollectionEntry<'news'>;
 
 export const CATEGORIES: Record<string, { label: string; description: string }> = {
   politics: { label: 'سياسة', description: 'أهم أخبار السياسة في مصر والعالم العربي والعالم، كل خبر بمصدره.' },
-  egypt: { label: 'مصر', description: 'أهم أخبار مصر في آخر ١٢ ساعة، كل خبر بمصدره.' },
-  'middle-east': { label: 'الشرق الأوسط', description: 'أهم أخبار الشرق الأوسط والعالم العربي، ومنه الإمارات، في آخر ١٢ ساعة.' },
-  world: { label: 'العالم', description: 'أهم أخبار العالم في آخر ١٢ ساعة على الخريطة.' },
+  egypt: { label: 'مصر', description: 'أهم أخبار مصر في آخر 12 ساعة، كل خبر بمصدره.' },
+  'middle-east': { label: 'الشرق الأوسط', description: 'أهم أخبار الشرق الأوسط والعالم العربي، ومنه الإمارات، في آخر 12 ساعة.' },
+  world: { label: 'العالم', description: 'أهم أخبار العالم في آخر 12 ساعة على الخريطة.' },
   economy: { label: 'اقتصاد', description: 'أخبار الاقتصاد والأسواق والأسعار، بمصادرها.' },
   sports: { label: 'رياضة', description: 'رياضة مصر أولًا، ثم البطولات العالمية، ثم الدوريات الأوروبية الخمسة الكبرى.' },
   tech: { label: 'تكنولوجيا', description: 'أخبار التكنولوجيا والذكاء الاصطناعي والهواتف، بمصادرها.' },
@@ -42,16 +42,16 @@ export function displayImage(src: string): string {
   return /^\/images\/demo-[a-z-]+\.png$/.test(src) ? src.replace(/\.png$/, '.webp') : src;
 }
 
-const dateFmt = new Intl.DateTimeFormat('ar-EG', {
+const dateFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
   timeZone: 'Africa/Cairo',
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   hour: 'numeric', minute: '2-digit', hour12: true,
 });
-const shortFmt = new Intl.DateTimeFormat('ar-EG', {
+const shortFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
   timeZone: 'Africa/Cairo', day: 'numeric', month: 'long',
   hour: 'numeric', minute: '2-digit', hour12: true,
 });
-const timeFmt = new Intl.DateTimeFormat('ar-EG', {
+const timeFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
   timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true,
 });
 
@@ -59,9 +59,9 @@ export const formatDateTime = (d: Date) => `${dateFmt.format(d)} بتوقيت ا
 export const formatShort = (d: Date) => `${shortFmt.format(d)} بتوقيت القاهرة`;
 export const formatTime = (d: Date) => timeFmt.format(d);
 
-const arNum = (n: number) => n.toLocaleString('ar-EG');
+const arNum = (n: number) => n.toLocaleString('ar-EG-u-nu-latn');
 
-/** وقت نسبي بالعربية: منذ ٥ دقائق / منذ ساعة / منذ ٣ ساعات / منذ يومين */
+/** وقت نسبي بالعربية: منذ 5 دقائق / منذ ساعة / منذ ٣ ساعات / منذ يومين */
 export function relativeTime(d: Date, now = new Date()): string {
   const mins = Math.max(0, Math.floor((now.getTime() - d.getTime()) / 60000));
   if (mins < 1) return 'الآن';
@@ -83,6 +83,14 @@ export function relativeTime(d: Date, now = new Date()): string {
 export function readingMinutes(body: string): number {
   const words = (body || '').replace(/[#>*_`\-]/g, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 180));
+}
+
+/** صياغة مدة القراءة: دقيقة واحدة / دقيقتان / 3 دقائق / 11 دقيقة */
+export function readingTimeLabel(minutes: number): string {
+  if (minutes === 1) return 'دقيقة واحدة';
+  if (minutes === 2) return 'دقيقتان';
+  if (minutes <= 10) return `${minutes} دقائق`;
+  return `${minutes} دقيقة`;
 }
 
 /** ترتيب النشرة: مصر، ثم العالم العربي (شامل الإمارات)، ثم العالم، ثم اقتصاد، ثم رياضة بترتيبها الداخلي */
