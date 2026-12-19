@@ -86,7 +86,7 @@ nav.main a.active{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);border-r
 .ticker-track{display:flex;white-space:nowrap;animation:ticker 40s linear infinite;padding:8px 0;will-change:transform}
 .ticker:hover .ticker-track,.ticker:focus-within .ticker-track,.ticker.paused .ticker-track{animation-play-state:paused}
 .ticker-track a{padding-inline:20px;font-weight:600}
-.ticker-track a::after{content:"•";margin-inline-start:20px;opacity:.7}
+.ticker-track a::after{content:"|";margin-inline-start:20px;opacity:.7}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media(prefers-reduced-motion:reduce){
   .ticker-track{animation:none;flex-wrap:wrap;white-space:normal}
@@ -185,7 +185,7 @@ nav.main a.active{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);border-r
 .article{max-width:760px}
 .article h1{font-size:clamp(1.7rem,4.6vw,2.6rem);margin:8px 0 10px}
 .article .subtitle{font-size:1.18rem;color:var(--muted);line-height:1.7;margin:0 0 16px}
-.byline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-block:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:.92rem}
+.byline{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;border-block:1px solid var(--line);padding:12px 0;color:var(--muted);font-size:.92rem}
 .byline .author{font-family:var(--font-head);font-weight:800;color:var(--text);white-space:nowrap}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
 .share a,.share button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 15px;font-family:var(--font-head);font-weight:700;font-size:.9rem;cursor:pointer}
@@ -206,7 +206,10 @@ nav.main a.active{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);border-r
 .source-box{background:var(--surface-2);border:1px solid var(--line);border-inline-start:5px solid var(--navy);border-radius:10px;padding:18px 20px;margin:30px 0;max-width:720px}
 :root[data-theme="dark"] .source-box{border-inline-start-color:#7FA3CC}
 .source-box h3{margin:0 0 8px;font-size:1.1rem}
-.source-box a{color:var(--accent);font-weight:700;word-break:break-all}
+.source-box{overflow-wrap:anywhere}
+.source-box a{color:var(--accent);font-weight:700;overflow-wrap:anywhere}
+.source-box .source-domain{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.source-box .source-open{margin-top:6px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
 .tags a,.tags span{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:600}
 .related-grid{display:grid;grid-template-columns:1fr;gap:20px}
@@ -218,11 +221,6 @@ nav.main a.active{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);border-r
 
 /* ===== إعلانات ===== */
 .ad-slot{margin:26px auto;text-align:center;display:flex;align-items:center;justify-content:center}
-.ad-slot .ad-placeholder{border:1px dashed var(--line);background:var(--surface-2);color:var(--muted);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.85rem;padding:10px;width:100%}
-.ad-top .ad-placeholder,.ad-bottom .ad-placeholder{width:min(728px,100%);height:90px}
-@media(max-width:760px){.ad-top .ad-placeholder,.ad-bottom .ad-placeholder{width:min(320px,100%);height:100px}}
-.ad-sidebar .ad-placeholder{width:300px;height:250px;margin-inline:auto}
-.ad-inarticle .ad-placeholder{width:min(336px,100%);height:280px}
 .ad-slot ins.adsbygoogle{width:100%}
 
 /* ===== صفحات قائمة (نشرة/بحث/نصوص) ===== */
@@ -326,3 +324,6 @@ footer.site a:hover{color:#fff}
 .not-found-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .search-box input{min-width:0}
 body{overflow-x:clip}
+
+[hidden]{display:none !important}
+.section-block .block-grid.single{grid-template-columns:minmax(0,1fr)}
