@@ -10,7 +10,7 @@ sourceUrl: "https://www.tiktok.com/@last12hrs"
 score: "فريق أ ٢ — ١ فريق ب (نتيجة تجريبية)"
 featured: false
 breaking: false
-draft: false
+draft: true
 demo: true
 sportsScope: "egypt"
 league: "الدوري المصري (تجريبي)"

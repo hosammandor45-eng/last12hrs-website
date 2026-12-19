@@ -10,7 +10,7 @@ sourceUrl: "https://www.tiktok.com/@last12hrs"
 score: ""
 featured: false
 breaking: true
-draft: false
+draft: true
 demo: true
 sportsScope: ""
 league: ""
