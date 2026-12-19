@@ -42,8 +42,8 @@ const index = news.map(n => ({
     function render(list, term) {
       noResults.hidden = list.length > 0;
       count.textContent = !term
-        ? `آخر الأخبار — ${list.length.toLocaleString('ar-EG')} خبر`
-        : list.length ? `لقينا ${list.length.toLocaleString('ar-EG')} خبر عن «${term}»` : '';
+        ? `آخر الأخبار — ${list.length.toLocaleString('ar-EG-u-nu-latn')} خبر`
+        : list.length ? `لقينا ${list.length.toLocaleString('ar-EG-u-nu-latn')} خبر عن «${term}»` : '';
       results.innerHTML = list.map(n => `
         <article class="card">
           <a href="${esc(n.url)}"><img src="${esc(n.image)}" alt="" loading="lazy" width="640" height="360"></a>

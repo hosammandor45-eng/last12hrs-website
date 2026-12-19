@@ -1,20 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import settings from '../data/settings.json';
 import {
   getPublishedNews, sortForBulletin, CATEGORIES, SPORTS_SCOPES,
   formatDateTime, formatShort, displayImage, newsUrl,
 } from '../lib/news';
 
 const all = await getPublishedNews();
+// الصفحة بتتبني بآخر 30 خبر منشور، والفلترة على آخر 12 ساعة بتحصل في متصفح الزائر
+const pool = sortForBulletin(all.slice(0, 30));
+// العرض الافتراضي من غير جافاسكريبت: نفس منطق البناء الحالي (آخر 12 ساعة وقت البناء،
+// أو آخر 8 أخبار لو مفيش جديد)
 const now = new Date();
 const cutoff = new Date(now.getTime() - 12 * 60 * 60 * 1000);
 const inWindow = all.filter(n => n.data.publishedAt >= cutoff);
-// لو مفيش أخبار في آخر ١٢ ساعة وقت بناء الموقع، نعرض آخر نشرة متاحة بدل صفحة فاضية
 const isFallback = inWindow.length === 0 && all.length > 0;
-const items = sortForBulletin(isFallback ? all.slice(0, 8) : inWindow);
+const buildItems = sortForBulletin(isFallback ? all.slice(0, 8) : inWindow);
+const buildVisibleIds = new Set(buildItems.map(n => n.id));
+const buildNumber = new Map(buildItems.map((n, i) => [n.id, i + 1]));
 const windowEnd = isFallback ? all[0].data.publishedAt : now;
 const windowStart = new Date(windowEnd.getTime() - 12 * 60 * 60 * 1000);
-const arabicNum = (n: number) => n.toLocaleString('ar-EG');
 
 // عناوين مجموعات النشرة بنفس ترتيب الفيديو: مصر ← العالم العربي ← العالم ← بقية الأقسام
 const GROUP_LABEL: Record<string, string> = {
@@ -27,16 +32,21 @@ const GROUP_LABEL: Record<string, string> = {
   tech: 'تكنولوجيا',
   entertainment: 'منوعات',
 };
-type Row = { n: (typeof items)[number]; i: number; group: string | null };
-const rows: Row[] = items.map((n, i) => ({
-  n, i,
-  group: i === 0 || items[i - 1].data.category !== n.data.category
-    ? GROUP_LABEL[n.data.category] ?? CATEGORIES[n.data.category].label
-    : null,
-}));
+// عنوان المجموعة بيظهر فوق أول خبر ظاهر من كل قسم (بيتظبط تاني في المتصفح بعد الفلترة)
+let lastVisibleCategory = '';
+const rows = pool.map((n, i) => {
+  const visible = buildVisibleIds.has(n.id);
+  const groupStart = visible && n.data.category !== lastVisibleCategory;
+  if (visible) lastVisibleCategory = n.data.category;
+  return {
+    n, i, visible, groupStart,
+    num: buildNumber.get(n.id) ?? 0,
+    group: GROUP_LABEL[n.data.category] ?? CATEGORIES[n.data.category].label,
+  };
+});
 ---
 <Layout title="نشرة اليوم | آخر ١٢ ساعة"
-  description="كل أخبار آخر ١٢ ساعة في صفحة واحدة بنفس ترتيب فيديو التيك توك: مصر، ثم العالم العربي شاملًا الإمارات، ثم العالم. كل خبر بمصدره.">
+  description="كل أخبار آخر 12 ساعة في صفحة واحدة بنفس ترتيب فيديو التيك توك: مصر، ثم العالم العربي شاملًا الإمارات، ثم العالم. كل خبر بمصدره.">
   <main class="wrap">
     <nav class="breadcrumb" aria-label="مسار الصفحة">
       <a href="/">الرئيسية</a> <span aria-hidden="true">›</span> <span>نشرة اليوم</span>
@@ -44,52 +54,57 @@ const rows: Row[] = items.map((n, i) => ({
 
     <section class="bulletin-hero">
       <span class="bulletin-kicker">النشرة الكاملة</span>
-      <h1>نشرة اليوم — آخر ١٢ ساعة</h1>
+      <h1>نشرة اليوم — آخر 12 ساعة</h1>
       <p>أهم الأخبار بنفس ترتيب فيديو التيك توك: مصر الأول، بعدها العالم العربي (شامل الإمارات)، بعدها العالم، وبعده الاقتصاد والرياضة بترتيبها. كل خبر بمصدره.</p>
-      <p class="bulletin-window">
+      <p class="bulletin-window" id="bulletinWindow">
         نافذة التغطية: من {formatDateTime(windowStart)} — لحد {formatDateTime(windowEnd)}
-        {items.length > 0 && <> · {arabicNum(items.length)} {items.length === 1 ? 'خبر' : 'أخبار'}</>}
+        {buildItems.length > 0 && <> ({buildItems.length} {buildItems.length === 1 ? 'خبر' : 'أخبار'})</>}
       </p>
       <div class="bulletin-actions">
         <button class="btn red" type="button" id="copyBulletin">انسخ رابط النشرة</button>
-        <a class="btn ghost on-dark" href="/video/">شوفها بالفيديو</a>
+        <a class="btn ghost on-dark" href={settings.tiktokUrl} target="_blank" rel="noopener">شوفها بالفيديو</a>
       </div>
-      {isFallback && (
-        <p class="bulletin-fallback"><span class="badge red">تنبيه</span> مفيش أخبار جديدة في آخر ١٢ ساعة، فدي آخر نشرة متاحة على الموقع.</p>
-      )}
+      <p class="bulletin-fallback" id="bulletinFallback" hidden={!isFallback}>
+        <span class="badge red">تنبيه</span>
+        <span id="bulletinFallbackText">مفيش أخبار جديدة في آخر 12 ساعة، فدي آخر نشرة متاحة على الموقع{isFallback && <> بتاريخ {formatDateTime(all[0].data.publishedAt)}</>}.</span>
+      </p>
     </section>
 
-    {rows.map(({ n, i, group }) => (
-      <>
-        {group && <div class="section-head bulletin-group"><h2>{group}</h2></div>}
-        <article class="bulletin-item">
-          <span class="bulletin-num" aria-hidden="true">{arabicNum(i + 1)}</span>
-          <a href={newsUrl(n)} class="bulletin-thumb">
-            <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="320" height="200" />
-          </a>
-          <div class="bulletin-body">
-            <div>
-              <span class="badge">{CATEGORIES[n.data.category].label}</span>
-              {n.data.category === 'sports' && n.data.sportsScope && (
-                <span class="badge scope">{SPORTS_SCOPES[n.data.sportsScope]}</span>
-              )}
-              {n.data.breaking && <span class="badge red">عاجل</span>}
-              {n.data.demo && <span class="badge demo">خبر تجريبي</span>}
+    <div id="bulletinList">
+      {rows.map(({ n, i, visible, groupStart, num, group }) => (
+        <>
+          <div class="section-head bulletin-group" data-bulletin-group={i} hidden={!groupStart}><h2>{group}</h2></div>
+          <article class="bulletin-item" data-bulletin-item data-index={i}
+            data-category={n.data.category} data-published={n.data.publishedAt.toISOString()}
+            hidden={!visible}>
+            <span class="bulletin-num" aria-hidden="true">{num}</span>
+            <a href={newsUrl(n)} class="bulletin-thumb">
+              <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="320" height="200" />
+            </a>
+            <div class="bulletin-body">
+              <div>
+                <span class="badge">{CATEGORIES[n.data.category].label}</span>
+                {n.data.category === 'sports' && n.data.sportsScope && (
+                  <span class="badge scope">{SPORTS_SCOPES[n.data.sportsScope]}</span>
+                )}
+                {n.data.breaking && <span class="badge red">عاجل</span>}
+                {n.data.demo && <span class="badge demo">خبر تجريبي</span>}
+              </div>
+              <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+              <p class="muted">{n.data.summary}</p>
+              {n.data.score && <div class="score">{n.data.score}</div>}
+              <p class="small muted bulletin-meta">
+                <span class="pin">📍 {n.data.location}</span>
+                <span>{formatShort(n.data.publishedAt)}</span>
+                <span>المصدر: <a href={n.data.sourceUrl} target="_blank" rel="noopener nofollow">{n.data.sourceName}</a></span>
+                <a class="bulletin-read" href={newsUrl(n)}>اقرأ الخبر كامل ←</a>
+              </p>
             </div>
-            <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
-            <p class="muted">{n.data.summary}</p>
-            {n.data.score && <div class="score">{n.data.score}</div>}
-            <p class="small muted bulletin-meta">
-              <span class="pin">📍 {n.data.location}</span>
-              <span>{formatShort(n.data.publishedAt)}</span>
-              <span>المصدر: <a href={n.data.sourceUrl} target="_blank" rel="noopener nofollow">{n.data.sourceName}</a></span>
-              <a class="bulletin-read" href={newsUrl(n)}>اقرأ الخبر كامل ←</a>
-            </p>
-          </div>
-        </article>
-      </>
-    ))}
-    {items.length === 0 && (
+          </article>
+        </>
+      ))}
+    </div>
+    {all.length === 0 && (
       <div class="empty-state">
         <div class="empty-pin" aria-hidden="true">📍</div>
         <h2>لسه مفيش أخبار منشورة</h2>
@@ -98,6 +113,59 @@ const rows: Row[] = items.map((n, i) => ({
     )}
   </main>
   <script>
+    // نافذة النشرة بتتحسب على وقت الزائر: آخر 12 ساعة من دلوقتي،
+    // ولو مفيش أخبار فيها بنعرض آخر 8 أخبار مع تنبيه إن دي آخر نشرة متاحة
+    (() => {
+      const items = [...document.querySelectorAll<HTMLElement>('[data-bulletin-item]')];
+      if (!items.length) return;
+      const HOUR = 60 * 60 * 1000;
+      const now = new Date();
+      const cutoff = now.getTime() - 12 * HOUR;
+      const published = (el: HTMLElement) => new Date(el.dataset.published || '').getTime();
+      const inWindow = items.filter(el => published(el) >= cutoff);
+      const isFallback = inWindow.length === 0;
+      const visible = new Set(
+        isFallback
+          ? [...items].sort((a, b) => published(b) - published(a)).slice(0, 8)
+          : inWindow,
+      );
+      // الترتيب في الصفحة هو ترتيب النشرة (sortForBulletin)، والترقيم بعد الفلترة
+      let num = 0;
+      let lastCategory = '';
+      for (const el of items) {
+        const show = visible.has(el);
+        el.hidden = !show;
+        const head = document.querySelector<HTMLElement>(`[data-bulletin-group="${el.dataset.index}"]`);
+        if (show) {
+          num += 1;
+          const numEl = el.querySelector('.bulletin-num');
+          if (numEl) numEl.textContent = String(num);
+          if (head) head.hidden = el.dataset.category === lastCategory;
+          lastCategory = el.dataset.category || '';
+        } else if (head) {
+          head.hidden = true;
+        }
+      }
+      const fmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+        timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+        hour: 'numeric', minute: '2-digit', hour12: true,
+      });
+      const fmtDate = (d: Date) => `${fmt.format(d)} بتوقيت القاهرة`;
+      const latest = new Date(Math.max(...items.map(published)));
+      const windowEnd = isFallback ? latest : now;
+      const windowStart = new Date(windowEnd.getTime() - 12 * HOUR);
+      const winEl = document.getElementById('bulletinWindow');
+      if (winEl) {
+        winEl.textContent = `نافذة التغطية: من ${fmtDate(windowStart)} — لحد ${fmtDate(windowEnd)} (${num} ${num === 1 ? 'خبر' : 'أخبار'})`;
+      }
+      const fb = document.getElementById('bulletinFallback');
+      const fbText = document.getElementById('bulletinFallbackText');
+      if (fb) fb.hidden = !isFallback;
+      if (fbText && isFallback) {
+        fbText.textContent = `مفيش أخبار جديدة في آخر 12 ساعة، فدي آخر نشرة متاحة على الموقع بتاريخ ${fmtDate(latest)}.`;
+      }
+    })();
+
     const btn = document.getElementById('copyBulletin');
     btn?.addEventListener('click', async () => {
       try {
