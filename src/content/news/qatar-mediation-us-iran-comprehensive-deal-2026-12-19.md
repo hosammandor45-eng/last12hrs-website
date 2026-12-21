@@ -4,8 +4,8 @@ summary: "قال رئيس وزراء قطر إن الدوحة مستمرة في 
 category: "middle-east"
 location: "الدوحة، قطر"
 image: "/images/news/qatar-mediation-us-iran-comprehensive-deal-2026-12-19.webp"
-imageAlt: "رئيس الوزراء وزير الخارجية القطري"
-imageCaption: "صورة أرشيفية: رئيس الوزراء وزير الخارجية القطري. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
+imageAlt: "مارينا اللؤلؤة في الدوحة"
+imageCaption: "صورة مرجعية: مارينا اللؤلؤة في الدوحة، 30 نوفمبر 2013، Alex Sergeev، CC BY-SA 3.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["قطر", "الوساطة", "إيران", "أمريكا", "مضيق هرمز"]
 slug: "qatar-mediation-us-iran-comprehensive-deal-2026-12-19"

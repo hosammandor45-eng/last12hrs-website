@@ -4,8 +4,8 @@ summary: "تعلن وزارة السياحة والآثار الاثنين تف�
 category: "egypt"
 location: "سقارة، الجيزة، مصر"
 image: "/images/news/2026-12-21-egypt-saqqara-burial-well-discovery.webp"
-imageAlt: "كشف أثري جديد في سقارة: بئر دفن بقطع متميزة وتفاصيله تعلن الاثنين بحضور رئيس الوزراء"
-imageCaption: "صورة أرشيفية: آثار سقارة، حقوق صحفية لأصحابها."
+imageAlt: "هرم زوسر المدرج في سقارة"
+imageCaption: "صورة مرجعية: هرم زوسر المدرج في سقارة، 16 فبراير 2007، Charles J. Sharp، CC BY-SA 3.0، ويكيميديا كومنز. ليست صورة من موقع الكشف نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "سقارة", "آثار"]
 slug: "egypt-saqqara-burial-well-discovery-2026-12-21"

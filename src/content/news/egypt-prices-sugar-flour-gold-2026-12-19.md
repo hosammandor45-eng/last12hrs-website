@@ -4,8 +4,8 @@ summary: "سجلت أسعار السلع الغذائية الأساسية ار�
 category: "egypt"
 location: "مصر"
 image: "/images/news/egypt-prices-sugar-flour-gold-2026-12-19.webp"
-imageAlt: "سلع غذائية في سوق مصري"
-imageCaption: "صورة أرشيفية: سلع غذائية في سوق مصري. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
+imageAlt: "سوق خان الخليلي في القاهرة"
+imageCaption: "صورة مرجعية: سوق خان الخليلي في القاهرة، 19 مايو 2018، Heba otefy، CC BY-SA 4.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "أسعار السلع", "السكر", "الدقيق", "الذهب", "اقتصاد"]
 slug: "egypt-prices-sugar-flour-gold-2026-12-19"

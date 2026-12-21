@@ -4,8 +4,8 @@ summary: "تراجعت أسواق الأسهم في الإمارات يوم ال
 category: "middle-east"
 location: "أبوظبي ودبي، الإمارات"
 image: "/images/news/uae-stocks-fall-tanker-attacks-2026-12-19.webp"
-imageAlt: "سوق الإمارات للأوراق المالية"
-imageCaption: "صورة أرشيفية: سوق الإمارات للأوراق المالية. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
+imageAlt: "أفق مرسى دبي"
+imageCaption: "صورة مرجعية: أفق مرسى دبي، 14 فبراير 2020، Norlando Pobre، CC BY 2.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["الإمارات", "البورصة", "ناقلات النفط", "مضيق هرمز", "إيران"]
 slug: "uae-stocks-fall-tanker-attacks-2026-12-19"

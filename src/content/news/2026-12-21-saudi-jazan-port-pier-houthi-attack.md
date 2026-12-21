@@ -4,8 +4,8 @@ summary: "أعلن تحالف دعم الشرعية في اليمن فجر ال�
 category: "middle-east"
 location: "جازان، السعودية"
 image: "/images/news/2026-12-21-saudi-jazan-port-pier-houthi-attack.webp"
-imageAlt: "التحالف: الرصيف البحري بميناء جازان تعرض لاعتداء حوثي والاعتداءات سيتم الرد عليها"
-imageCaption: "صورة أرشيفية: محطة كهرباء، صورة ملف، حقوق صحفية لأصحابها."
+imageAlt: "محطة توليد كهرباء"
+imageCaption: "صورة مرجعية: محطة توليد كهرباء، صورة ملف، 10 يناير 2017، Petar Milošević، CC BY-SA 4.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["السعودية", "جازان", "التحالف", "الحوثي"]
 slug: "saudi-jazan-port-pier-houthi-attack-2026-12-21"
