@@ -20,7 +20,7 @@ const isActive = (href: string) => path === href;
   <div class="wrap topbar-in">
     <span class="date" id="topDate"></span>
     <span class="date date-hijri" id="topDateHijri"></span>
-    <span class="weather" id="abuDhabiWeather" hidden></span>
+    <span class="weather notranslate" id="visitorInfo" title="توقيت وطقس مدينتك تلقائيًا"></span>
     <span class="spacer"></span>
     <span class="social">
       <a href={settings.tiktokUrl} target="_blank" rel="noopener" aria-label="حسابنا على تيك توك">
@@ -43,6 +43,36 @@ const isActive = (href: string) => path === href;
       {links.map(l => <a href={l.href} class={isActive(l.href) ? 'active' : ''}>{l.label}</a>)}
     </nav>
     <div class="header-tools">
+      <label class="lang-switch notranslate" title="اختر لغة القراءة / Choose language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+        <select id="langSelect" aria-label="اختر لغة القراءة">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="tr">Türkçe</option>
+          <option value="fa">فارسی</option>
+          <option value="ur">اردو</option>
+          <option value="hi">हिन्दी</option>
+          <option value="bn">বাংলা</option>
+          <option value="zh-CN">中文</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="ms">Bahasa Melayu</option>
+          <option value="tl">Tagalog</option>
+          <option value="am">አማርኛ</option>
+          <option value="sw">Kiswahili</option>
+          <option value="ha">Hausa</option>
+          <option value="yo">Yorùbá</option>
+          <option value="so">Soomaali</option>
+          <option value="ku">Kurdî</option>
+          <option value="ps">پښتو</option>
+        </select>
+      </label>
+      <div id="google_translate_element" class="gt-hidden" aria-hidden="true"></div>
       <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a7 7 0 0 0 9.2 9.2Z"/></svg>
       </button>
@@ -93,25 +123,140 @@ const isActive = (href: string) => path === href;
   if (dEl) dEl.textContent = greg;
   if (hEl) hEl.textContent = hijri;
 
-  // طقس أبوظبي من Open-Meteo (مجاني بلا مفتاح) — يختفي بهدوء لو فشل
-  (async () => {
+  // ===== توقيت وطقس الزائر حسب دولته تلقائيًا =====
+  // الموقع من IP (خدمة مجانية بلا مفتاح)، والطقس من Open-Meteo بلا مفتاح.
+  // لا تُحفظ أي بيانات عن الزائر إلا كاش محلي في متصفحه هو.
+  type VisitorPlace = { city: string; country: string; countryCode?: string; lat: number; lon: number; tz: string };
+  const FALLBACK_PLACE: VisitorPlace = { city: 'أبوظبي', country: 'الإمارات', countryCode: 'AE', lat: 24.4539, lon: 54.3773, tz: 'Asia/Dubai' };
+  let visitorPlace: VisitorPlace = FALLBACK_PLACE;
+  let visitorWeather = '';
+
+  const weatherDesc = (code: number) =>
+    code === 0 ? '☀ صافي' : code <= 2 ? '⛅ غائم جزئيًا' : code === 3 ? '☁ غائم' :
+    code === 45 || code === 48 ? '🌫 ضباب' : code >= 51 && code <= 57 ? '🌦 رذاذ' :
+    code >= 61 && code <= 67 ? '🌧 مطر' : code >= 71 && code <= 77 ? '❄ ثلج' :
+    code >= 80 && code <= 82 ? '🌦 زخات مطر' : code >= 95 ? '⛈ عواصف رعدية' : '';
+
+  function renderVisitor() {
+    const el = document.getElementById('visitorInfo');
+    if (!el) return;
+    let time = '';
     try {
-      const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.4539&longitude=54.3773&current=temperature_2m,weather_code&timezone=Asia%2FDubai');
-      if (!res.ok) return;
-      const data = await res.json();
-      const t = Math.round(data?.current?.temperature_2m);
-      const code = data?.current?.weather_code;
-      if (!Number.isFinite(t)) return;
-      const desc = code === 0 ? 'صافي' : code <= 2 ? 'غائم جزئيًا' : code === 3 ? 'غائم' :
-        code === 45 || code === 48 ? 'ضباب' : code >= 51 && code <= 67 ? 'مطر' :
-        code >= 80 && code <= 82 ? 'زخات مطر' : code >= 95 ? 'عواصف رعدية' : '';
-      const el = document.getElementById('abuDhabiWeather');
-      if (el) {
-        el.textContent = `أبوظبي ${t.toLocaleString('ar-EG-u-nu-latn')}°${desc ? ' ' + desc : ''}`;
-        el.hidden = false;
+      time = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: visitorPlace.tz, hour: 'numeric', minute: '2-digit' }).format(new Date());
+    } catch { time = ''; }
+    const place = visitorPlace.country && visitorPlace.city !== visitorPlace.country
+      ? `${visitorPlace.city}، ${visitorPlace.country}` : visitorPlace.city;
+    el.textContent = `📍 ${place}${time ? ' • ' + time : ''}${visitorWeather ? ' • ' + visitorWeather : ''}`;
+  }
+
+  async function fetchJson(url: string, ms = 4500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(String(res.status));
+      return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+
+  function countryNameAr(code?: string, fallback = '') {
+    if (!code) return fallback;
+    try { return new Intl.DisplayNames(['ar'], { type: 'region' }).of(code.toUpperCase()) || fallback; }
+    catch { return fallback; }
+  }
+
+  async function detectPlace(): Promise<VisitorPlace> {
+    // كاش محلي 6 ساعات لتقليل الطلبات
+    try {
+      const cached = JSON.parse(localStorage.getItem('last12hrs-geo') || 'null');
+      if (cached?.place?.tz && Date.now() - cached.at < 6 * 3600 * 1000) return cached.place;
+    } catch {}
+    let place: VisitorPlace | null = null;
+    try {
+      const d = await fetchJson('https://ipwho.is/');
+      if (d?.success !== false && Number.isFinite(d?.latitude) && Number.isFinite(d?.longitude) && d?.timezone?.id) {
+        place = { city: d.city || d.country || '', country: countryNameAr(d.country_code, d.country || ''), countryCode: d.country_code, lat: d.latitude, lon: d.longitude, tz: d.timezone.id };
       }
-    } catch { /* يبقى مخفيًا */ }
-  })();
+    } catch {}
+    if (!place) {
+      try {
+        const d = await fetchJson('https://ipapi.co/json/');
+        if (Number.isFinite(d?.latitude) && Number.isFinite(d?.longitude) && d?.timezone) {
+          place = { city: d.city || d.country_name || '', country: countryNameAr(d.country_code, d.country_name || ''), countryCode: d.country_code, lat: d.latitude, lon: d.longitude, tz: d.timezone };
+        }
+      } catch {}
+    }
+    if (!place) {
+      // آخر حل: منطقة زمنية المتصفح نفسه مع طقس أبوظبي الافتراضي
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      return tz ? { ...FALLBACK_PLACE, tz } : FALLBACK_PLACE;
+    }
+    try { localStorage.setItem('last12hrs-geo', JSON.stringify({ at: Date.now(), place })); } catch {}
+    return place;
+  }
+
+  async function loadVisitorWeather() {
+    const key = `last12hrs-weather-${visitorPlace.lat.toFixed(2)}-${visitorPlace.lon.toFixed(2)}`;
+    try {
+      const cached = JSON.parse(localStorage.getItem(key) || 'null');
+      if (cached?.text && Date.now() - cached.at < 30 * 60 * 1000) { visitorWeather = cached.text; renderVisitor(); return; }
+    } catch {}
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${visitorPlace.lat}&longitude=${visitorPlace.lon}&current=temperature_2m,weather_code&timezone=${encodeURIComponent(visitorPlace.tz)}`;
+      const data = await fetchJson(url);
+      const t = Math.round(data?.current?.temperature_2m);
+      if (!Number.isFinite(t)) return;
+      const desc = weatherDesc(data?.current?.weather_code);
+      visitorWeather = `${t.toLocaleString('ar-EG-u-nu-latn')}°${desc ? ' ' + desc : ''}`;
+      try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), text: visitorWeather })); } catch {}
+      renderVisitor();
+    } catch { /* يبقى الوقت والمكان فقط */ }
+  }
+
+  renderVisitor(); // أبوظبي فورًا حتى يصل موقع الزائر
+  setInterval(renderVisitor, 20000);
+  detectPlace().then(place => { visitorPlace = place; renderVisitor(); loadVisitorWeather(); });
+
+  // ===== مبدّل اللغة: ترجمة فورية كاملة للصفحة =====
+  const RTL_LANGS = new Set(['ar', 'fa', 'ur', 'ps', 'ku']);
+  const langSelect = document.getElementById('langSelect') as HTMLSelectElement | null;
+  const savedLang = (() => { try { return localStorage.getItem('last12hrs-lang') || 'ar'; } catch { return 'ar'; } })();
+  if (langSelect && [...langSelect.options].some(o => o.value === savedLang)) langSelect.value = savedLang;
+
+  function setGoogTransCookie(lang: string) {
+    const host = location.hostname;
+    const domains = ['', `; domain=${host}`, `; domain=.${host}`];
+    if (lang === 'ar') {
+      domains.forEach(d => { document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`; });
+    } else {
+      domains.forEach(d => { document.cookie = `googtrans=/ar/${lang}; path=/${d}; max-age=${365 * 24 * 3600}`; });
+    }
+  }
+
+  langSelect?.addEventListener('change', () => {
+    const lang = langSelect.value;
+    try { localStorage.setItem('last12hrs-lang', lang); } catch {}
+    setGoogTransCookie(lang);
+    location.reload();
+  });
+
+  if (savedLang !== 'ar') {
+    document.documentElement.lang = savedLang;
+    document.documentElement.dir = RTL_LANGS.has(savedLang) ? 'rtl' : 'ltr';
+    setGoogTransCookie(savedLang);
+    const w = window as any;
+    w.googleTranslateElementInit = () => {
+      new w.google.translate.TranslateElement({
+        pageLanguage: 'ar',
+        includedLanguages: 'en,fr,es,de,it,pt,ru,tr,fa,ur,hi,bn,zh-CN,id,ms,tl,am,sw,ha,yo,so,ku,ps',
+        autoDisplay: false,
+      }, 'google_translate_element');
+    };
+    const s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    s.async = true;
+    document.head.appendChild(s);
+  }
 
   // درج الموبايل
   const drawer = document.getElementById('drawer');
