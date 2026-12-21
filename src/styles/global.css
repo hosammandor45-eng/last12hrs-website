@@ -37,6 +37,23 @@ p{margin:0 0 1em}
 .topbar .social a:hover{background:rgba(255,255,255,.14);text-decoration:none}
 .topbar svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:640px){.topbar .date-hijri{display:none}}
+.topbar .weather{font-weight:600;white-space:nowrap}
+@media(max-width:640px){.topbar-in{gap:8px}.topbar .date{display:none}.topbar .weather{font-size:.8rem}}
+
+/* مبدّل اللغة + إخفاء شريط ترجمة جوجل الافتراضي */
+.lang-switch{display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);cursor:pointer}
+.lang-switch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.lang-switch select{border:0;background:transparent;color:var(--text);font-family:var(--font-head);font-weight:700;font-size:.9rem;cursor:pointer;max-width:118px;outline:none}
+.lang-switch select option{background:var(--surface);color:var(--text)}
+@media(max-width:640px){.lang-switch select{max-width:86px;font-size:.85rem}.lang-switch{padding:0 6px}}
+.gt-hidden{display:none!important}
+.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+[dir="ltr"] .drawer .panel{transform:translateX(-105%)}
+[dir="ltr"] .drawer.open .panel{transform:translateX(0)}
+[dir="ltr"] .ticker-track{animation-name:ticker-ltr}
+@keyframes ticker-ltr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ===== الهيدر ===== */
 header.site{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:2px solid var(--navy)}
