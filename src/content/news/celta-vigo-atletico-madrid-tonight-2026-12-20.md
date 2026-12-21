@@ -5,7 +5,7 @@ category: "sports"
 location: "فيغو، إسبانيا"
 image: "/images/news/celta-vigo-atletico-madrid-tonight-2026-12-20.webp"
 imageAlt: "ملعب بالايدوس في فيغو"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ملعب بالايدوس في فيغو. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["سيلتا فيغو", "أتلتيكو مدريد", "الدوري الإسباني", "رياضة"]
 slug: "celta-vigo-atletico-madrid-tonight-2026-12-20"

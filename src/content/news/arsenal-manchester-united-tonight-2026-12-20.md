@@ -5,7 +5,7 @@ category: "sports"
 location: "لندن، إنجلترا"
 image: "/images/news/arsenal-manchester-united-tonight-2026-12-20.webp"
 imageAlt: "ملعب الإمارات في لندن"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ملعب الإمارات في لندن. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["أرسنال", "مانشستر يونايتد", "الدوري الإنجليزي", "رياضة"]
 slug: "arsenal-manchester-united-tonight-2026-12-20"

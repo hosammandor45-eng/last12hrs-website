@@ -5,7 +5,7 @@ category: "egypt"
 location: "أبوظبي، الإمارات"
 image: "/images/news/egypt-irrigation-minister-ethiopia-abu-dhabi-water-2026-12-19.webp"
 imageAlt: "وزير الموارد المائية والري هاني سويلم"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: وزير الموارد المائية والري هاني سويلم. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "النيل", "سد النهضة", "إثيوبيا", "هاني سويلم"]
 slug: "egypt-irrigation-minister-ethiopia-abu-dhabi-water-2026-12-19"

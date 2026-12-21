@@ -5,7 +5,7 @@ category: "sports"
 location: "فرايبورغ، ألمانيا"
 image: "/images/news/freiburg-stuttgart-tonight-2026-12-20.webp"
 imageAlt: "ملعب أوروبا بارك في فرايبورغ"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ملعب أوروبا بارك في فرايبورغ. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["فرايبورغ", "شتوتغارت", "الدوري الألماني", "رياضة"]
 slug: "freiburg-stuttgart-tonight-2026-12-20"

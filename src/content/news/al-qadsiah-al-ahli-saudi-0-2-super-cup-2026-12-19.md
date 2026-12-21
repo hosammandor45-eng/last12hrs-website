@@ -5,7 +5,7 @@ category: "sports"
 location: "الكويت"
 image: "/images/news/al-qadsiah-al-ahli-saudi-0-2-super-cup-2026-12-19.webp"
 imageAlt: "من مباراة القادسية والأهلي السعودي في نصف نهائي السوبر"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: القادسية والأهلي السعودي في نصف نهائي السوبر، 19 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الأهلي السعودي", "القادسية", "كأس السوبر السعودي", "رياضة"]
 slug: "al-qadsiah-al-ahli-saudi-0-2-super-cup-2026-12-19"

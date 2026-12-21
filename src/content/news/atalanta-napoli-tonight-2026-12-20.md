@@ -5,7 +5,7 @@ category: "sports"
 location: "بيرغامو، إيطاليا"
 image: "/images/news/atalanta-napoli-tonight-2026-12-20.webp"
 imageAlt: "صورة أرشيفية من الدوري الإيطالي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: الدوري الإيطالي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["أتلانتا", "نابولي", "الدوري الإيطالي", "رياضة"]
 slug: "atalanta-napoli-tonight-2026-12-20"

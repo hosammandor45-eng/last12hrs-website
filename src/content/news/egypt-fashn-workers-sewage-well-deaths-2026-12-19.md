@@ -5,7 +5,7 @@ category: "egypt"
 location: "الفشن، بني سويف، مصر"
 image: "/images/news/egypt-fashn-workers-sewage-well-deaths-2026-12-19.webp"
 imageAlt: "بيارة صرف صحي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: بيارة صرف صحي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "بني سويف", "الفشن", "حوادث", "النيابة العامة"]
 slug: "egypt-fashn-workers-sewage-well-deaths-2026-12-19"

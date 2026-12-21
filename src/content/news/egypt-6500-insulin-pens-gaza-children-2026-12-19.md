@@ -5,7 +5,7 @@ category: "egypt"
 location: "قطاع غزة"
 image: "/images/news/egypt-6500-insulin-pens-gaza-children-2026-12-19.webp"
 imageAlt: "خيام نازحين في قطاع غزة"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: خيام نازحين في قطاع غزة. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "غزة", "الأنسولين", "مساعدات إنسانية", "اللجنة المصرية"]
 slug: "egypt-6500-insulin-pens-gaza-children-2026-12-19"

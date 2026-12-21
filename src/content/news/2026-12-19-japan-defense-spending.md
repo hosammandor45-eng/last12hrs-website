@@ -5,7 +5,7 @@ category: "world"
 location: "طوكيو، اليابان"
 image: "/images/news/2026-12-19-japan-defense.webp"
 imageAlt: "مبنى حكومي ياباني في طوكيو"
-imageCaption: "صورة مرجعية: مبنى حكومي في طوكيو كما نُشر مع تقرير NHK في 18 ديسمبر 2026."
+imageCaption: "صورة مرجعية: مبنى في طوكيو كما نُشر مع تقرير NHK في 18 ديسمبر 2026، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["اليابان", "الدفاع", "الأمن القومي", "طوكيو", "NHK"]
 slug: "japan-defense-spending-2026-12-19"

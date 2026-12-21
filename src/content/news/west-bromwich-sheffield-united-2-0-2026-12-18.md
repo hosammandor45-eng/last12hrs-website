@@ -5,7 +5,7 @@ category: "sports"
 location: "إنجلترا"
 image: "/images/news/west-bromwich-sheffield-united-2-0-2026-12-18.webp"
 imageAlt: "هاري ويتويل بيحتفل بهدفه لويست بروميتش"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: هاري ويتويل بيحتفل بهدفه لويست بروميتش، 18 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["ويست بروميتش", "شيفيلد يونايتد", "التشامبيونشيب", "رياضة"]
 slug: "west-bromwich-sheffield-united-2-0-2026-12-18"

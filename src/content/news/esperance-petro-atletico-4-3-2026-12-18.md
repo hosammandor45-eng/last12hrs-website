@@ -5,7 +5,7 @@ category: "sports"
 location: "تونس"
 image: "/images/news/esperance-petro-atletico-4-3-2026-12-18.webp"
 imageAlt: "من مباراة الترجي وبترو أتلتيكو"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: الترجي وبترو أتلتيكو، 18 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الترجي", "بترو أتلتيكو", "دوري أبطال أفريقيا", "رياضة"]
 slug: "esperance-petro-atletico-4-3-2026-12-18"

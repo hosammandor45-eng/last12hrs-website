@@ -5,7 +5,7 @@ category: "sports"
 location: "فرنسا"
 image: "/images/news/milizac-psg-0-6-france-cup-2026-12-19.webp"
 imageAlt: "صورة مرجعية لباريس سان جيرمان"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: باريس سان جيرمان. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["باريس سان جيرمان", "سان بيير ميليزاك", "كأس فرنسا", "رياضة"]
 slug: "milizac-psg-0-6-france-cup-2026-12-19"

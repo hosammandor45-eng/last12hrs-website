@@ -5,7 +5,7 @@ category: "middle-east"
 location: "جازان ونجران، السعودية"
 image: "/images/news/saudi-jazan-najran-alerts-cleared-update-2026-12-19.webp"
 imageAlt: "الدفاع المدني السعودي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: الدفاع المدني السعودي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["السعودية", "جازان", "نجران", "الدفاع المدني", "الحوثيون", "تحديث"]
 slug: "saudi-jazan-najran-alerts-cleared-update-2026-12-19"

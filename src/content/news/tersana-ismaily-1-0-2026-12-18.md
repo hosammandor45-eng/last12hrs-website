@@ -5,7 +5,7 @@ category: "sports"
 location: "مصر"
 image: "/images/news/tersana-ismaily-1-0-2026-12-18.webp"
 imageAlt: "من مباراة الترسانة والإسماعيلي"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: الترسانة والإسماعيلي، 18 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الترسانة", "الإسماعيلي", "دوري المحترفين", "رياضة"]
 slug: "tersana-ismaily-1-0-2026-12-18"

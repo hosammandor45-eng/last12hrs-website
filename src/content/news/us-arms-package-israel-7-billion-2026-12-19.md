@@ -5,7 +5,7 @@ category: "world"
 location: "واشنطن، الولايات المتحدة"
 image: "/images/news/us-arms-package-israel-7-billion-2026-12-19.webp"
 imageAlt: "الكونجرس الأمريكي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: الكونجرس الأمريكي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["أمريكا", "إسرائيل", "صفقات أسلحة", "الكونجرس", "غزة"]
 slug: "us-arms-package-israel-7-billion-2026-12-19"

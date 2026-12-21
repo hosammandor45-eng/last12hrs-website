@@ -5,7 +5,7 @@ category: "sports"
 location: "القاهرة، مصر"
 image: "/images/news/al-ahly-raja-casablanca-tonight-2026-12-20.webp"
 imageAlt: "استاد القاهرة الدولي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: استاد القاهرة الدولي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الأهلي", "الرجاء", "كأس الكونفدرالية", "رياضة"]
 slug: "al-ahly-raja-casablanca-tonight-2026-12-20"

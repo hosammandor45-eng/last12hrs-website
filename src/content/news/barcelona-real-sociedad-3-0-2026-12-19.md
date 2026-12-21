@@ -5,7 +5,7 @@ category: "sports"
 location: "إسبانيا"
 image: "/images/news/barcelona-real-sociedad-3-0-2026-12-19.webp"
 imageAlt: "صورة مرجعية لبرشلونة"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: برشلونة. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["برشلونة", "ريال سوسيداد", "الدوري الإسباني", "رافينيا", "رياضة"]
 slug: "barcelona-real-sociedad-3-0-2026-12-19"

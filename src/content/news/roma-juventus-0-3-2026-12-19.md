@@ -5,7 +5,7 @@ category: "sports"
 location: "إيطاليا"
 image: "/images/news/roma-juventus-0-3-2026-12-19.webp"
 imageAlt: "صورة مرجعية ليوفنتوس"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: يوفنتوس. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["يوفنتوس", "روما", "الدوري الإيطالي", "رياضة"]
 slug: "roma-juventus-0-3-2026-12-19"

@@ -5,7 +5,7 @@ category: "middle-east"
 location: "الدوحة، قطر"
 image: "/images/news/qatar-mediation-us-iran-comprehensive-deal-2026-12-19.webp"
 imageAlt: "رئيس الوزراء وزير الخارجية القطري"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: رئيس الوزراء وزير الخارجية القطري. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["قطر", "الوساطة", "إيران", "أمريكا", "مضيق هرمز"]
 slug: "qatar-mediation-us-iran-comprehensive-deal-2026-12-19"

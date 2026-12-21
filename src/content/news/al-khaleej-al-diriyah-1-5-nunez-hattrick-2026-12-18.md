@@ -5,7 +5,7 @@ category: "sports"
 location: "السعودية"
 image: "/images/news/al-khaleej-al-diriyah-1-5-nunez-hattrick-2026-12-18.webp"
 imageAlt: "داروين نونيز لاعب الدرعية"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: داروين نونيز لاعب الدرعية، 18 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الدرعية", "الخليج", "داروين نونيز", "دوري روشن", "رياضة"]
 slug: "al-khaleej-al-diriyah-1-5-nunez-hattrick-2026-12-18"

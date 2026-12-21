@@ -4,8 +4,8 @@ summary: "كسب نيس تولوز 3-1 في دور الـ32 من كأس فرنس
 category: "sports"
 location: "فرنسا"
 image: "/images/news/nice-toulouse-3-1-france-cup-2026-12-18.webp"
-imageAlt: "صورة مرجعية لمباراة نيس وتولوز"
-imageCaption: "صورة أرشيفية"
+imageAlt: "تجميع لقطات من مباريات كرة قدم"
+imageCaption: "صورة مرجعية: تجميع لقطات من مباريات كرة قدم. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["نيس", "تولوز", "كأس فرنسا", "رياضة"]
 slug: "nice-toulouse-3-1-france-cup-2026-12-18"

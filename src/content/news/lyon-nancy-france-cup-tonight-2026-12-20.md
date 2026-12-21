@@ -5,7 +5,7 @@ category: "sports"
 location: "ليون، فرنسا"
 image: "/images/news/lyon-nancy-france-cup-tonight-2026-12-20.webp"
 imageAlt: "ملعب غروباما في ليون"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ملعب غروباما في ليون. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["ليون", "نانسي", "كأس فرنسا", "رياضة"]
 slug: "lyon-nancy-france-cup-tonight-2026-12-20"

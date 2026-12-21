@@ -5,7 +5,7 @@ category: "sports"
 location: "الكويت"
 image: "/images/news/al-nassr-al-kholood-saudi-super-cup-tonight-2026-12-20.webp"
 imageAlt: "صورة أرشيفية من كأس السوبر السعودي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: كأس السوبر السعودي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["النصر", "الخلود", "كأس السوبر السعودي", "رونالدو", "رياضة"]
 slug: "al-nassr-al-kholood-saudi-super-cup-tonight-2026-12-20"

@@ -5,7 +5,7 @@ category: "sports"
 location: "ألمانيا"
 image: "/images/news/leipzig-dortmund-2-0-2026-12-19.webp"
 imageAlt: "صورة مرجعية للايبزيج"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: لايبزيج. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["لايبزيج", "بوروسيا دورتموند", "الدوري الألماني", "نكونكو", "رياضة"]
 slug: "leipzig-dortmund-2-0-2026-12-19"

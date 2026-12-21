@@ -5,7 +5,7 @@ category: "sports"
 location: "طرابلس، ليبيا"
 image: "/images/news/durban-city-al-ahli-tripoli-0-5-2026-12-19.webp"
 imageAlt: "صورة مرجعية لأهلي طرابلس"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: أهلي طرابلس. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["أهلي طرابلس", "دوربان سيتي", "كأس الكونفدرالية", "رياضة"]
 slug: "durban-city-al-ahli-tripoli-0-5-2026-12-19"

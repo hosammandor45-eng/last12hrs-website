@@ -5,7 +5,7 @@ category: "sports"
 location: "الدوحة، قطر"
 image: "/images/news/al-rayyan-al-wahda-4-0-challenge-cup-2026-12-19.webp"
 imageAlt: "صورة مرجعية للريان"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: الريان. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الريان", "الوحدة", "السوبر الإماراتي القطري", "كأس التحدي", "رياضة"]
 slug: "al-rayyan-al-wahda-4-0-challenge-cup-2026-12-19"

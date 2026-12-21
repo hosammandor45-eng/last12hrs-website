@@ -5,7 +5,7 @@ category: "sports"
 location: "مصر"
 image: "/images/news/pyramids-al-hilal-sudan-1-1-2026-12-18.webp"
 imageAlt: "أحمد سامي بيسجل هدف بيراميدز في الهلال السوداني"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: أحمد سامي في مباراة بيراميدز والهلال السوداني، 18 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["بيراميدز", "الهلال السوداني", "دوري أبطال أفريقيا", "رياضة"]
 slug: "pyramids-al-hilal-sudan-1-1-2026-12-18"

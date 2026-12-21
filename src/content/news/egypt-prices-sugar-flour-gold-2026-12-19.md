@@ -5,7 +5,7 @@ category: "egypt"
 location: "مصر"
 image: "/images/news/egypt-prices-sugar-flour-gold-2026-12-19.webp"
 imageAlt: "سلع غذائية في سوق مصري"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: سلع غذائية في سوق مصري. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "أسعار السلع", "السكر", "الدقيق", "الذهب", "اقتصاد"]
 slug: "egypt-prices-sugar-flour-gold-2026-12-19"

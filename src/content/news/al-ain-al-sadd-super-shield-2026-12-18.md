@@ -5,7 +5,7 @@ category: "sports"
 location: "استاد هزاع بن زايد، الإمارات"
 image: "/images/news/al-ain-al-sadd-super-shield-2026-12-18.webp"
 imageAlt: "تتويج السد بدرع السوبر الإماراتي القطري"
-imageCaption: "من المباراة"
+imageCaption: "من المباراة: تتويج السد بدرع السوبر الإماراتي القطري، 18 ديسمبر 2026، كما نُشرت مع الخبر، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["العين", "السد", "درع السوبر", "رياضة"]
 slug: "al-ain-al-sadd-super-shield-2026-12-18"

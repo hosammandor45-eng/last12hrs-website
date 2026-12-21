@@ -5,7 +5,7 @@ category: "sports"
 location: "إنجلترا"
 image: "/images/news/man-city-hull-city-2-1-2026-12-19.webp"
 imageAlt: "صورة مرجعية مقسومة لهالاند وديلاب"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: هالاند وديلاب. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مانشستر سيتي", "هال سيتي", "الدوري الإنجليزي", "إرلينج هالاند", "رياضة"]
 slug: "man-city-hull-city-2-1-2026-12-19"

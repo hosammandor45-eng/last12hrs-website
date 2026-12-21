@@ -5,7 +5,7 @@ category: "middle-east"
 location: "برلين، ألمانيا"
 image: "/images/news/berlin-eight-countries-condemn-houthis-update-2026-12-19.webp"
 imageAlt: "اجتماع الرباعيتين الإقليمية والأوروبية في برلين"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة مرجعية: اجتماع الرباعيتين الإقليمية والأوروبية في برلين، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["برلين", "الحوثيون", "السعودية", "مضيق هرمز", "باب المندب", "تحديث"]
 slug: "berlin-eight-countries-condemn-houthis-update-2026-12-19"

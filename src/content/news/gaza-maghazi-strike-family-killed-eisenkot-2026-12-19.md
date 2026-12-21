@@ -5,7 +5,7 @@ category: "world"
 location: "مخيم المغازي، قطاع غزة"
 image: "/images/news/gaza-maghazi-strike-family-killed-eisenkot-2026-12-19.webp"
 imageAlt: "غادي آيزنكوت"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: غادي آيزنكوت. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["غزة", "المغازي", "آيزنكوت", "إسرائيل", "تحديث"]
 slug: "gaza-maghazi-strike-family-killed-eisenkot-2026-12-19"

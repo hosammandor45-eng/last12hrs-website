@@ -5,7 +5,7 @@ category: "sports"
 location: "لاكورونيا، إسبانيا"
 image: "/images/news/deportivo-la-coruna-real-madrid-tonight-2026-12-20.webp"
 imageAlt: "ملعب ريازور في لاكورونيا"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ملعب ريازور في لاكورونيا. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["ريال مدريد", "ديبورتيفو لاكورونيا", "الدوري الإسباني", "مبابي", "رياضة"]
 slug: "deportivo-la-coruna-real-madrid-tonight-2026-12-20"

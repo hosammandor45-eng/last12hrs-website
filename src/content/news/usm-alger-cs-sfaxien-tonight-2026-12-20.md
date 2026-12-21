@@ -5,7 +5,7 @@ category: "sports"
 location: "الجزائر العاصمة، الجزائر"
 image: "/images/news/usm-alger-cs-sfaxien-tonight-2026-12-20.webp"
 imageAlt: "ملعب 5 جويلية في الجزائر"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ملعب 5 جويلية في الجزائر. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["اتحاد العاصمة", "النادي الصفاقسي", "كأس الكونفدرالية", "رياضة"]
 slug: "usm-alger-cs-sfaxien-tonight-2026-12-20"

@@ -4,8 +4,8 @@ summary: "كسب التعاون الفيصلي 2-0 في الجولة 16 من د�
 category: "sports"
 location: "السعودية"
 image: "/images/news/al-taawoun-al-faisaly-2-0-2026-12-18.webp"
-imageAlt: "صورة مرجعية لمباراة التعاون والفيصلي"
-imageCaption: "صورة أرشيفية"
+imageAlt: "تجميع لقطات من مباريات كرة قدم"
+imageCaption: "صورة مرجعية: تجميع لقطات من مباريات كرة قدم. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["التعاون", "الفيصلي", "دوري روشن", "رياضة"]
 slug: "al-taawoun-al-faisaly-2-0-2026-12-18"

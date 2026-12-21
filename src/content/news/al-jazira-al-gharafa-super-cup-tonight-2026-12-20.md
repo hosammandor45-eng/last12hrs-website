@@ -5,7 +5,7 @@ category: "sports"
 location: "أبوظبي، الإمارات"
 image: "/images/news/al-jazira-al-gharafa-super-cup-tonight-2026-12-20.webp"
 imageAlt: "صورة أرشيفية من السوبر الإماراتي القطري"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: السوبر الإماراتي القطري. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الجزيرة", "الغرافة", "السوبر الإماراتي القطري", "رياضة"]
 slug: "al-jazira-al-gharafa-super-cup-tonight-2026-12-20"

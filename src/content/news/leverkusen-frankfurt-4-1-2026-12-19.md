@@ -5,7 +5,7 @@ category: "sports"
 location: "ألمانيا"
 image: "/images/news/leverkusen-frankfurt-4-1-2026-12-19.webp"
 imageAlt: "صورة مرجعية لليفركوزن"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: ليفركوزن. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["ليفركوزن", "فرانكفورت", "الدوري الألماني", "رياضة"]
 slug: "leverkusen-frankfurt-4-1-2026-12-19"

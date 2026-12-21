@@ -5,7 +5,7 @@ category: "egypt"
 location: "القاهرة، مصر"
 image: "/images/news/2026-12-21-egypt-sisi-human-rights-strategy-2031.webp"
 imageAlt: "السيسي يطلق الاستراتيجية الوطنية الثانية لحقوق الإنسان 2027-2031: لا يمكن لأحد أن يكون فوق القانون"
-imageCaption: "صورة أرشيفية: الرئيس عبد الفتاح السيسي."
+imageCaption: "صورة أرشيفية: الرئيس عبد الفتاح السيسي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "حقوق الإنسان", "السيسي"]
 slug: "egypt-sisi-human-rights-strategy-2031-2026-12-21"

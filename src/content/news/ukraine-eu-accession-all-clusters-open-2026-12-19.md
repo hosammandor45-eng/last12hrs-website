@@ -5,7 +5,7 @@ category: "world"
 location: "بروكسل، بلجيكا"
 image: "/images/news/ukraine-eu-accession-all-clusters-open-2026-12-19.webp"
 imageAlt: "الرئيس الأوكراني فولوديمير زيلينسكي"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: الرئيس الأوكراني فولوديمير زيلينسكي. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["أوكرانيا", "الاتحاد الأوروبي", "زيلينسكي", "الهدنة", "أوروبا"]
 slug: "ukraine-eu-accession-all-clusters-open-2026-12-19"

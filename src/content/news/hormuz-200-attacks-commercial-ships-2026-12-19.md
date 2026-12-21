@@ -5,7 +5,7 @@ category: "world"
 location: "مضيق هرمز"
 image: "/images/news/hormuz-200-attacks-commercial-ships-2026-12-19.webp"
 imageAlt: "مضيق هرمز من الفضاء"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: مضيق هرمز من الفضاء. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["مضيق هرمز", "الملاحة", "ناقلات النفط", "إيران", "التجارة العالمية"]
 slug: "hormuz-200-attacks-commercial-ships-2026-12-19"

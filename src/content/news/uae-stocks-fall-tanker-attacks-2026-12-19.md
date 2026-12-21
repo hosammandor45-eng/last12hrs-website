@@ -5,7 +5,7 @@ category: "middle-east"
 location: "أبوظبي ودبي، الإمارات"
 image: "/images/news/uae-stocks-fall-tanker-attacks-2026-12-19.webp"
 imageAlt: "سوق الإمارات للأوراق المالية"
-imageCaption: "صورة أرشيفية"
+imageCaption: "صورة أرشيفية: سوق الإمارات للأوراق المالية. ليست صورة من الحدث نفسه، حقوق صحفية لأصحابها."
 author: "آخر ١٢ ساعة"
 tags: ["الإمارات", "البورصة", "ناقلات النفط", "مضيق هرمز", "إيران"]
 slug: "uae-stocks-fall-tanker-attacks-2026-12-19"
