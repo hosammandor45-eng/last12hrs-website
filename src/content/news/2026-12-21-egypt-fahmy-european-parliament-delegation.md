@@ -4,8 +4,8 @@ summary: "استقبل الأمين العام لجامعة الدول العر�
 category: "egypt"
 location: "القاهرة، مصر"
 image: "/images/news/2026-12-21-egypt-fahmy-european-parliament-delegation.webp"
-imageAlt: "نبيل فهمي يستقبل وفد البرلمان الأوروبي في القاهرة ويبحث العلاقات العربية الأوروبية"
-imageCaption: "صورة أرشيفية: النيل في القاهرة، حقوق صحفية لأصحابها."
+imageAlt: "قاعة البرلمان الأوروبي في ستراسبورغ"
+imageCaption: "صورة مرجعية: قاعة البرلمان الأوروبي في ستراسبورغ، 5 فبراير 2014، Diliff، CC BY-SA 3.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "جامعة الدول العربية", "البرلمان الأوروبي"]
 slug: "egypt-fahmy-european-parliament-delegation-2026-12-21"

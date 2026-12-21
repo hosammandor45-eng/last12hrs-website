@@ -4,8 +4,8 @@ summary: "أعلن البنك الأهلي المصري استكمال مواف�
 category: "middle-east"
 location: "أبوظبي، الإمارات"
 image: "/images/news/2026-12-21-uae-nbe-five-branches-banque-misr.webp"
-imageAlt: "البنك الأهلي المصري يبدأ العمل في الإمارات عبر خمسة فروع استحوذ عليها من بنك مصر"
-imageCaption: "صورة أرشيفية: القاهرة، حقوق صحفية لأصحابها."
+imageAlt: "أفق أبوظبي"
+imageCaption: "صورة مرجعية: أفق أبوظبي، 30 نوفمبر 2014، Wadiia، CC BY-SA 4.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["الإمارات", "البنك الأهلي المصري", "بنوك"]
 slug: "uae-nbe-five-branches-banque-misr-2026-12-21"

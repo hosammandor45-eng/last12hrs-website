@@ -4,8 +4,8 @@ summary: "قال رئيس الوزراء مصطفى مدبولي خلال تفق
 category: "egypt"
 location: "شبين الكوم، المنوفية، مصر"
 image: "/images/news/2026-12-21-egypt-madbouly-menoufia-national-universities.webp"
-imageAlt: "مدبولي في المنوفية: التوسع في الجامعات الأهلية بالمحافظات تنفيذ لتوجيهات الرئيس"
-imageCaption: "صورة أرشيفية: النيل في القاهرة، حقوق صحفية لأصحابها."
+imageAlt: "طلاب جامعيون في حرم جامعي"
+imageCaption: "صورة مرجعية: طلاب جامعيون في حرم جامعي، 20 أكتوبر 2010، Tulane Public Relations، CC BY 2.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "المنوفية", "الجامعات الأهلية"]
 slug: "egypt-madbouly-menoufia-national-universities-2026-12-21"

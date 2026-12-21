@@ -4,8 +4,8 @@ summary: "حذرت هيئة الأرصاد الجوية من شبورة مائي
 category: "egypt"
 location: "القاهرة، مصر"
 image: "/images/news/2026-12-21-egypt-winter-starts-dense-fog.webp"
-imageAlt: "الشتاء يبدأ رسميًا في مصر الاثنين والأرصاد تحذر من شبورة كثيفة حتى التاسعة صباحًا"
-imageCaption: "صورة أرشيفية: النيل في القاهرة، 2025، حقوق صحفية لأصحابها."
+imageAlt: "صباح شتوي ضبابي"
+imageCaption: "صورة مرجعية: صباح شتوي ضبابي، 12 ديسمبر 2017، Abdul Momin، CC BY-SA 4.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["مصر", "طقس", "الشتاء", "شبورة"]
 slug: "egypt-winter-starts-dense-fog-2026-12-21"

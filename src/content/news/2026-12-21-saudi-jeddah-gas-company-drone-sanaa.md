@@ -5,7 +5,7 @@ category: "middle-east"
 location: "جدة، السعودية"
 image: "/images/news/2026-12-21-saudi-jeddah-gas-company-drone-sanaa.webp"
 imageAlt: "التحالف: مسيّرة حوثية تضرب شركة غاز في جدة والحوثيون يقولون غارات صنعاء قتلت عشرة"
-imageCaption: "صورة أرشيفية: جدة، حقوق صحفية لأصحابها."
+imageCaption: "صورة مرجعية: الواجهة البحرية في جدة، 2024، حقوق لأصحابها. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["السعودية", "جدة", "اليمن", "الحوثي"]
 slug: "saudi-jeddah-gas-company-drone-sanaa-2026-12-21"

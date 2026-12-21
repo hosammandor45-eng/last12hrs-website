@@ -5,7 +5,7 @@ category: "world"
 location: "جسر كيرتش، القرم"
 image: "/images/news/2026-12-21-world-crimea-bridge-halted-zaporizhzhia.webp"
 imageAlt: "أوكرانيا تقول ضرباتها أوقفت النقل عبر جسر القرم بالكامل وقصف روسي يقتل أربعة في زابوريجيا"
-imageCaption: "صورة أرشيفية: جسر كيرتش، حقوق صحفية لأصحابها."
+imageCaption: "صورة مرجعية: جسر القرم (كيرتش)، 2 مايو 2021، Alexxx1979، ويكيميديا كومنز، CC BY-SA 4.0. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["أوكرانيا", "روسيا", "جسر القرم"]
 slug: "world-crimea-bridge-halted-zaporizhzhia-2026-12-21"

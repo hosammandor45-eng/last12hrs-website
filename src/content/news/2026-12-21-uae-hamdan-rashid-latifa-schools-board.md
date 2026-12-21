@@ -4,8 +4,8 @@ summary: "أصدر الشيخ حمدان بن محمد بن راشد آل مكت
 category: "middle-east"
 location: "دبي، الإمارات"
 image: "/images/news/2026-12-21-uae-hamdan-rashid-latifa-schools-board.webp"
-imageAlt: "حمدان بن محمد يشكل مجلس أمناء مؤسسة مدارس راشد ولطيفة برئاسة أحمد بالهول الفلاسي"
-imageCaption: "صورة أرشيفية: دبي، حقوق صحفية لأصحابها."
+imageAlt: "طلاب في فصل دراسي"
+imageCaption: "صورة مرجعية: طلاب في فصل دراسي، 15 أكتوبر 2022، James Rhoda، CC BY-SA 4.0، ويكيميديا كومنز. ليست صورة من الحدث نفسه."
 author: "آخر ١٢ ساعة"
 tags: ["الإمارات", "دبي", "تعليم", "حمدان بن محمد"]
 slug: "uae-hamdan-rashid-latifa-schools-board-2026-12-21"
