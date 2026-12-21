@@ -27,6 +27,13 @@ const blocks = SECTION_GROUPS
   .filter(g => g.items.length > 0);
 
 const settingsVideos = getSettingsVideos(6);
+const editorPicks = news.filter(n => n.data.featured).slice(0, 8);
+const tabPanels = [
+  { id: 'latest', label: 'الأحدث', items: news.slice(0, 5), more: '/bulletin/', moreLabel: 'كل أخبار آخر ١٢ ساعة' },
+  { id: 'mostread', label: 'الأكثر قراءة', items: mostRead, more: '/bulletin/', moreLabel: 'كل أخبار آخر ١٢ ساعة' },
+  { id: 'sports', label: 'رياضة', items: news.filter(n => n.data.category === 'sports').slice(0, 5), more: '/category/sports/', moreLabel: 'كل أخبار الرياضة' },
+  { id: 'tech', label: 'تكنولوجيا', items: news.filter(n => n.data.category === 'tech').slice(0, 5), more: '/category/tech/', moreLabel: 'كل أخبار التكنولوجيا' },
+];
 
 const arNum = (n: number) => n.toLocaleString('ar-EG-u-nu-latn');
 const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
@@ -74,23 +81,115 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
           ))}
         </aside>
 
-        <aside class="latest-rail" aria-label="آخر الأخبار">
-          <h2>آخر الأخبار</h2>
-          <ul class="latest-list">
-            {latest.map(n => (
-              <li>
-                <time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time>
-                <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
-              </li>
+        <aside class="tabs-widget" aria-label="تصفح سريع للأخبار">
+          <div class="tabs-bar" role="tablist" aria-label="أقسام التصفح السريع">
+            {tabPanels.map((panel, i) => (
+              <a class="tab-btn" href={`#tab-${panel.id}`} id={`tabbtn-${panel.id}`}
+                data-tab={panel.id} aria-selected={i === 0 ? 'true' : 'false'}>{panel.label}</a>
             ))}
-          </ul>
-          <a class="rail-more" href="/bulletin/">كل أخبار آخر ١٢ ساعة ←</a>
+          </div>
+          {tabPanels.map(panel => (
+            <section class="tab-panel" id={`tab-${panel.id}`} aria-labelledby={`tabbtn-${panel.id}`}>
+              <h3 class="tab-panel-title">{panel.label}</h3>
+              <ul class="tab-list">
+                {panel.items.map(n => (
+                  <li>
+                    <a class="tab-item" href={newsUrl(n)}>
+                      <img src={displayImage(n.data.image)} alt="" loading="lazy" decoding="async" width="144" height="96" />
+                      <span>
+                        <span class="tab-item-title">{n.data.title}</span>
+                        <time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a class="rail-more" href={panel.more}>{panel.moreLabel} ←</a>
+            </section>
+          ))}
+          <script is:inline>
+            (() => {
+              const widget = document.querySelector('.tabs-widget');
+              if (!widget) return;
+              const tabs = [...widget.querySelectorAll('.tab-btn')];
+              const panels = [...widget.querySelectorAll('.tab-panel')];
+              const activate = (tab, focus = false) => {
+                tabs.forEach(t => {
+                  const active = t === tab;
+                  t.setAttribute('role', 'tab');
+                  t.setAttribute('aria-selected', String(active));
+                  t.setAttribute('aria-controls', 'tab-' + t.dataset.tab);
+                  t.tabIndex = active ? 0 : -1;
+                  t.classList.toggle('active', active);
+                });
+                panels.forEach(panel => {
+                  const active = panel.id === 'tab-' + tab.dataset.tab;
+                  panel.setAttribute('role', 'tabpanel');
+                  panel.hidden = !active;
+                  const title = panel.querySelector('.tab-panel-title');
+                  if (title) title.classList.add('sr-only');
+                });
+                if (focus) tab.focus();
+              };
+              widget.classList.add('js-tabs-ready');
+              activate(tabs[0]);
+              tabs.forEach((tab, i) => {
+                tab.addEventListener('click', e => { e.preventDefault(); activate(tab); });
+                tab.addEventListener('keydown', e => {
+                  let next = null;
+                  if (e.key === 'ArrowLeft') next = tabs[(i + 1) % tabs.length];
+                  if (e.key === 'ArrowRight') next = tabs[(i - 1 + tabs.length) % tabs.length];
+                  if (e.key === 'Home') next = tabs[0];
+                  if (e.key === 'End') next = tabs[tabs.length - 1];
+                  if (next) { e.preventDefault(); activate(next, true); }
+                });
+              });
+            })();
+          </script>
         </aside>
       </section>
     )}
 
     {news.length === 0 && <p class="muted" style="padding:30px 0">لسه مفيش أخبار منشورة. ضيف أول خبر من لوحة التحكم.</p>}
   </main>
+
+  {editorPicks.length >= 4 && (
+    <section class="editor-picks wrap" aria-label="اختيارات المحرر">
+      <div class="section-head">
+        <h2>اختيارات المحرر</h2>
+        <div class="scroll-btns">
+          <button type="button" class="icon-btn" data-scroll-dir="1" aria-label="السابق">→</button>
+          <button type="button" class="icon-btn" data-scroll-dir="-1" aria-label="التالي">←</button>
+        </div>
+      </div>
+      <div class="picks-row" role="region" aria-label="اختيارات المحرر" tabindex="0">
+        {editorPicks.map(n => (
+          <article class="pick-card">
+            <a href={newsUrl(n)}>
+              <span class="pick-img"><img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" decoding="async" width="640" height="360" /></span>
+              <span class="badge">{badge(n)}</span>
+              <h3>{n.data.title}</h3>
+              <time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time>
+            </a>
+          </article>
+        ))}
+      </div>
+      <script is:inline>
+        (() => {
+          const row = document.querySelector('.picks-row');
+          if (!row) return;
+          const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          document.querySelectorAll('[data-scroll-dir]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const card = row.querySelector('.pick-card');
+              const step = card ? card.offsetWidth + 16 : 280;
+              row.scrollBy({ left: Number(btn.dataset.scrollDir) * step, behavior: reduced ? 'auto' : 'smooth' });
+            });
+          });
+        })();
+      </script>
+    </section>
+  )}
 
   {mostRead.length > 0 && (
     <section class="most-read-band" aria-label="الأكثر قراءة">
@@ -112,9 +211,10 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
   )}
 
   <div class="wrap">
-    {blocks.map(block => (
+    {blocks.map((block, blockIndex) => (
+      <>
       <section class="section-block" id={`section-${block.slug}`} aria-label={`قسم ${block.label}`}>
-        <div class="section-head">
+        <div class="section-head" data-section={block.slug}>
           <h2>{block.label}</h2>
           <a class="more" href={`/category/${block.slug}/`}>المزيد من {block.label} ←</a>
         </div>
@@ -152,6 +252,13 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
           )}
         </div>
       </section>
+      {blockIndex === 1 && (
+        <aside class="ad-slot" aria-label="مساحة إعلانية" data-ad-state="reserved">
+          <span class="ad-label">مساحة إعلانية</span>
+          <div class="ad-box"></div>
+        </aside>
+      )}
+      </>
     ))}
   </div>
 
@@ -173,6 +280,19 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
     <div class="wrap">
       <div class="section-head"><h2>فيديو</h2><a class="more" href="/video/">كل الفيديوهات ←</a></div>
       <VideoCards videos={settingsVideos} />
+    </div>
+  </section>
+
+  <section class="wrap follow-wrap" aria-label="تابع آخر 12 ساعة">
+    <div class="follow-box">
+      <div>
+        <h2>تابع آخر ١٢ ساعة</h2>
+        <p>أهم أخبار آخر ١٢ ساعة على الخريطة، كل خبر بمصدره. اقرأ النشرة أو تابعنا على تيك توك.</p>
+      </div>
+      <div class="follow-actions">
+        <a class="btn on-navy" href="/bulletin/">افتح النشرة</a>
+        <a class="btn follow-ghost" href={settings.tiktokUrl} target="_blank" rel="noopener">تيك توك @last12hrs<span class="sr-only"> (يفتح في نافذة جديدة)</span></a>
+      </div>
     </div>
   </section>
 </Layout>
