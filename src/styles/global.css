@@ -426,7 +426,7 @@ html{overflow-x:clip}
 .reveal-on .reveal.is-in{opacity:1;transform:none}
 .reveal-on .hero-card > *{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
 .reveal-on .hero-card > :nth-child(2){animation-delay:80ms}.reveal-on .hero-card > :nth-child(3){animation-delay:140ms}.reveal-on .hero-card > :nth-child(n+4){animation-delay:200ms}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}}
 .most-read .num{transition:transform .3s}
 .most-read li:hover .num{transform:scale(1.12)}
 @media(prefers-reduced-motion:reduce){.reveal-on .reveal{opacity:1;transform:none}.card img,.mini img{transform:none!important}}

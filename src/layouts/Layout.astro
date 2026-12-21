@@ -118,6 +118,16 @@ const adActive = (slot: string) => adsense.startsWith('ca-pub-') && ((settings.a
         io.observe(el);
       });
       document.documentElement.classList.add('reveal-on');
+      // احتياطي: لو المراقب ما اشتغلش لأي سبب، أي عنصر وصل للشاشة يظهر مع التمرير
+      let ticking = false;
+      const sweep = () => {
+        ticking = false;
+        document.querySelectorAll<HTMLElement>('.reveal:not(.is-in)').forEach(el => {
+          if (el.getBoundingClientRect().top < innerHeight * 0.95) el.classList.add('is-in');
+        });
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; setTimeout(sweep, 120); } }, { passive: true });
+      addEventListener('resize', sweep);
     }
     document.querySelectorAll<HTMLElement>('[data-relative]').forEach(el => {
       const iso = el.getAttribute('datetime');
