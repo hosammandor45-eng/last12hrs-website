@@ -9,7 +9,7 @@ const { videos } = Astro.props;
     {videos.map(v => (
       <a class="video-card" href={v.url} target="_blank" rel="noopener" aria-label={`${v.title} — ${v.platform}`}>
         {v.thumb
-          ? <img class="thumb" src={v.thumb} alt={v.title} loading="lazy" width="640" height="360" />
+          ? <img class="thumb" src={v.thumb} alt={v.title} loading="lazy" decoding="async" width="640" height="360" />
           : <span class="thumb-fallback">آخر ١٢ ساعة</span>}
         <span class="play" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
@@ -23,6 +23,6 @@ const { videos } = Astro.props;
   <div class="video-cta">
     <h3>نشرة آخر ١٢ ساعة بالفيديو</h3>
     <p>كل ١٢ ساعة نشرة سريعة بأهم الأخبار على تيك توك، والتفاصيل الكاملة لكل خبر هنا على الموقع.</p>
-    <a class="btn red" href={settings.tiktokUrl} target="_blank" rel="noopener">تابعنا على تيك توك @last12hrs</a>
+    <a class="btn" href={settings.tiktokUrl} target="_blank" rel="noopener">تابعنا على تيك توك @last12hrs</a>
   </div>
 )}

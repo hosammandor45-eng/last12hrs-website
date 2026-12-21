@@ -6,7 +6,7 @@ const d = entry.data;
 ---
 <article class="card">
   <a href={newsUrl(entry)}>
-    <img src={displayImage(d.image)} alt={d.imageAlt || d.title} loading="lazy" width="640" height="360" />
+    <img src={displayImage(d.image)} alt={d.imageAlt || d.title} loading="lazy" decoding="async" width="640" height="360" />
   </a>
   <div class="card-body">
     <div>
