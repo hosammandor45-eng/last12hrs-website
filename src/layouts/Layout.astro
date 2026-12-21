@@ -107,5 +107,32 @@ const adActive = (slot: string) => adsense.startsWith('ca-pub-') && ((settings.a
       if (iso) el.textContent = rel(iso);
     });
   </script>
+  <script>
+    // ظهور تدريجي عند التمرير (مرة واحدة، وبدون إخفاء أي محتوى عند غياب JS)
+    (() => {
+      if (!('IntersectionObserver' in window)) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const SEL = '.grid .card,.related-grid .card,.block-list .mini,.top-stories .mini,.most-read li,.section-block,.bulletin-item,.category-grid .card';
+      const fold = innerHeight * 0.92;
+      const els = [...document.querySelectorAll(SEL)].filter(el =>
+        !el.closest('header,.ticker,.hero-card,.article-head') &&
+        el.getBoundingClientRect().top > fold);
+      if (!els.length) return;
+      let k = 0;
+      const io = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target;
+          io.unobserve(el);
+          el.style.setProperty('--i', String(Math.min(k++, 3)));
+          el.classList.add('is-in');
+          const clean = () => { el.classList.remove('reveal','is-in'); el.style.removeProperty('--i'); };
+          el.addEventListener('transitionend', clean, { once: true });
+          setTimeout(clean, 1500);
+        }
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
