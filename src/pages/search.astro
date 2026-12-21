@@ -25,7 +25,7 @@ const index = news.map(n => ({
     <p class="muted small" id="count" aria-live="polite"></p>
     <section class="grid" id="results" aria-live="polite"></section>
     <div class="empty-state" id="noResults" hidden>
-      <div class="empty-pin" aria-hidden="true">🔎</div>
+      <div class="empty-pin search" aria-hidden="true"></div>
       <h2>مفيش نتائج للكلمة دي</h2>
       <p class="muted">جرّب كلمة أقصر أو اسم مكان، أو شوف <a href="/bulletin/">نشرة اليوم</a>.</p>
     </div>
@@ -52,7 +52,7 @@ const index = news.map(n => ({
             <h3><a href="${esc(n.url)}">${esc(n.title)}</a></h3>
             <p class="summary">${esc(n.summary)}</p>
             <div class="card-meta">
-              <span class="pin">📍 ${esc(n.location)}</span>
+              <span class="pin">${esc(n.location)}</span>
               <time datetime="${esc(n.iso)}">${esc(n.date)}</time>
             </div>
           </div>

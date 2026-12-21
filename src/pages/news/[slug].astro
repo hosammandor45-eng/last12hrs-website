@@ -79,7 +79,7 @@ const jsonLd = {
           <span class="author">{author}</span>
           <time datetime={d.publishedAt.toISOString()}>{formatDateTime(d.publishedAt)}</time>
           <span>مدة القراءة: {readingTimeLabel(minutes)}</span>
-          <span class="pin">📍 {d.location}</span>
+          <span class="pin">{d.location}</span>
           {d.league && <span>{d.league}</span>}
         </div>
 
@@ -158,7 +158,7 @@ const jsonLd = {
     btn?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.url || location.href);
-        btn.textContent = 'اتنسخ ✓';
+        btn.textContent = 'اتنسخ الرابط';
         setTimeout(() => (btn.textContent = 'نسخ الرابط'), 2000);
       } catch { btn.textContent = 'انسخه من شريط العنوان'; }
     });

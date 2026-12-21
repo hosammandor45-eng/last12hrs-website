@@ -14,7 +14,7 @@ const links = [
   { href: '/video/', label: 'فيديو' },
 ];
 const breaking = (await getPublishedNews()).filter(n => n.data.breaking).slice(0, 5);
-const isActive = (href: string) => path === href;
+const isActive = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
 ---
 <div class="topbar">
   <div class="wrap topbar-in">
@@ -22,6 +22,7 @@ const isActive = (href: string) => path === href;
     <span class="date date-hijri" id="topDateHijri"></span>
     <span class="weather notranslate" id="visitorInfo" title="توقيت وطقس مدينتك تلقائيًا"></span>
     <span class="spacer"></span>
+    <a class="topbar-link" href="/bulletin/">نشرة اليوم</a>
     <span class="social">
       <a href={settings.tiktokUrl} target="_blank" rel="noopener" aria-label="حسابنا على تيك توك">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.5-4.2V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.4a6.3 6.3 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.6 1.4V6.6c-.4 0-.8 0-1.1.1Z"/></svg>
@@ -33,15 +34,12 @@ const isActive = (href: string) => path === href;
   </div>
 </div>
 
-<header class="site">
-  <div class="wrap header-in">
+<div class="masthead">
+  <div class="wrap masthead-in">
     <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <Logo />
-    <nav class="main" aria-label="القائمة الرئيسية">
-      {links.map(l => <a href={l.href} class={isActive(l.href) ? 'active' : ''}>{l.label}</a>)}
-    </nav>
     <div class="header-tools">
       <label class="lang-switch notranslate" title="اختر لغة القراءة / Choose language">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
@@ -73,13 +71,22 @@ const isActive = (href: string) => path === href;
         </select>
       </label>
       <div id="google_translate_element" class="gt-hidden" aria-hidden="true"></div>
-      <button class="icon-btn" id="themeBtn" aria-label="الوضع الليلي">
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.2A8.5 8.5 0 1 1 10.8 4a7 7 0 0 0 9.2 9.2Z"/></svg>
       </button>
-      <a class="icon-btn" href="/search/" aria-label="البحث في الأخبار">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      </a>
     </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <nav class="main" aria-label="القائمة الرئيسية">
+      {links.map(l => <a href={l.href} class={isActive(l.href) ? 'active' : ''} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <a class="nav-search" href="/search/" aria-label="البحث في الأخبار">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <span>بحث</span>
+    </a>
   </div>
 </header>
 
@@ -132,10 +139,10 @@ const isActive = (href: string) => path === href;
   let visitorWeather = '';
 
   const weatherDesc = (code: number) =>
-    code === 0 ? '☀ صافي' : code <= 2 ? '⛅ غائم جزئيًا' : code === 3 ? '☁ غائم' :
-    code === 45 || code === 48 ? '🌫 ضباب' : code >= 51 && code <= 57 ? '🌦 رذاذ' :
-    code >= 61 && code <= 67 ? '🌧 مطر' : code >= 71 && code <= 77 ? '❄ ثلج' :
-    code >= 80 && code <= 82 ? '🌦 زخات مطر' : code >= 95 ? '⛈ عواصف رعدية' : '';
+    code === 0 ? 'صافٍ' : code <= 2 ? 'غائم جزئيًا' : code === 3 ? 'غائم' :
+    code === 45 || code === 48 ? 'ضباب' : code >= 51 && code <= 57 ? 'رذاذ' :
+    code >= 61 && code <= 67 ? 'مطر' : code >= 71 && code <= 77 ? 'ثلج' :
+    code >= 80 && code <= 82 ? 'زخات مطر' : code >= 95 ? 'عواصف رعدية' : '';
 
   function renderVisitor() {
     const el = document.getElementById('visitorInfo');
@@ -146,7 +153,7 @@ const isActive = (href: string) => path === href;
     } catch { time = ''; }
     const place = visitorPlace.country && visitorPlace.city !== visitorPlace.country
       ? `${visitorPlace.city}، ${visitorPlace.country}` : visitorPlace.city;
-    el.textContent = `📍 ${place}${time ? ' • ' + time : ''}${visitorWeather ? ' • ' + visitorWeather : ''}`;
+    el.textContent = `${place}${time ? ' • ' + time : ''}${visitorWeather ? ' • ' + visitorWeather : ''}`;
   }
 
   async function fetchJson(url: string, ms = 4500) {

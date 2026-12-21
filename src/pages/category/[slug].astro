@@ -56,7 +56,7 @@ const latest = (await getPublishedNews()).slice(0, 3);
             <p class="lead">{lead.data.summary}</p>
             {lead.data.score && <div class="score">{lead.data.score}</div>}
             <p class="meta">
-              <span class="pin">📍 {lead.data.location}</span>
+              <span class="pin">{lead.data.location}</span>
               <time datetime={lead.data.publishedAt.toISOString()} data-relative>{relativeTime(lead.data.publishedAt)}</time>
               <span>المصدر: {lead.data.sourceName}</span>
             </p>
@@ -81,7 +81,7 @@ const latest = (await getPublishedNews()).slice(0, 3);
     ) : (
       <>
         <div class="empty-state">
-          <div class="empty-pin" aria-hidden="true">📍</div>
+          <div class="empty-pin" aria-hidden="true"></div>
           <h2>لسه مفيش أخبار في {cat.label}</h2>
           <p class="muted">القسم ده هيتملى مع النشرات الجاية. في الوقت ده، شوف آخر الأخبار من كل الأقسام.</p>
           <p><a class="btn" href="/bulletin/">نشرة اليوم</a></p>

@@ -18,7 +18,7 @@ const d = entry.data;
     <p class="summary">{d.summary}</p>
     {d.score && <div class="score">{d.score}</div>}
     <div class="card-meta">
-      <span class="pin">📍 {d.location}</span>
+      <span class="pin">{d.location}</span>
       <time datetime={d.publishedAt.toISOString()} data-relative>{relativeTime(d.publishedAt)}</time>
     </div>
   </div>

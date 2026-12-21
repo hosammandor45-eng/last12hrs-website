@@ -41,15 +41,16 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
             <img src={displayImage(featured.data.image)} alt={featured.data.imageAlt || featured.data.title}
               width="1200" height="675" fetchpriority="high" />
           </a>
-          <div style="margin-top:14px">
+          <div class="hero-tags">
             <span class="badge">{badge(featured)}</span>
             {featured.data.breaking && <span class="badge red">عاجل</span>}
             {featured.data.demo && <span class="badge demo">خبر تجريبي</span>}
           </div>
           <h1><a href={newsUrl(featured)}>{featured.data.title}</a></h1>
           <p class="lead">{featured.data.summary}</p>
+          {featured.data.score && <p><span class="score">{featured.data.score}</span></p>}
           <p class="meta">
-            <span class="pin">📍 {featured.data.location}</span>
+            <span class="pin">{featured.data.location}</span>
             <time datetime={featured.data.publishedAt.toISOString()} data-relative>{relativeTime(featured.data.publishedAt)}</time>
             <span>المصدر: {featured.data.sourceName}</span>
           </p>
@@ -60,7 +61,7 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
           {topStories.map(n => (
             <article class="mini">
               <a href={newsUrl(n)}>
-                <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="236" height="148" />
+                <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="640" height="360" />
               </a>
               <div>
                 <span class="badge">{badge(n)}</span>
@@ -72,25 +73,29 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
             </article>
           ))}
         </aside>
+
+        <aside class="latest-rail" aria-label="آخر الأخبار">
+          <h2>آخر الأخبار</h2>
+          <ul class="latest-list">
+            {latest.map(n => (
+              <li>
+                <time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time>
+                <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
+              </li>
+            ))}
+          </ul>
+          <a class="rail-more" href="/bulletin/">كل أخبار آخر ١٢ ساعة ←</a>
+        </aside>
       </section>
     )}
 
     {news.length === 0 && <p class="muted" style="padding:30px 0">لسه مفيش أخبار منشورة. ضيف أول خبر من لوحة التحكم.</p>}
+  </main>
 
-    <section class="home-mid" aria-label="آخر الأخبار والأكثر قراءة">
-      <div>
-        <div class="section-head"><h2>آخر الأخبار</h2><a class="more" href="/bulletin/">نشرة اليوم ←</a></div>
-        <ul class="latest-list">
-          {latest.map(n => (
-            <li>
-              <time datetime={n.data.publishedAt.toISOString()} data-relative>{relativeTime(n.data.publishedAt)}</time>
-              <h3><a href={newsUrl(n)}>{n.data.title}</a></h3>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <div class="section-head"><h2>الأكثر قراءة</h2></div>
+  {mostRead.length > 0 && (
+    <section class="most-read-band" aria-label="الأكثر قراءة">
+      <div class="wrap">
+        <h2>الأكثر قراءة</h2>
         <ol class="most-read">
           {mostRead.map((n, i) => (
             <li>
@@ -104,12 +109,14 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
         </ol>
       </div>
     </section>
+  )}
 
+  <div class="wrap">
     {blocks.map(block => (
       <section class="section-block" id={`section-${block.slug}`} aria-label={`قسم ${block.label}`}>
         <div class="section-head">
           <h2>{block.label}</h2>
-          <a class="more" href={`/category/${block.slug}/`}>المزيد ←</a>
+          <a class="more" href={`/category/${block.slug}/`}>المزيد من {block.label} ←</a>
         </div>
         <div class={`block-grid${block.items.length === 1 ? ' single' : ''}`}>
           <article class="block-lead">
@@ -117,13 +124,14 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
               <img src={displayImage(block.items[0].data.image)} alt={block.items[0].data.imageAlt || block.items[0].data.title}
                 loading="lazy" width="960" height="540" />
             </a>
-            <div style="margin-top:12px">
+            <div class="block-tags">
               <span class="badge">{badge(block.items[0])}</span>
               {block.items[0].data.demo && <span class="badge demo">خبر تجريبي</span>}
             </div>
             <h3><a href={newsUrl(block.items[0])}>{block.items[0].data.title}</a></h3>
             <p>{block.items[0].data.summary}</p>
-            <p class="meta"><time datetime={block.items[0].data.publishedAt.toISOString()} data-relative>{relativeTime(block.items[0].data.publishedAt)}</time></p>
+            {block.items[0].data.score && <p><span class="score">{block.items[0].data.score}</span></p>}
+            <p class="meta"><span class="pin">{block.items[0].data.location}</span><time datetime={block.items[0].data.publishedAt.toISOString()} data-relative>{relativeTime(block.items[0].data.publishedAt)}</time></p>
           </article>
           {block.items.length > 1 && (
           <div class="block-list">
@@ -145,11 +153,25 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
         </div>
       </section>
     ))}
-  </main>
+  </div>
+
+  <section class="bulletin-band" aria-label="نشرة اليوم">
+    <div class="wrap bulletin-band-in">
+      <div>
+        <span class="kicker">كل ١٢ ساعة</span>
+        <h2>نشرة اليوم: أهم الأخبار في قراءة واحدة</h2>
+        <p>ملخص مرتّب لأهم ما حدث في آخر ١٢ ساعة، كل خبر بمصدره، ونسخة فيديو سريعة على تيك توك.</p>
+      </div>
+      <div class="actions">
+        <a class="btn red" href="/bulletin/">افتح النشرة</a>
+        <a class="btn ghost on-dark" href={settings.tiktokUrl} target="_blank" rel="noopener">شاهدها على تيك توك</a>
+      </div>
+    </div>
+  </section>
 
   <section class="video-section" id="video" aria-label="قسم الفيديو">
     <div class="wrap">
-      <div class="section-head"><h2>فيديو</h2></div>
+      <div class="section-head"><h2>فيديو</h2><a class="more" href="/video/">كل الفيديوهات ←</a></div>
       <VideoCards videos={settingsVideos} />
     </div>
   </section>

@@ -94,7 +94,7 @@ const rows = pool.map((n, i) => {
               <p class="muted">{n.data.summary}</p>
               {n.data.score && <div class="score">{n.data.score}</div>}
               <p class="small muted bulletin-meta">
-                <span class="pin">📍 {n.data.location}</span>
+                <span class="pin">{n.data.location}</span>
                 <span>{formatShort(n.data.publishedAt)}</span>
                 <span>المصدر: <a href={n.data.sourceUrl} target="_blank" rel="noopener nofollow">{n.data.sourceName}</a></span>
                 <a class="bulletin-read" href={newsUrl(n)}>اقرأ الخبر كامل ←</a>
@@ -106,7 +106,7 @@ const rows = pool.map((n, i) => {
     </div>
     {all.length === 0 && (
       <div class="empty-state">
-        <div class="empty-pin" aria-hidden="true">📍</div>
+        <div class="empty-pin" aria-hidden="true"></div>
         <h2>لسه مفيش أخبار منشورة</h2>
         <p class="muted">أول نشرة هتظهر هنا قريبًا.</p>
       </div>
@@ -170,7 +170,7 @@ const rows = pool.map((n, i) => {
     btn?.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(new URL('/bulletin/', location.origin).href);
-        btn.textContent = 'اتنسخ ✓';
+        btn.textContent = 'اتنسخ الرابط';
       } catch {
         btn.textContent = 'انسخه من شريط العنوان';
       }
