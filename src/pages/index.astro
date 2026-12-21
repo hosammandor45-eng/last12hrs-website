@@ -61,7 +61,7 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
           {topStories.map(n => (
             <article class="mini">
               <a href={newsUrl(n)}>
-                <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="640" height="360" />
+                <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" decoding="async" width="640" height="360" />
               </a>
               <div>
                 <span class="badge">{badge(n)}</span>
@@ -122,7 +122,7 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
           <article class="block-lead">
             <a href={newsUrl(block.items[0])}>
               <img src={displayImage(block.items[0].data.image)} alt={block.items[0].data.imageAlt || block.items[0].data.title}
-                loading="lazy" width="960" height="540" />
+                loading="lazy" decoding="async" width="960" height="540" />
             </a>
             <div class="block-tags">
               <span class="badge">{badge(block.items[0])}</span>
@@ -138,7 +138,7 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
             {block.items.slice(1, 4).map(n => (
               <article class="mini">
                 <a href={newsUrl(n)}>
-                  <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="236" height="148" />
+                  <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" decoding="async" width="236" height="148" />
                 </a>
                 <div>
                   <span class="badge">{badge(n)}</span>
@@ -163,7 +163,7 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
         <p>ملخص مرتّب لأهم ما حدث في آخر ١٢ ساعة، كل خبر بمصدره، ونسخة فيديو سريعة على تيك توك.</p>
       </div>
       <div class="actions">
-        <a class="btn red" href="/bulletin/">افتح النشرة</a>
+        <a class="btn" href="/bulletin/">افتح النشرة</a>
         <a class="btn ghost on-dark" href={settings.tiktokUrl} target="_blank" rel="noopener">شاهدها على تيك توك</a>
       </div>
     </div>

@@ -46,7 +46,7 @@ const index = news.map(n => ({
         : list.length ? `لقينا ${list.length.toLocaleString('ar-EG-u-nu-latn')} خبر عن «${term}»` : '';
       results.innerHTML = list.map(n => `
         <article class="card">
-          <a href="${esc(n.url)}"><img src="${esc(n.image)}" alt="" loading="lazy" width="640" height="360"></a>
+          <a href="${esc(n.url)}"><img src="${esc(n.image)}" alt="" loading="lazy" decoding="async" width="640" height="360"></a>
           <div class="card-body">
             <div><span class="badge">${esc(n.category)}</span>${n.demo ? ' <span class="badge demo">خبر تجريبي</span>' : ''}</div>
             <h3><a href="${esc(n.url)}">${esc(n.title)}</a></h3>

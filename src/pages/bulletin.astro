@@ -61,11 +61,11 @@ const rows = pool.map((n, i) => {
         {buildItems.length > 0 && <> ({buildItems.length} {buildItems.length === 1 ? 'خبر' : 'أخبار'})</>}
       </p>
       <div class="bulletin-actions">
-        <button class="btn red" type="button" id="copyBulletin">انسخ رابط النشرة</button>
+        <button class="btn on-navy" type="button" id="copyBulletin">انسخ رابط النشرة</button>
         <a class="btn ghost on-dark" href={settings.tiktokUrl} target="_blank" rel="noopener">شوفها بالفيديو</a>
       </div>
       <p class="bulletin-fallback" id="bulletinFallback" hidden={!isFallback}>
-        <span class="badge red">تنبيه</span>
+        <span class="badge notice">تنبيه</span>
         <span id="bulletinFallbackText">مفيش أخبار جديدة في آخر 12 ساعة، فدي آخر نشرة متاحة على الموقع{isFallback && <> بتاريخ {formatDateTime(all[0].data.publishedAt)}</>}.</span>
       </p>
     </section>
@@ -79,7 +79,7 @@ const rows = pool.map((n, i) => {
             hidden={!visible}>
             <span class="bulletin-num" aria-hidden="true">{num}</span>
             <a href={newsUrl(n)} class="bulletin-thumb">
-              <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" width="320" height="200" />
+              <img src={displayImage(n.data.image)} alt={n.data.imageAlt || n.data.title} loading="lazy" decoding="async" width="320" height="200" />
             </a>
             <div class="bulletin-body">
               <div>
