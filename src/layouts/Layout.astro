@@ -50,6 +50,14 @@ const adActive = (slot: string) => adsense.startsWith('ca-pub-') && ((settings.a
       var saved = localStorage.getItem('last12hrs-theme');
       document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    // لغة القراءة المحفوظة: ضبط الاتجاه مبكرًا قبل الترجمة
+    try {
+      var lang = localStorage.getItem('last12hrs-lang');
+      if (lang && lang !== 'ar') {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = ['fa','ur','ps','ku'].indexOf(lang) >= 0 ? 'rtl' : 'ltr';
+      }
+    } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
