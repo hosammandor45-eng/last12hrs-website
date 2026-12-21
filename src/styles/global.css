@@ -399,3 +399,18 @@ footer.site a:hover{color:#fff;text-decoration:underline;text-underline-offset:4
   .block-grid.single .block-lead > a:first-child{grid-row:1 / span 6}
   .block-grid.single .block-lead .block-tags{margin-top:0}
 }
+
+/* الموبايل: منع أي تمدد أفقي في الشريط العلوي والترويسة */
+html{overflow-x:clip}
+.topbar-in{flex-wrap:nowrap}
+.topbar .weather{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.masthead-in > *{min-width:0}
+@media(max-width:760px){
+  .topbar-link{display:none}
+  .logo{gap:8px}
+  .logo-name{font-size:1.3rem}
+  .header-tools{gap:6px}
+  .lang-switch{width:44px;padding:0;justify-content:center;position:relative}
+  .lang-switch select{position:absolute;inset:0;opacity:0;max-width:none;width:100%}
+  .icon-btn{width:42px;height:42px}
+}
