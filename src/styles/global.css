@@ -414,3 +414,19 @@ html{overflow-x:clip}
   .lang-switch select{position:absolute;inset:0;opacity:0;max-width:none;width:100%}
   .icon-btn{width:42px;height:42px}
 }
+
+/* ===== الحركة (درس الفيديو): ظهور تدريجي مع النزول + تفاعل الصور ===== */
+.card > a,.hero-card > a,.block-lead > a,.mini > a,.category-lead > a,.bulletin-thumb{display:block;overflow:hidden;border-radius:2px;flex-shrink:0}
+.card img,.hero-card img,.block-lead img,.mini img,.category-lead img,.bulletin-thumb img{transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.card > a:hover img,.hero-card > a:hover img,.block-lead > a:hover img,.mini > a:hover img,.category-lead > a:hover img,.bulletin-thumb:hover img{transform:scale(1.045)}
+.card h3 a,.mini h3 a,.hero-card h1 a,.block-lead h3 a,.latest-list h3 a,.most-read h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s ease,color .2s}
+[dir="rtl"] .card h3 a,[dir="rtl"] .mini h3 a,[dir="rtl"] .hero-card h1 a,[dir="rtl"] .block-lead h3 a,[dir="rtl"] .latest-list h3 a,[dir="rtl"] .most-read h3 a{background-position:100% 100%}
+.card h3 a:hover,.mini h3 a:hover,.hero-card h1 a:hover,.block-lead h3 a:hover,.latest-list h3 a:hover,.most-read h3 a:hover{background-size:100% 1px}
+.reveal-on .reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal-on .reveal.is-in{opacity:1;transform:none}
+.reveal-on .hero-card > *{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.reveal-on .hero-card > :nth-child(2){animation-delay:80ms}.reveal-on .hero-card > :nth-child(3){animation-delay:140ms}.reveal-on .hero-card > :nth-child(n+4){animation-delay:200ms}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.most-read .num{transition:transform .3s}
+.most-read li:hover .num{transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){.reveal-on .reveal{opacity:1;transform:none}.card img,.mini img{transform:none!important}}

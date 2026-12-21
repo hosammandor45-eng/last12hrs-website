@@ -102,6 +102,23 @@ const adActive = (slot: string) => adsense.startsWith('ca-pub-') && ((settings.a
       if (d < 30) return `منذ ${arNum(d)} ${d <= 10 ? 'أيام' : 'يومًا'}`;
       return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long' }).format(new Date(iso));
     }
+    // ظهور تدريجي للعناصر مع النزول (يتعطل تلقائيًا مع تقليل الحركة)
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const targets = document.querySelectorAll<HTMLElement>(
+        '.section-head, .block-lead, .block-list .mini, .most-read li, .bulletin-band-in > *, .video-grid > *, .video-cta, .grid > *, .related-grid > *, .category-lead, .bulletin-item, .top-stories .mini, .latest-list li, .source-box, .footer-grid > *');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      targets.forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) return; // اللي ظاهر من البداية يفضل ثابت بلا وميض
+        const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.tagName === el.tagName) : [];
+        const i = Math.max(0, sibs.indexOf(el));
+        el.style.setProperty('--d', `${Math.min(i, 5) * 70}ms`);
+        el.classList.add('reveal');
+        io.observe(el);
+      });
+      document.documentElement.classList.add('reveal-on');
+    }
     document.querySelectorAll<HTMLElement>('[data-relative]').forEach(el => {
       const iso = el.getAttribute('datetime');
       if (iso) el.textContent = rel(iso);
