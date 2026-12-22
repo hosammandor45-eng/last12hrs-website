@@ -48,6 +48,12 @@ p{margin:0 0 1em}
 .topbar .date{font-weight:500}
 .topbar .date-hijri{color:#A9B9CF}
 .topbar .weather{font-weight:500;white-space:nowrap;color:#D5DEEB}
+.topbar .presence{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;color:#D5DEEB}
+.topbar .presence[hidden]{display:none}
+.topbar .presence b{color:#fff;font-variant-numeric:tabular-nums}
+.presence-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0;animation:presence-pulse 2s ease-in-out infinite}
+@keyframes presence-pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
+@media(prefers-reduced-motion:reduce){.presence-dot{animation:none}}
 .topbar .spacer{flex:1}
 .topbar-link{font-weight:700;color:#fff;padding:6px 4px}
 .topbar-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
@@ -513,3 +519,32 @@ nav.main a:focus-visible,.ticker-track a:focus-visible,.drawer nav a:focus-visib
 .follow-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
 @media(min-width:768px){.follow-box{grid-template-columns:1fr auto;align-items:center;padding:32px}.follow-actions{flex-direction:row}}
 @media(prefers-reduced-motion:reduce){.pick-card:hover img{transform:none}}
+
+/* ===== العملات والذهب ===== */
+.rates-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--navy);padding:10px 14px;margin:16px 0;font-family:var(--font-ui)}
+:root[data-theme="dark"] .rates-strip{border-top-color:var(--accent)}
+.rates-strip-title{font-family:var(--font-head);font-weight:700;white-space:nowrap}
+.rates-strip-items{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.rates-chip{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;white-space:nowrap}
+.rates-chip b{font-variant-numeric:tabular-nums}
+.rates-chip.gold{border-color:#C9A227}
+.rates-strip-more{font-weight:700;color:var(--link);white-space:nowrap;font-size:.9rem}
+.rates-loading{color:var(--muted);font-size:.9rem}
+.rates-page{padding:24px 0 40px}
+.rates-page h2{margin-top:28px}
+.rates-updated{color:var(--muted);font-family:var(--font-ui)}
+.rates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.rates-card{background:var(--surface);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-family:var(--font-ui)}
+.rates-card span{color:var(--muted);font-size:.88rem}
+.rates-card b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.rates-card.gold{border-top:3px solid #C9A227}
+.rates-note{color:var(--muted);font-size:.9rem;margin-top:12px}
+.rates-converter{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--surface);border:1px solid var(--line);padding:16px;font-family:var(--font-ui)}
+.rates-converter label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.rates-converter input,.rates-converter select,.rates-search{padding:9px 12px;border:1px solid var(--line-control);border-radius:var(--radius);background:var(--surface);color:var(--text);font:inherit;max-width:100%}
+.rates-converter output{font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.rates-search{width:100%;margin-bottom:12px}
+.rates-table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line)}
+.rates-table{width:100%;border-collapse:collapse;font-family:var(--font-ui);font-size:.95rem}
+.rates-table th,.rates-table td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rates-table th{background:var(--surface-2)}
