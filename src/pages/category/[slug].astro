@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import MatchesToday from '../../components/MatchesToday.astro';
 import {
   getPublishedNews, CATEGORIES, SECTION_GROUPS, SPORTS_SCOPES,
   displayImage, newsUrl, relativeTime,
@@ -35,6 +36,7 @@ const latest = (await getPublishedNews()).slice(0, 3);
       <p class="lead">{cat.description}</p>
       {news.length > 0 && <p class="meta">{arNum(news.length)} {news.length === 1 ? 'خبر' : 'أخبار'} في القسم ده</p>}
     </div>
+    {slug === 'sports' && <MatchesToday />}
 
     {lead ? (
       <>
