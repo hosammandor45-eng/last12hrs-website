@@ -12,6 +12,7 @@ const links = [
   { href: '/category/tech/', label: 'تكنولوجيا' },
   { href: '/category/entertainment/', label: 'منوعات' },
   { href: '/video/', label: 'فيديو' },
+  { href: '/rates/', label: 'العملات والذهب' },
 ];
 const breaking = (await getPublishedNews()).filter(n => n.data.breaking).slice(0, 5);
 const isActive = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
@@ -21,6 +22,7 @@ const isActive = (href: string) => href === '/' ? path === '/' : path.startsWith
     <span class="date" id="topDate"></span>
     <span class="date date-hijri" id="topDateHijri"></span>
     <span class="weather notranslate" id="visitorInfo" title="توقيت وطقس مدينتك تلقائيًا"></span>
+    <span class="presence" id="presenceNow" title="عدد تقريبي للزائرين المتواجدين على الموقع الآن" hidden><span class="presence-dot" aria-hidden="true"></span>الزائرون الآن: <b id="presenceCount">–</b></span>
     <span class="spacer"></span>
     <a class="topbar-link" href="/bulletin/">نشرة اليوم</a>
     <span class="social">
@@ -264,6 +266,42 @@ const isActive = (href: string) => href === '/' ? path === '/' : path.startsWith
     s.async = true;
     document.head.appendChild(s);
   }
+
+  // ===== الزائرون الآن: نبضة حضور كل 20 ثانية، عدد تقريبي =====
+  (() => {
+    const wrap = document.getElementById('presenceNow');
+    const countEl = document.getElementById('presenceCount');
+    if (!wrap || !countEl) return;
+    let sid = '';
+    try {
+      sid = sessionStorage.getItem('last12hrs-presence') || '';
+      if (!sid) {
+        sid = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+        sessionStorage.setItem('last12hrs-presence', sid);
+      }
+    } catch { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); }
+    const beat = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch('/api/presence', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ id: sid }),
+          keepalive: true,
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const n = Number(data?.online);
+        if (Number.isFinite(n) && n > 0) {
+          countEl.textContent = n.toLocaleString('ar-EG-u-nu-latn');
+          wrap.hidden = false;
+        }
+      } catch { /* يبقى العدّاد مخفيًا بدل رقم مختلق */ }
+    };
+    beat();
+    setInterval(beat, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) beat(); });
+  })();
 
   // درج الموبايل
   const drawer = document.getElementById('drawer');

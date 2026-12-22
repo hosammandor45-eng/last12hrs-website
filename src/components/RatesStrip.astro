@@ -1,0 +1,43 @@
+---
+---
+<section class="rates-strip" aria-label="أسعار العملات والذهب الآن">
+  <a class="rates-strip-title" href="/rates/">العملات والذهب الآن</a>
+  <div class="rates-strip-items" id="ratesStripItems">
+    <span class="rates-loading">جارٍ تحميل الأسعار…</span>
+  </div>
+  <a class="rates-strip-more" href="/rates/">كل العملات ←</a>
+</section>
+<script>
+  (() => {
+    const box = document.getElementById('ratesStripItems');
+    if (!box) return;
+    const fmt = (n: number, d = 2) => n.toLocaleString('ar-EG-u-nu-latn', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const NAMES: Record<string, string> = { USD: 'الدولار', EUR: 'اليورو', GBP: 'الإسترليني', SAR: 'الريال السعودي', AED: 'الدرهم', KWD: 'الدينار الكويتي' };
+    async function load() {
+      try {
+        const [fxRes, goldRes] = await Promise.all([
+          fetch('https://open.er-api.com/v6/latest/USD'),
+          fetch('https://api.gold-api.com/price/XAU'),
+        ]);
+        const fx = await fxRes.json();
+        const gold = await goldRes.json();
+        const egp = fx?.rates?.EGP;
+        if (!egp) return;
+        const items = Object.keys(NAMES).map(code => {
+          const perUsd = fx.rates[code];
+          if (!perUsd) return '';
+          return `<span class="rates-chip">${NAMES[code]} <b>${fmt(egp / perUsd)}</b> ج</span>`;
+        }).join('');
+        const ounce = Number(gold?.price);
+        let goldHtml = '';
+        if (Number.isFinite(ounce) && ounce > 0) {
+          const gram21 = (ounce * egp / 31.1034768) * (21 / 24);
+          goldHtml = `<span class="rates-chip gold">ذهب عيار 21 <b>${fmt(gram21, 0)}</b> ج</span><span class="rates-chip gold">الأوقية <b>${fmt(ounce, 0)}</b> $</span>`;
+        }
+        box.innerHTML = items + goldHtml;
+      } catch { box.innerHTML = '<span class="rates-loading">الأسعار غير متاحة حاليًا</span>'; }
+    }
+    load();
+    setInterval(load, 5 * 60 * 1000);
+  })();
+</script>
