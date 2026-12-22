@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import settings from '../data/settings.json';
 import VideoCards from '../components/VideoCards.astro';
+import RatesStrip from '../components/RatesStrip.astro';
 import { getSettingsVideos } from '../lib/videos';
 import {
   getPublishedNews, CATEGORIES, SECTION_GROUPS, relativeTime, formatTime,
@@ -41,6 +42,7 @@ const badge = (n: NewsEntry) => CATEGORIES[n.data.category].label;
 <Layout title="آخر ١٢ ساعة | أهم أخبار آخر 12 ساعة على الخريطة"
   description="أهم أخبار آخر ١٢ ساعة على الخريطة — مين قال إيه؟ كل خبر بمصدره. سياسة واقتصاد ورياضة وتكنولوجيا ومنوعات وفيديو.">
   <main class="wrap">
+    <RatesStrip />
     {featured && (
       <section class="home-top" aria-label="أهم الأخبار">
         <article class="hero-card">

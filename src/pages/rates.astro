@@ -1,0 +1,142 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="أسعار العملات والذهب الآن | آخر ١٢ ساعة"
+  description="سعر صرف جميع العملات مقابل الجنيه المصري والدولار، وأسعار الذهب عيار 24 و21 و18 و14 والأوقية والجنيه الذهب، محدثة أونلاين.">
+  <main class="wrap rates-page">
+    <h1>أسعار العملات والذهب الآن</h1>
+    <p class="rates-updated" id="ratesUpdated">جارٍ تحميل الأسعار…</p>
+
+    <section aria-label="أسعار الذهب">
+      <h2>الذهب في مصر (جنيه / جرام)</h2>
+      <div class="rates-grid" id="goldGrid"><p>جارٍ التحميل…</p></div>
+      <p class="rates-note">أسعار الذهب محسوبة من السعر العالمي للأوقية وسعر الدولار، وهي استرشادية؛ سعر السوق المحلي قد يختلف بعلاوة الصياغة والعرض والطلب.</p>
+    </section>
+
+    <section aria-label="أهم العملات مقابل الجنيه">
+      <h2>أهم العملات مقابل الجنيه المصري</h2>
+      <div class="rates-grid" id="majorGrid"><p>جارٍ التحميل…</p></div>
+    </section>
+
+    <section aria-label="محول العملات">
+      <h2>حوّل بين أي عملتين</h2>
+      <div class="rates-converter">
+        <label>المبلغ <input id="convAmount" type="number" inputmode="decimal" value="100" min="0" /></label>
+        <label>من <select id="convFrom"></select></label>
+        <label>إلى <select id="convTo"></select></label>
+        <output id="convResult" aria-live="polite"></output>
+      </div>
+    </section>
+
+    <section aria-label="جميع العملات">
+      <h2>جميع العملات</h2>
+      <input id="ratesSearch" class="rates-search" type="search" placeholder="ابحث برمز العملة أو اسمها… مثال: USD أو يورو" aria-label="بحث في العملات" />
+      <div class="rates-table-wrap">
+        <table class="rates-table">
+          <thead><tr><th>العملة</th><th>الرمز</th><th>مقابل الجنيه (ج)</th><th>مقابل الدولار ($)</th></tr></thead>
+          <tbody id="ratesTableBody"><tr><td colspan="4">جارٍ التحميل…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="rates-note">
+      المصادر: أسعار الصرف من ExchangeRate-API (open.er-api.com، تُحدّث يوميًا)، وسعر الذهب العالمي من Gold API (api.gold-api.com، لحظي تقريبًا).
+      الأسعار استرشادية للاطلاع فقط وليست عرض شراء أو بيع؛ راجع بنكك أو الصراف قبل أي تعامل.
+    </p>
+  </main>
+  <script>
+    const NAMES: Record<string, string> = {
+      USD:'الدولار الأمريكي',EUR:'اليورو',GBP:'الجنيه الإسترليني',SAR:'الريال السعودي',AED:'الدرهم الإماراتي',
+      KWD:'الدينار الكويتي',QAR:'الريال القطري',BHD:'الدينار البحريني',OMR:'الريال العماني',JOD:'الدينار الأردني',
+      EGP:'الجنيه المصري',LYD:'الدينار الليبي',TND:'الدينار التونسي',MAD:'الدرهم المغربي',DZD:'الدينار الجزائري',
+      IQD:'الدينار العراقي',SYP:'الليرة السورية',LBP:'الليرة اللبنانية',YER:'الريال اليمني',SDG:'الجنيه السوداني',
+      CHF:'الفرنك السويسري',JPY:'الين الياباني',CNY:'اليوان الصيني',INR:'الروبية الهندية',PKR:'الروبية الباكستانية',
+      TRY:'الليرة التركية',RUB:'الروبل الروسي',AUD:'الدولار الأسترالي',CAD:'الدولار الكندي',SEK:'الكرونة السويدية',
+      NOK:'الكرونة النرويجية',DKK:'الكرونة الدنماركية',PLN:'الزلوتي البولندي',KRW:'الون الكوري',BRL:'الريال البرازيلي',
+      ZAR:'الراند الجنوب أفريقي',NGN:'النايرا النيجيرية',KES:'الشلن الكيني',PHP:'البيزو الفلبيني',IDR:'الروبية الإندونيسية',
+      MYR:'الرينغيت الماليزي',THB:'البات التايلاندي',SGD:'الدولار السنغافوري',HKD:'دولار هونغ كونغ',NZD:'الدولار النيوزيلندي',
+    };
+    const MAJOR = ['USD','EUR','GBP','SAR','AED','KWD','QAR','BHD','OMR','JOD','CHF','JPY','CNY','TRY'];
+    const fmt = (n: number, d = 2) => n.toLocaleString('ar-EG-u-nu-latn', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtSmart = (n: number) => n >= 100 ? fmt(n, 2) : n >= 1 ? fmt(n, 3) : fmt(n, 5);
+    let rates: Record<string, number> = {};
+
+    function nameOf(code: string) {
+      if (NAMES[code]) return NAMES[code];
+      try { return new Intl.DisplayNames(['ar'], { type: 'currency' }).of(code) || code; } catch { return code; }
+    }
+
+    function renderAll(ounceUsd: number) {
+      const egp = rates.EGP;
+      const major = document.getElementById('majorGrid');
+      if (major && egp) {
+        major.innerHTML = MAJOR.filter(c => rates[c]).map(c =>
+          `<div class="rates-card"><span>${nameOf(c)} (${c})</span><b>${fmtSmart(egp / rates[c])} ج</b></div>`).join('');
+      }
+      const gold = document.getElementById('goldGrid');
+      if (gold && egp && ounceUsd > 0) {
+        const gram24 = ounceUsd * egp / 31.1034768;
+        const card = (label: string, v: number, unit = 'ج') =>
+          `<div class="rates-card gold"><span>${label}</span><b>${fmt(v, 0)} ${unit}</b></div>`;
+        gold.innerHTML =
+          card('عيار 24', gram24) + card('عيار 21', gram24 * 21 / 24) +
+          card('عيار 18', gram24 * 18 / 24) + card('عيار 14', gram24 * 14 / 24) +
+          card('الجنيه الذهب (8 جرام عيار 21)', gram24 * 21 / 24 * 8) +
+          card('الأوقية عالميًا', ounceUsd, '$');
+      }
+      const codes = Object.keys(rates).sort();
+      const from = document.getElementById('convFrom') as HTMLSelectElement;
+      const to = document.getElementById('convTo') as HTMLSelectElement;
+      if (from && to && !from.options.length) {
+        const opts = codes.map(c => `<option value="${c}">${nameOf(c)} (${c})</option>`).join('');
+        from.innerHTML = opts; to.innerHTML = opts;
+        from.value = 'USD'; to.value = 'EGP';
+        const convert = () => {
+          const amt = Number((document.getElementById('convAmount') as HTMLInputElement).value) || 0;
+          const out = document.getElementById('convResult');
+          if (out && rates[from.value] && rates[to.value]) {
+            out.textContent = `${fmtSmart(amt)} ${from.value} = ${fmtSmart(amt / rates[from.value] * rates[to.value])} ${to.value}`;
+          }
+        };
+        ['convAmount','convFrom','convTo'].forEach(id => document.getElementById(id)?.addEventListener('input', convert));
+        convert();
+      }
+      const tbody = document.getElementById('ratesTableBody');
+      const renderTable = (q = '') => {
+        if (!tbody || !egp) return;
+        const query = q.trim().toLowerCase();
+        tbody.innerHTML = codes
+          .filter(c => !query || c.toLowerCase().includes(query) || nameOf(c).includes(q.trim()))
+          .map(c => `<tr><td>${nameOf(c)}</td><td dir="ltr">${c}</td><td>${fmtSmart(egp / rates[c])}</td><td>${fmtSmart(1 / rates[c])}</td></tr>`)
+          .join('') || '<tr><td colspan="4">لا نتائج</td></tr>';
+      };
+      renderTable();
+      document.getElementById('ratesSearch')?.addEventListener('input', e => renderTable((e.target as HTMLInputElement).value));
+    }
+
+    async function load() {
+      try {
+        const [fxRes, goldRes] = await Promise.all([
+          fetch('https://open.er-api.com/v6/latest/USD'),
+          fetch('https://api.gold-api.com/price/XAU'),
+        ]);
+        const fx = await fxRes.json();
+        const gold = await goldRes.json();
+        rates = fx?.rates || {};
+        renderAll(Number(gold?.price) || 0);
+        const updated = document.getElementById('ratesUpdated');
+        if (updated) {
+          const fxTime = fx?.time_last_update_utc ? new Date(fx.time_last_update_utc) : null;
+          const goldTime = gold?.updatedAt ? new Date(gold.updatedAt) : null;
+          const t = (d: Date | null) => d ? new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }).format(d) : '—';
+          updated.textContent = `آخر تحديث: أسعار الصرف ${t(fxTime)} • الذهب ${t(goldTime)} (توقيت جهازك)`;
+        }
+      } catch {
+        const updated = document.getElementById('ratesUpdated');
+        if (updated) updated.textContent = 'تعذّر تحميل الأسعار حاليًا، حاول بعد قليل.';
+      }
+    }
+    load();
+    setInterval(load, 5 * 60 * 1000);
+  </script>
+</Layout>
