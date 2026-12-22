@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import goldLocal from '../data/gold-local.json';
+const fmtLocal = (n:number)=>n.toLocaleString('ar-EG-u-nu-latn');
 ---
 <Layout title="أسعار العملات والذهب الآن | آخر ١٢ ساعة"
   description="سعر صرف جميع العملات مقابل الجنيه المصري والدولار، وأسعار الذهب عيار 24 و21 و18 و14 والأوقية والجنيه الذهب، محدثة أونلاين.">
@@ -8,9 +10,19 @@ import Layout from '../layouts/Layout.astro';
     <p class="rates-updated" id="ratesUpdated">جارٍ تحميل الأسعار…</p>
 
     <section aria-label="أسعار الذهب">
-      <h2>الذهب في مصر (جنيه / جرام)</h2>
+      <h2>الذهب في مصر (الصاغة) — جنيه / جرام</h2>
+      <div class="rates-grid">
+        <div class="rates-card gold"><span>عيار 24</span><b>{fmtLocal(goldLocal.karat24)} ج</b></div>
+        <div class="rates-card gold"><span>عيار 21</span><b>{fmtLocal(goldLocal.karat21)} ج</b></div>
+        <div class="rates-card gold"><span>عيار 18</span><b>{fmtLocal(goldLocal.karat18)} ج</b></div>
+        <div class="rates-card gold"><span>عيار 14 (محسوب من عيار 21)</span><b>{fmtLocal(goldLocal.karat14)} ج</b></div>
+        <div class="rates-card gold"><span>الجنيه الذهب (8 جرام عيار 21)</span><b>{fmtLocal(goldLocal.goldPound)} ج</b></div>
+        <div class="rates-card gold"><span>الأوقية بالجنيه (محسوبة من عيار 24)</span><b>{fmtLocal(goldLocal.ounceLocalEgp)} ج</b></div>
+      </div>
+      <p class="rates-note">أسعار الصاغة المحلية بدون مصنعية ودمغة، آخر تحديث: {goldLocal.updatedLabel} — المصدر: <a href={goldLocal.sourceUrl} target="_blank" rel="noopener">{goldLocal.source}</a>. تُحدّث مع مهمة المقالات كل ساعة، وقد تختلف قليلًا بين المحلات والمحافظات.</p>
+      <h3>للمقارنة: السعر العالمي المحسوب</h3>
       <div class="rates-grid" id="goldGrid"><p>جارٍ التحميل…</p></div>
-      <p class="rates-note">أسعار الذهب محسوبة من السعر العالمي للأوقية وسعر الدولار، وهي استرشادية؛ سعر السوق المحلي قد يختلف بعلاوة الصياغة والعرض والطلب.</p>
+      <p class="rates-note">المحسوب من الأوقية العالمية × سعر الدولار، ويقل عادة عن سعر الصاغة المحلي بعلاوة السوق.</p>
     </section>
 
     <section aria-label="أهم العملات مقابل الجنيه">
