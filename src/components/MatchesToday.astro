@@ -3,38 +3,109 @@ import data from '../data/matches-today.json';
 const { compact = false } = Astro.props;
 const initial = (name: string) => name.replace(/^(ال|أبو|نادي)\s*/, '').trim().charAt(0);
 const comps = compact ? data.competitions.slice(0, 2) : data.competitions;
+const totalMatches = data.competitions.reduce((n, c) => n + c.matches.length, 0);
+const liveCount = data.competitions.reduce((n, c) => n + c.matches.filter(m => m.status === 'جارية').length, 0);
+const base = new Date(data.date + 'T12:00:00');
+const dayFmt = new Intl.DateTimeFormat('ar-EG', { weekday: 'short' });
+const strip = [-2, -1, 0, 1, 2].map(off => {
+  const d = new Date(base); d.setDate(d.getDate() + off);
+  return { off, num: d.getDate(), label: off === 0 ? 'اليوم' : dayFmt.format(d) };
+});
+const statusClass = (s: string) => s === 'جارية' ? 'live' : s === 'انتهت' ? 'done' : 'upcoming';
 ---
-<section class:list={['matches-today', { compact }]} aria-label="مباريات اليوم">
+<section class:list={['matches-today', { compact, 'matches-full': !compact }]} aria-label="مباريات اليوم">
   <div class="matches-head">
     <h2>⚽ مباريات اليوم</h2>
     <span>{data.dateLabel}</span>
+    {!compact && <span class="matches-count">{totalMatches} مباراة · {data.competitions.length} بطولات</span>}
     {compact && <a class="more" href="/category/sports/?tab=matches">كل المباريات ←</a>}
   </div>
+
+  {!compact && (
+    <>
+      <div class="matches-dates" aria-label="اختيار اليوم">
+        {strip.map(d => (
+          <button type="button" class:list={['date-circle', { today: d.off === 0 }]} disabled={d.off !== 0} aria-current={d.off === 0 ? 'date' : undefined} title={d.off === 0 ? 'مباريات اليوم' : 'غير متاح بعد'}>
+            <b>{d.num}</b><small>{d.label}</small>
+          </button>
+        ))}
+      </div>
+      <div class="matches-controls">
+        <div class="matches-seg" role="tablist" aria-label="تصفية المباريات">
+          <button type="button" role="tab" aria-selected="true" data-match-filter="all">كل المباريات</button>
+          <button type="button" role="tab" aria-selected="false" data-match-filter="live"><span class="live-dot" aria-hidden="true"></span>LIVE{liveCount > 0 && ` (${liveCount})`}</button>
+        </div>
+        <label class="matches-select">البطولة
+          <select data-comp-filter aria-label="تصفية حسب البطولة">
+            <option value="">كل البطولات</option>
+            {data.competitions.map(c => <option value={c.name}>{c.name}</option>)}
+          </select>
+        </label>
+      </div>
+      <p class="matches-empty" data-matches-empty hidden>لا مباريات جارية الآن</p>
+    </>
+  )}
+
   {comps.map(comp => (
-    <div class="matches-comp">
-      <h3>{comp.name}</h3>
+    <div class="matches-comp" data-comp={comp.name}>
+      <h3><span class="comp-badge" aria-hidden="true">{initial(comp.name)}</span>{comp.name}<span class="comp-count">{comp.matches.length}</span></h3>
       {comp.matches.map(m => (
-        <div class="match-row">
-          <span class="match-team home">
-            {m.homeLogo
-              ? <img class="team-logo" src={m.homeLogo} alt={`شعار ${m.home}`} width="38" height="38" loading="lazy" />
-              : <span class="team-initial" aria-hidden="true">{initial(m.home)}</span>}
-            {m.home}
-          </span>
-          <span class="match-centre">
-            <b>{m.score || `${m.egypt} مصر`}</b>
-            <small>{m.score ? m.status : `${m.uae} الإمارات`} · {m.status}</small>
-            {m.channel && <small class="match-channel">📺 {m.channel}</small>}
-          </span>
-          <span class="match-team away">
-            {m.away}
-            {m.awayLogo
-              ? <img class="team-logo" src={m.awayLogo} alt={`شعار ${m.away}`} width="38" height="38" loading="lazy" />
-              : <span class="team-initial" aria-hidden="true">{initial(m.away)}</span>}
-          </span>
+        <div class="match-row" data-status={m.status}>
+          <div class="match-meta">
+            <span class:list={['status-pill', statusClass(m.status)]}>{m.status === 'جارية' && <span class="live-dot" aria-hidden="true"></span>}{m.status}</span>
+            {m.channel && <span class="match-channel">📺 {m.channel}</span>}
+          </div>
+          <div class="match-main">
+            <span class="match-team home">
+              {m.homeLogo
+                ? <img class="team-logo" src={m.homeLogo} alt={`شعار ${m.home}`} width="42" height="42" loading="lazy" />
+                : <span class="team-initial" aria-hidden="true">{initial(m.home)}</span>}
+              {m.home}
+            </span>
+            <span class="match-centre">
+              <b class:list={['match-score', statusClass(m.status)]}>{m.score || '- -'}</b>
+              <small>{m.egypt} مصر · {m.uae} الإمارات</small>
+            </span>
+            <span class="match-team away">
+              {m.away}
+              {m.awayLogo
+                ? <img class="team-logo" src={m.awayLogo} alt={`شعار ${m.away}`} width="42" height="42" loading="lazy" />
+                : <span class="team-initial" aria-hidden="true">{initial(m.away)}</span>}
+            </span>
+          </div>
+          {!compact && <a class="match-details" href="/category/sports/">تفاصيل وأخبار الرياضة ←</a>}
         </div>
       ))}
     </div>
   ))}
   {!compact && <p class="rates-note">{data.note}</p>}
 </section>
+
+{!compact && (
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('.matches-full');
+      if (!root) return;
+      let mode = 'all', comp = '';
+      const apply = () => {
+        let visible = 0;
+        root.querySelectorAll('.matches-comp').forEach(card => {
+          let shown = 0;
+          card.querySelectorAll('.match-row').forEach(row => {
+            const ok = (mode === 'all' || row.dataset.status === 'جارية') && (!comp || card.dataset.comp === comp);
+            row.hidden = !ok; if (ok) shown++;
+          });
+          card.hidden = shown === 0; visible += shown;
+        });
+        const empty = root.querySelector('[data-matches-empty]');
+        if (empty) { empty.hidden = visible !== 0; empty.textContent = mode === 'live' ? 'لا مباريات جارية الآن' : 'لا مباريات مطابقة'; }
+      };
+      root.querySelectorAll('[data-match-filter]').forEach(btn => btn.addEventListener('click', () => {
+        mode = btn.dataset.matchFilter;
+        root.querySelectorAll('[data-match-filter]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+        apply();
+      }));
+      root.querySelector('[data-comp-filter]')?.addEventListener('change', e => { comp = e.target.value; apply(); });
+    })();
+  </script>
+)}
