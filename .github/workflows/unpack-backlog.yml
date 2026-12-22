@@ -1,0 +1,33 @@
+name: Unpack backlog
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish
+        run: |
+          set -eux
+          unzip -l publish-backlog.zip
+          rm -rf /tmp/backlog
+          mkdir -p /tmp/backlog
+          unzip -o publish-backlog.zip -d /tmp/backlog
+          SRC=/tmp/backlog
+          if [ ! -e "$SRC/src" ] && [ ! -e "$SRC/public" ] && [ ! -e "$SRC/package.json" ]; then
+            inner=$(find /tmp/backlog -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            if [ -n "$inner" ]; then SRC="$inner"; fi
+          fi
+          echo "Source: $SRC"
+          find "$SRC" -type f | sort
+          rm -rf "$SRC/.git" "$SRC/node_modules" "$SRC/dist" "$SRC/.astro"
+          rm -f "$SRC/publish-backlog.zip"
+          cp -a "$SRC"/. .
+          rm -f publish-backlog.zip .github/workflows/unpack-backlog.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish backlog 2026-12-22"
+          git push origin HEAD:main
