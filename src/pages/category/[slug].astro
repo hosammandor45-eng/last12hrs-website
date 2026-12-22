@@ -36,7 +36,18 @@ const latest = (await getPublishedNews()).slice(0, 3);
       <p class="lead">{cat.description}</p>
       {news.length > 0 && <p class="meta">{arNum(news.length)} {news.length === 1 ? 'خبر' : 'أخبار'} في القسم ده</p>}
     </div>
-    {slug === 'sports' && <MatchesToday />}
+    {slug === 'sports' && (
+      <>
+        <nav class="sports-tabs" role="tablist" aria-label="أقسام الرياضة">
+          <button type="button" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="true" data-sports-tab="news">📰 أخبار الرياضة</button>
+          <button type="button" role="tab" id="tab-matches" aria-controls="panel-matches" aria-selected="false" data-sports-tab="matches">⚽ مباريات اليوم</button>
+        </nav>
+        <section id="panel-matches" role="tabpanel" aria-labelledby="tab-matches" hidden>
+          <MatchesToday />
+        </section>
+      </>
+    )}
+    <div id={slug === 'sports' ? 'panel-news' : undefined} role={slug === 'sports' ? 'tabpanel' : undefined} aria-labelledby={slug === 'sports' ? 'tab-news' : undefined}>
 
     {lead ? (
       <>
@@ -92,6 +103,7 @@ const latest = (await getPublishedNews()).slice(0, 3);
         <section class="grid">{latest.map(n => <NewsCard entry={n} />)}</section>
       </>
     )}
+    </div>
   </main>
   <script>
     const btn = document.querySelector<HTMLButtonElement>('.load-more');
@@ -110,6 +122,21 @@ const latest = (await getPublishedNews()).slice(0, 3);
         update();
       });
       update();
+    }
+
+    // تابات الرياضة: أخبار / مباريات اليوم (?tab=matches)
+    const tabBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-sports-tab]')];
+    if (tabBtns.length) {
+      const show = (name: string, push = true) => {
+        tabBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.sportsTab === name)));
+        const newsPanel = document.getElementById('panel-news');
+        const matchesPanel = document.getElementById('panel-matches');
+        if (newsPanel) newsPanel.hidden = name !== 'news';
+        if (matchesPanel) matchesPanel.hidden = name !== 'matches';
+        if (push) history.replaceState(null, '', name === 'matches' ? '?tab=matches' : location.pathname);
+      };
+      tabBtns.forEach(b => b.addEventListener('click', () => show(b.dataset.sportsTab || 'news')));
+      if (new URLSearchParams(location.search).get('tab') === 'matches') show('matches', false);
     }
   </script>
 </Layout>
