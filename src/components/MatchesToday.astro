@@ -8,20 +8,30 @@ const comps = compact ? data.competitions.slice(0, 2) : data.competitions;
   <div class="matches-head">
     <h2>⚽ مباريات اليوم</h2>
     <span>{data.dateLabel}</span>
-    {compact && <a class="more" href="/category/sports/">كل المباريات ←</a>}
+    {compact && <a class="more" href="/category/sports/?tab=matches">كل المباريات ←</a>}
   </div>
   {comps.map(comp => (
     <div class="matches-comp">
       <h3>{comp.name}</h3>
       {comp.matches.map(m => (
         <div class="match-row">
-          <span class="match-team home"><span class="team-initial" aria-hidden="true">{initial(m.home)}</span>{m.home}</span>
+          <span class="match-team home">
+            {m.homeLogo
+              ? <img class="team-logo" src={m.homeLogo} alt={`شعار ${m.home}`} width="38" height="38" loading="lazy" />
+              : <span class="team-initial" aria-hidden="true">{initial(m.home)}</span>}
+            {m.home}
+          </span>
           <span class="match-centre">
             <b>{m.score || `${m.egypt} مصر`}</b>
             <small>{m.score ? m.status : `${m.uae} الإمارات`} · {m.status}</small>
             {m.channel && <small class="match-channel">📺 {m.channel}</small>}
           </span>
-          <span class="match-team away">{m.away}<span class="team-initial" aria-hidden="true">{initial(m.away)}</span></span>
+          <span class="match-team away">
+            {m.away}
+            {m.awayLogo
+              ? <img class="team-logo" src={m.awayLogo} alt={`شعار ${m.away}`} width="38" height="38" loading="lazy" />
+              : <span class="team-initial" aria-hidden="true">{initial(m.away)}</span>}
+          </span>
         </div>
       ))}
     </div>
