@@ -1,1 +1,15 @@
-{"_note": "Hourly task: update this file each run with latest Egyptian sagha prices from reputable source, update updatedAt/source, publish with articles.", "currency": "EGP", "goldPound": 45118, "karat14": 3760, "karat18": 4834, "karat21": 5640, "karat24": 6445, "ounceLocalEgp": 200452, "source": "Dahab Chart", "sourceUrl": "https://www.dahabchart.com/news/gold-price-2026-12-22", "unit": "جنيه / جرام بدون مصنعية ودمغة", "updatedAt": "2026-12-22T15:48:00+02:00", "updatedLabel": "الثلاثاء 22 ديسمبر 2026 عصرًا بتوقيت القاهرة (تحديث Dahab Chart 3:48 م)"}
+{
+  "_note": "Hourly task: update this file each run with latest Egyptian sagha prices from reputable source, update updatedAt/source, publish with articles.",
+  "currency": "EGP",
+  "goldPound": 45160,
+  "karat14": 3763,
+  "karat18": 4838,
+  "karat21": 5645,
+  "karat24": 6451,
+  "ounceLocalEgp": 200626,
+  "source": "مصراوي",
+  "sourceUrl": "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097847/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A8%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9",
+  "unit": "جنيه / جرام بدون مصنعية ودمغة",
+  "updatedAt": "2026-12-22T19:00:00+02:00",
+  "updatedLabel": "الثلاثاء 22 ديسمبر 2026 الساعة 7 مساءً بتوقيت القاهرة (مصراوي)"
+}
