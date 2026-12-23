@@ -10,20 +10,20 @@
   "source": "مصراوي",
   "sourceUrl": "https://www.masrawy.com/news/news_economy/details/2026/12/23/3098047/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9",
   "unit": "جنيه للجرام",
-  "updatedAt": "2026-12-23T09:23:54+02:00",
+  "updatedAt": "2026-12-23T10:00:32+02:00",
   "updatedLabel": "2026-12-23 بتوقيت القاهرة (مصراوي)",
   "readingLabel": "بداية التعاملات",
   "sourcePublishedAt": "2026-12-23T04:49:00+02:00",
   "usdEgp": 53.87,
   "usdEgpSource": "مصراوي",
   "calculated": {
-    "ounceUsd": 3600,
-    "calculatedKarat24": 6239,
-    "calculatedKarat21": 5459,
-    "calculatedKarat18": 4679,
-    "usdEgp": 53.9,
+    "ounceUsd": 3610.15,
+    "calculatedKarat24": 6248,
+    "calculatedKarat21": 5467,
+    "calculatedKarat18": 4686,
+    "usdEgp": 53.8267,
     "note": "محسوب من السعر العالمي وسعر الصرف — ليس سعر الصاغة المحلي",
     "source": "api.gold-api.com + open.er-api.com",
-    "updatedAt": "2026-12-23T09:23:54+02:00"
+    "updatedAt": "2026-12-23T10:00:32+02:00"
   }
 }
