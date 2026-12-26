@@ -2,19 +2,19 @@
   "_note": "Hourly task: update this file each run with latest Egyptian sagha prices from reputable source, update updatedAt/source, publish with articles.",
   "currency": "EGP",
   "goldPound": 44760,
-  "karat14": 3880,
-  "karat18": 4796,
-  "karat21": 5595,
-  "karat24": 6394,
+  "karat14": 3743,
+  "karat18": 4813,
+  "karat21": 5615,
+  "karat24": 6417,
   "ounceLocalEgp": 200626,
   "source": "مصراوي",
-  "sourceUrl": "https://www.masrawy.com/news/news_economy/details/2026/12/24/3098549/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9",
+  "sourceUrl": "https://www.masrawy.com/news/news_economy/details/2026/12/26/3099411/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD%D9%8A%D8%A9",
   "unit": "جنيه للجرام",
-  "updatedAt": "2026-12-24T06:00:32+02:00",
-  "updatedLabel": "2026-12-24 بتوقيت القاهرة (مصراوي)",
+  "updatedAt": "2026-12-26T06:00:31+02:00",
+  "updatedLabel": "2026-12-26 بتوقيت القاهرة (مصراوي)",
   "readingLabel": "بداية التعاملات",
-  "sourcePublishedAt": "2026-12-24T03:08:45+02:00",
-  "usdEgp": 53.95,
+  "sourcePublishedAt": "2026-12-26T05:00:00+02:00",
+  "usdEgp": 53.93,
   "usdEgpSource": "مصراوي",
   "calculated": {
     "ounceUsd": 3636.99,
@@ -24,6 +24,6 @@
     "usdEgp": 53.8774,
     "note": "محسوب من السعر العالمي وسعر الصرف — ليس سعر الصاغة المحلي",
     "source": "api.gold-api.com + open.er-api.com",
-    "updatedAt": "2026-12-26T04:00:33+02:00"
+    "updatedAt": "2026-12-26T06:00:31+02:00"
   }
 }
