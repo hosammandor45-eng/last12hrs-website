@@ -11,7 +11,15 @@ import {
 } from '../lib/news';
 
 const news = await getPublishedNews();
-const featured = news.find(n => n.data.featured) ?? news[0];
+// خبر الرئيسية تلقائيًا: أحدث خبر عاجل/مصري خلال 48 ساعة (العاجل له
+// أفضلية 6 ساعات)، لا أول featured ثابت بيقدم (سقارة 5 أيام 27-12-2026)
+const FRESH_MS = 48 * 3600 * 1000;
+const fresh = news.filter(n => Date.now() - n.data.publishedAt.getTime() <= FRESH_MS);
+const leadPool = fresh.filter(n => n.data.breaking || n.data.category === 'egypt');
+const featured = [...leadPool].sort((a, b) =>
+  (b.data.publishedAt.getTime() + (b.data.breaking ? 6 * 3600 * 1000 : 0)) -
+  (a.data.publishedAt.getTime() + (a.data.breaking ? 6 * 3600 * 1000 : 0)))[0]
+  ?? fresh[0] ?? news[0];
 const topStories = news.filter(n => n.id !== featured?.id).slice(0, 4);
 const latest = news.slice(0, 8);
 // منع التكرار: الرئيسي والـ4 المهمة ميتكرروش في بلوكات الأقسام
@@ -19,7 +27,6 @@ const shownIds = new Set([featured?.id, ...topStories.map(n => n.id)]);
 // الأكثر قراءة: لا بيانات قراءة حقيقية بعد — ترتيب بالأهمية (عاجل) ثم الأحدث، ومن غير الخبر الرئيسي
 const mostRead = news.filter(n => n.id !== featured?.id)
   .sort((a, b) =>
-    Number(b.data.featured) - Number(a.data.featured) ||
     Number(b.data.breaking) - Number(a.data.breaking) ||
     b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
   .slice(0, 5);
