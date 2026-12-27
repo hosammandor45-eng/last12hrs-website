@@ -19,11 +19,11 @@
   "calculated": {
     "ounceUsd": 3636.99,
     "calculatedKarat24": 6300,
-    "calculatedKarat21": 5512,
+    "calculatedKarat21": 5513,
     "calculatedKarat18": 4725,
-    "usdEgp": 53.8774,
+    "usdEgp": 53.8783,
     "note": "محسوب من السعر العالمي وسعر الصرف — ليس سعر الصاغة المحلي",
     "source": "api.gold-api.com + open.er-api.com",
-    "updatedAt": "2026-12-26T06:00:31+02:00"
+    "updatedAt": "2026-12-27T04:00:31+02:00"
   }
 }
