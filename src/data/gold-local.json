@@ -17,13 +17,13 @@
   "usdEgp": 53.93,
   "usdEgpSource": "مصراوي",
   "calculated": {
-    "ounceUsd": 3587.16,
-    "calculatedKarat24": 6214,
-    "calculatedKarat21": 5437,
-    "calculatedKarat18": 4661,
+    "ounceUsd": 3604.89,
+    "calculatedKarat24": 6245,
+    "calculatedKarat21": 5464,
+    "calculatedKarat18": 4684,
     "usdEgp": 53.8815,
     "note": "محسوب من السعر العالمي وسعر الصرف — ليس سعر الصاغة المحلي",
     "source": "api.gold-api.com + open.er-api.com",
-    "updatedAt": "2026-12-28T06:00:33+02:00"
+    "updatedAt": "2026-12-28T08:00:33+02:00"
   }
 }
